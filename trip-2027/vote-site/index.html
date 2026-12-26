@@ -21,7 +21,7 @@
   --color-paper: oklch(95% 0.012 230); --color-paper-2: oklch(98% 0.006 230); --color-paper-3: oklch(90% 0.02 230);
   --color-ink: oklch(28% 0.03 260); --color-ink-2: oklch(36% 0.03 260); --color-muted: oklch(47% 0.03 255); --color-rule: oklch(86% 0.02 235);
   --color-accent: oklch(54% 0.20 24); --color-accent-ink: oklch(98% 0.01 85); --color-accent-wash: oklch(95% 0.03 24);
-  --color-select: oklch(88% 0.06 24); --color-error: oklch(50% 0.19 27); --color-success: oklch(45% 0.12 150);
+  --color-rail: oklch(68% 0.09 150); --color-river: oklch(80% 0.07 235); --color-night: oklch(20% 0.03 260); --color-select: oklch(88% 0.06 24); --color-error: oklch(50% 0.19 27); --color-success: oklch(45% 0.12 150);
   --font-display: "Hahmlet", ui-serif, "Apple SD Gothic Neo", serif;
   --font-body: "IBM Plex Sans KR", ui-sans-serif, "Apple SD Gothic Neo", sans-serif;
 }
@@ -101,10 +101,36 @@ button, textarea, input { font: inherit; color: inherit; }
 .strip img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-paper-3); }
 .strip .plan img { object-fit: contain; background: var(--color-paper-2); }
 .strip figcaption { font-size: var(--text-xs); color: var(--color-muted); padding-top: var(--space-2xs); }
+.strip img { cursor: zoom-in; }
+.arr { position: absolute; z-index: 3; top: calc(50% - 14px); width: 48px; height: 48px; transform: translateY(-50%); padding: 0; border: 1px solid var(--color-ink); border-radius: 50%; background: var(--color-paper-2); color: var(--color-ink); display: grid; place-items: center; cursor: pointer; }
+.arr:hover { background: var(--color-paper-3); } .arr:active { background: var(--color-rule); } .arr:disabled { visibility: hidden; }
+.arr svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.arr.prev { left: var(--space-xs); } .arr.next { right: var(--space-xs); }
+#zoom { width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-night); color: var(--color-paper-2); overflow: hidden; }
+#zoom .shots { height: 100%; } #zoom .strip { height: 100%; gap: 0; }
+#zoom figure { flex-basis: 100%; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-block: calc(var(--space-2xl) + env(safe-area-inset-top, 0px)) calc(var(--space-md) + env(safe-area-inset-bottom, 0px)); }
+#zoom img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: none; cursor: default; }
+#zoom figcaption { padding: var(--space-sm) var(--space-md) 0; text-align: center; color: var(--color-paper-2); font-size: var(--text-md); }
+#zoom .bar2 { position: absolute; z-index: 4; inset: env(safe-area-inset-top, 0px) 0 auto 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) var(--space-md); }
+#zoom .bar2 b { font-family: var(--font-display); font-size: var(--text-md); }
+#zoom .bar2 button { flex: none; min-height: 48px; padding-inline: var(--space-md); border: 1px solid var(--color-paper-2); background: none; color: var(--color-paper-2); font-weight: 600; cursor: pointer; }
+#zoom .bar2 button:hover { background: var(--color-ink-2); }
 .seal { position: absolute; z-index: 2; top: var(--space-sm); left: var(--space-sm); width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; transform: rotate(-12deg); border: 3px solid var(--color-accent); pointer-events: none; }
 .seal.s1 { background: var(--color-accent); color: var(--color-accent-ink); }
 .seal.s2 { background: var(--color-paper-2); color: var(--color-accent); }
-.card h3 { font-size: var(--text-xl); margin-top: var(--space-sm); }
+.card h3 { font-size: var(--text-xl); }
+.no { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-display); font-weight: 800; font-size: 0.78em; line-height: 1; vertical-align: 0.12em; margin-right: var(--space-2xs); }
+.head { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--space-md); align-items: center; margin-bottom: var(--space-md); }
+.map { display: block; width: 100%; height: auto; background: var(--color-paper-2); border: 1px solid var(--color-rule); }
+.map .rail { fill: none; stroke: var(--color-rail); } .map .river { fill: none; stroke: var(--color-river); stroke-linecap: round; stroke-linejoin: round; }
+.map text { font-family: var(--font-body); fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper-2); stroke-width: 3px; stroke-linejoin: round; }
+.map .soft { fill: var(--color-muted); } .map .star { fill: var(--color-ink); stroke: var(--color-paper-2); stroke-width: 1px; }
+.map .pin { fill: var(--color-accent); stroke: var(--color-paper-2); stroke-width: 2px; } .map .n { fill: var(--color-accent-ink); stroke: none; font-family: var(--font-display); font-weight: 800; }
+.map a:hover .pin { fill: var(--color-ink); }
+.where { display: grid; gap: var(--space-md); margin-top: var(--space-md); }
+@media (min-width: 46rem) { .where { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } .head { grid-template-columns: 180px minmax(0, 1fr); } }
+.where li a { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; border-bottom: 1px solid var(--color-rule); color: var(--color-ink); text-decoration: none; font-weight: 600; }
+.where li a:hover { color: var(--color-accent); } .where .key { padding-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
 .sub { color: var(--color-ink-2); font-size: var(--text-sm); }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-sm); margin-top: var(--space-xs); }
 .price b { font-variant-numeric: tabular-nums; font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); }
@@ -178,12 +204,15 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     <div class="pick two" id="dep" role="group" aria-label="13일 출발"><button type="button" data-d="yes" aria-pressed="false">가능 (희망)<small>13일에 먼저 갈 수 있어요</small></button><button type="button" data-d="no" aria-pressed="false">불가<small>14일에 갈게요</small></button></div>
   </section>
   <section class="group"><h2>어느 숙소가 좋으세요?</h2>
-    <p>마음에 드는 곳을 1순위와 2순위로 하나씩 골라 주세요. 사진은 옆으로 밀면 더 나옵니다.</p></section>
+    <p>마음에 드는 곳을 1순위와 2순위로 하나씩 골라 주세요. 사진은 옆으로 밀거나 화살표를 누르면 더 나오고, 사진을 누르면 크게 보입니다.</p></section>
+  <section class="group"><h2>숙소는 어디쯤인가요?</h2><p>붉은 번호가 숙소, 별이 우리가 가려는 곳입니다. 번호를 누르면 그 숙소로 내려갑니다.</p><div class="where" id="where"></div></section>
   <div id="cards"></div>
   <label class="field">하고 싶은 말 (안 써도 됩니다)<textarea id="memo" maxlength="300" placeholder="예: 코골이가 심해서 방이 많은 곳이 좋아요"></textarea></label>
   <footer>가격은 12월 26일에 확인한 3박 총액입니다. 날짜가 지나면 바뀌거나 예약이 끝날 수 있습니다. 택시 시간은 지도 거리로 어림했습니다. 사진은 각 에어비앤비 숙소 페이지에서 가져왔습니다.</footer>
 </main>
 <div class="bar" id="bar" hidden><div class="wrap"><p id="sum" aria-live="polite"></p><button class="btn" id="send" type="button">투표 보내기</button></div></div>
+
+<dialog id="zoom" aria-label="사진 크게 보기"></dialog>
 
 <main class="wrap" id="admin" hidden>
   <section class="lead" id="loginBox"><h1>투표 결과</h1>
@@ -200,7 +229,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
 <script>
 (function () {
-  var STAYS = [{"id": "hs", "ok": 1, "n": "히가시신주쿠 70㎡", "st": "침실 2개와 거실", "won": 1384437, "rate": "4.73", "rv": "후기 117개", "bed": "침대 6개 (더블 4, 싱글 2). 침실 2개에 2명씩, 거실에 2명", "bath": "샤워실 2개, 화장실 2개", "el": "엘리베이터 있음, 집 안에 계단 없음", "loc": "히가시신주쿠역 걸어서 5분, 신주쿠역 택시 8분", "good": "신주쿠가 가장 가까워 첫날 저녁이 편합니다. 6명이 침대를 하나씩 씁니다.", "bad": "거실에서 자는 2명은 방문이 없습니다. 체크아웃 뒤 짐 보관은 안 됩니다.", "ph": [["hs1", "거실과 싱글 침대 2개", 0], ["hs2", "침실 1", 0], ["hs3", "침실 2", 0], ["hs4", "집 구조", 1], ["hs5", "세면대와 샤워실", 0], ["hs6", "두 번째 샤워실", 0]], "url": "https://www.airbnb.co.kr/rooms/41013962?check_in=2027-01-14&check_out=2027-01-17&adults=6", "taxi": "3시간"}, {"id": "ph", "ok": 1, "n": "시모오치아이 9층 펜트하우스 200㎡", "st": "침실 5개", "won": 3166089, "rate": "5.0", "rv": "후기 48개", "bed": "일반 침대 8개, 이층 침대 2개. 이층 침대는 안 써도 됩니다", "bath": "샤워 3곳(욕조 1개 포함), 화장실 3개", "el": "9층 전체를 쓰고 전용 엘리베이터로 바로 올라감", "loc": "시모오치아이역 걸어서 3분, 신주쿠 택시 13분", "good": "가장 넓고 욕실도 가장 많습니다. 욕조에서 도심 야경이 보입니다.", "bad": "7곳 중 가장 비쌉니다. 침대가 두 개씩 붙어 있는 방이 많습니다.", "ph": [["ph1", "거실과 식탁", 0], ["ph2", "거실", 0], ["ph3", "침실 1", 0], ["ph4", "침실 4", 0], ["ph5", "침실 5 (일본식 방)", 0], ["ph6", "욕조가 있는 욕실", 0], ["ph7", "집 구조", 1]], "url": "https://www.airbnb.co.kr/rooms/1464468887608700677?check_in=2027-01-14&check_out=2027-01-17&adults=6", "taxi": "3시간 40분"}, {"id": "az", "ok": 1, "n": "아즈마바시 침실 4개 아파트", "st": "침실 4개", "won": 1306783, "rate": "4.77", "rv": "후기 60개", "bed": "침대 6개 (싱글 4, 더블 2). 2명, 2명, 1명, 1명씩", "bath": "샤워실 2개, 화장실 2개", "el": "엘리베이터 있음, 한 층에 방 4개", "loc": "역 걸어서 3분, 센소지 걸어서 8분, 나리타공항 직통 열차", "good": "공항에서 갈아타지 않고 옵니다. 모두 방에서 자고 침대도 하나씩입니다.", "bad": "신주쿠와 시부야까지 택시로 36~41분 걸립니다. 스미다강 옆 낮은 지대입니다.", "ph": [["az1", "식탁과 거실", 0], ["az2", "싱글 침대 2개 방", 0], ["az3", "싱글 침대 2개 방", 0], ["az4", "더블 침대 방", 0], ["az5", "세면대와 샤워실", 0], ["az6", "집 구조", 1]], "url": "https://www.airbnb.co.kr/rooms/1030065766997141361?check_in=2027-01-14&check_out=2027-01-17&adults=6", "taxi": "3시간 40분"}, {"id": "tb", "ok": 1, "n": "다카다노바바 침실 5개 아파트", "st": "침실 5개", "won": 1384097, "rate": "", "rv": "후기 없음 (신규)", "bed": "침대 8개 (퀸 1, 더블 5, 싱글 2). 방 5개라 거의 한 명이 한 방", "bath": "샤워실 2개, 화장실 2개", "el": "엘리베이터 있음, 건물 2층", "loc": "니시와세다역 걸어서 8~10분, 신주쿠 택시 12분", "good": "방이 5개라 코골이 걱정이 가장 적습니다. 신주쿠와 시부야가 가깝습니다.", "bad": "아직 후기가 하나도 없습니다. 역까지 10분쯤 걷습니다. 건조기가 없습니다.", "ph": [["tb1", "거실", 0], ["tb2", "식탁", 0], ["tb3", "침실 2", 0], ["tb4", "침실 4", 0], ["tb5", "침실 5", 0], ["tb6", "세면대", 0], ["tb7", "샤워실", 0]], "url": "https://www.airbnb.co.kr/rooms/1786350944919236534?check_in=2027-01-14&check_out=2027-01-17&adults=6", "taxi": "3시간 15분"}, {"id": "rg", "ok": 0, "n": "료고쿠 한 채 (2~4층)", "st": "침실 5개", "won": 2031329, "rate": "4.88", "rv": "후기 16개", "bed": "침대 6개 (더블·퀸 4, 싱글 2)", "bath": "욕실 2개, 화장실 3개, 욕조 있음", "el": "엘리베이터가 가로 56cm, 세로 80cm로 아주 작음", "loc": "료고쿠, 스카이트리 택시 9분, 신주쿠 택시 35분", "good": "건물 한 채를 우리끼리 씁니다. 옥상에서 스카이트리가 보입니다.", "bad": "", "why": "방이 2층부터 4층까지 나뉘어 있고, 엘리베이터에 큰 가방을 하나씩만 실을 수 있습니다. 체크인 전과 체크아웃 뒤 짐 보관도 안 됩니다.", "ph": [["rg1", "식탁", 0], ["rg2", "주방", 0], ["rg3", "침실 2", 0], ["rg4", "침실 3", 0], ["rg5", "침실 5", 0], ["rg6", "욕실", 0], ["rg7", "옥상", 0]], "url": "https://www.airbnb.co.kr/rooms/1308371456569978280?check_in=2027-01-14&check_out=2027-01-17&adults=6", "taxi": "3시간 30분"}, {"id": "rp", "ok": 0, "n": "롯폰기 패밀리 아파트 3", "st": "아래층과 위층 두 집", "won": 2346017, "rate": "4.75", "rv": "후기 313개", "bed": "침대 7개 (싱글 5, 더블 2)", "bath": "집마다 샤워실 1개, 화장실 1개", "el": "엘리베이터 있음", "loc": "롯폰기 힐스 걸어서 1분, 시부야 택시 14분", "good": "시부야, 에비스, 도쿄타워가 가깝습니다. 후기가 가장 많습니다.", "bad": "", "why": "한 집이 아니라 위아래 층으로 나뉜 두 집입니다. 싱글 침대 5개는 한 방에 나란히 있고 커튼으로만 가립니다. 체크아웃 10시를 넘기면 추가 요금이 붙습니다.", "ph": [["rp1", "아래층 식탁", 0], ["rp2", "아래층 싱글 침대 5개", 0], ["rp3", "커튼을 친 침대", 0], ["rp4", "위층 거실", 0], ["rp5", "위층 더블 침대", 0], ["rp6", "샤워실", 0]], "url": "https://www.airbnb.co.kr/rooms/17576464?check_in=2027-01-14&check_out=2027-01-17&adults=6", "taxi": "2시간 40분"}, {"id": "ov", "ok": 0, "n": "오벌 도쿄 요쓰야", "st": "마주 보는 원룸 두 개", "won": 1155343, "rate": "4.74", "rv": "후기 199개", "bed": "더블 침대 5개와 퀸 소파베드 1개", "bath": "방마다 샤워실 1개, 화장실 1개", "el": "엘리베이터 있음, 여행 가방 보관 가능", "loc": "요쓰야역 걸어서 2~4분, 신주쿠 택시 13분", "good": "가장 저렴하고, 일정 전체의 택시 시간이 가장 짧습니다.", "bad": "", "why": "평면도를 보면 401호와 402호로 나뉜 원룸 두 개입니다. 한 명은 소파베드에서 자야 하고, 한 방에서 3명이 같이 잡니다.", "ph": [["ov1", "방 하나", 0], ["ov2", "다른 방", 0], ["ov3", "소파와 식탁", 0], ["ov4", "세면대와 화장실", 0], ["ov5", "두 방의 구조", 1]], "url": "https://www.airbnb.co.kr/rooms/1735166233728860903?check_in=2027-01-14&check_out=2027-01-17&adults=6", "taxi": "2시간 30분"}];
+  var STAYS = [{"id": "hs", "ok": 1, "n": "히가시신주쿠 70㎡", "st": "침실 2개와 거실", "won": 1384437, "rate": "4.73", "rv": "후기 117개", "bed": "침대 6개 (더블 4, 싱글 2). 침실 2개에 2명씩, 거실에 2명", "bath": "샤워실 2개, 화장실 2개", "el": "엘리베이터 있음, 집 안에 계단 없음", "loc": "히가시신주쿠역 걸어서 5분, 신주쿠역 택시 8분", "good": "신주쿠가 가장 가까워 첫날 저녁이 편합니다. 6명이 침대를 하나씩 씁니다.", "bad": "거실에서 자는 2명은 방문이 없습니다. 체크아웃 뒤 짐 보관은 안 됩니다.", "ph": [["hs-1-0", "거실과 싱글 침대 2개", 0], ["hs-1-2", "거실 식탁", 0], ["hs-3-2", "침실 1", 0], ["hs-3-0", "침실 1, 창 쪽", 0], ["hs-4-1", "침실 2", 0], ["hs-4-0", "침실 2, 문 쪽", 0], ["hs-5-0", "세면대와 샤워실", 0], ["hs-6-0", "두 번째 샤워실", 0], ["hs-2-0", "주방", 0], ["hs-0-1", "집 구조", 1]], "url": "https://www.airbnb.co.kr/rooms/41013962?check_in=2027-01-14&check_out=2027-01-17&adults=6", "at": [35.7032, 139.7071], "taxi": "3시간"}, {"id": "ph", "ok": 1, "n": "시모오치아이 9층 펜트하우스 200㎡", "st": "침실 5개", "won": 3166089, "rate": "5.0", "rv": "후기 48개", "bed": "일반 침대 8개, 이층 침대 2개. 이층 침대는 안 써도 됩니다", "bath": "샤워 3곳(욕조 1개 포함), 화장실 3개", "el": "9층 전체를 쓰고 전용 엘리베이터로 바로 올라감", "loc": "시모오치아이역 걸어서 3분, 신주쿠 택시 13분", "good": "가장 넓고 욕실도 가장 많습니다. 욕조에서 도심 야경이 보입니다.", "bad": "7곳 중 가장 비쌉니다. 침대가 두 개씩 붙어 있는 방이 많습니다.", "ph": [["ph-1-2", "거실과 식탁", 0], ["ph-1-0", "거실", 0], ["ph-2-0", "주방", 0], ["ph-3-0", "침실 1", 0], ["ph-5-0", "침실 3", 0], ["ph-6-0", "침실 4", 0], ["ph-7-0", "침실 5 (일본식 방)", 0], ["ph-4-1", "침실 2 (이층 침대)", 0], ["ph-8-0", "욕조가 있는 욕실", 0], ["ph-8-2", "욕조에서 보는 밤 풍경", 0], ["ph-9-0", "두 번째 욕실", 0], ["ph-10-0", "세 번째 샤워실", 0], ["ph-15-0", "안뜰", 0], ["ph-0-0", "집 구조", 1]], "url": "https://www.airbnb.co.kr/rooms/1464468887608700677?check_in=2027-01-14&check_out=2027-01-17&adults=6", "at": [35.7167, 139.6931], "taxi": "3시간 40분"}, {"id": "az", "ok": 1, "n": "아즈마바시 침실 4개 아파트", "st": "침실 4개", "won": 1306783, "rate": "4.77", "rv": "후기 60개", "bed": "침대 6개 (싱글 4, 더블 2). 2명, 2명, 1명, 1명씩", "bath": "샤워실 2개, 화장실 2개", "el": "엘리베이터 있음, 한 층에 방 4개", "loc": "역 걸어서 3분, 센소지 걸어서 8분, 나리타공항 직통 열차", "good": "공항에서 갈아타지 않고 옵니다. 모두 방에서 자고 침대도 하나씩입니다.", "bad": "신주쿠와 시부야까지 택시로 36~41분 걸립니다. 스미다강 옆 낮은 지대입니다.", "ph": [["az-2-1", "식탁과 거실", 0], ["az-2-2", "식탁", 0], ["az-1-0", "주방", 0], ["az-3-0", "싱글 침대 2개 방", 0], ["az-5-0", "다른 싱글 침대 2개 방", 0], ["az-4-1", "더블 침대 방", 0], ["az-4-2", "다른 더블 침대 방", 0], ["az-8-0", "세면대와 샤워실", 0], ["az-x8", "두 번째 샤워실", 0], ["az-7-0", "화장실", 0], ["az-x10", "옥상 (다른 층과 함께 씀)", 0], ["az-0-0", "집 구조", 1]], "url": "https://www.airbnb.co.kr/rooms/1030065766997141361?check_in=2027-01-14&check_out=2027-01-17&adults=6", "at": [35.7096, 139.8043], "taxi": "3시간 40분"}, {"id": "tb", "ok": 1, "n": "다카다노바바 침실 5개 아파트", "st": "침실 5개", "won": 1384097, "rate": "", "rv": "후기 없음 (신규)", "bed": "침대 8개 (퀸 1, 더블 5, 싱글 2). 방 5개라 거의 한 명이 한 방", "bath": "샤워실 2개, 화장실 2개", "el": "엘리베이터 있음, 건물 2층", "loc": "니시와세다역 걸어서 8~10분, 신주쿠 택시 12분", "good": "방이 5개라 코골이 걱정이 가장 적습니다. 신주쿠와 시부야가 가깝습니다.", "bad": "아직 후기가 하나도 없습니다. 역까지 10분쯤 걷습니다. 건조기가 없습니다.", "ph": [["tb-0-2", "거실", 0], ["tb-0-0", "식탁", 0], ["tb-1-0", "주방", 0], ["tb-2-0", "침실 1", 0], ["tb-3-0", "침실 2", 0], ["tb-4-0", "침실 3", 0], ["tb-5-0", "침실 4", 0], ["tb-6-0", "침실 5", 0], ["tb-8-0", "세면대", 0], ["tb-7-1", "샤워실", 0], ["tb-8-1", "두 번째 샤워실", 0], ["tb-7-0", "화장실 2개", 0], ["tb-9-0", "마당", 0]], "url": "https://www.airbnb.co.kr/rooms/1786350944919236534?check_in=2027-01-14&check_out=2027-01-17&adults=6", "at": [35.7137, 139.7123], "taxi": "3시간 15분"}, {"id": "rg", "ok": 0, "n": "료고쿠 한 채 (2~4층)", "st": "침실 5개", "won": 2031329, "rate": "4.88", "rv": "후기 16개", "bed": "침대 6개 (더블·퀸 4, 싱글 2)", "bath": "욕실 2개, 화장실 3개, 욕조 있음", "el": "엘리베이터가 가로 56cm, 세로 80cm로 아주 작음", "loc": "료고쿠, 스카이트리 택시 9분, 신주쿠 택시 35분", "good": "건물 한 채를 우리끼리 씁니다. 옥상에서 스카이트리가 보입니다.", "bad": "", "why": "방이 2층부터 4층까지 나뉘어 있고, 엘리베이터에 큰 가방을 하나씩만 실을 수 있습니다. 체크인 전과 체크아웃 뒤 짐 보관도 안 됩니다.", "ph": [["rg-6-2", "식탁", 0], ["rg-3-0", "주방", 0], ["rg-2-0", "거실", 0], ["rg-1-0", "다다미가 있는 거실", 0], ["rg-7-2", "침실 1", 0], ["rg-8-0", "침실 2", 0], ["rg-9-0", "침실 3", 0], ["rg-10-0", "침실 4", 0], ["rg-11-1", "침실 5", 0], ["rg-13-1", "욕실", 0], ["rg-14-0", "화장실", 0], ["rg-16-0", "옥상", 0], ["rg-0-0", "층별 구조", 1]], "url": "https://www.airbnb.co.kr/rooms/1308371456569978280?check_in=2027-01-14&check_out=2027-01-17&adults=6", "at": [35.7, 139.802], "taxi": "3시간 30분"}, {"id": "rp", "ok": 0, "n": "롯폰기 패밀리 아파트 3", "st": "아래층과 위층 두 집", "won": 2346017, "rate": "4.75", "rv": "후기 313개", "bed": "침대 7개 (싱글 5, 더블 2)", "bath": "집마다 샤워실 1개, 화장실 1개", "el": "엘리베이터 있음", "loc": "롯폰기 힐스 걸어서 1분, 시부야 택시 14분", "good": "시부야, 에비스, 도쿄타워가 가깝습니다. 후기가 가장 많습니다.", "bad": "", "why": "한 집이 아니라 위아래 층으로 나뉜 두 집입니다. 싱글 침대 5개는 한 방에 나란히 있고 커튼으로만 가립니다. 체크아웃 10시를 넘기면 추가 요금이 붙습니다.", "ph": [["rp-1-1", "아래층 식탁", 0], ["rp-1-3", "아래층 소파", 0], ["rp-1-4", "아래층 싱글 침대 5개", 0], ["rp-1-5", "커튼을 친 침대", 0], ["rp-1-6", "아래층 주방", 0], ["rp-1-8", "위층 주방과 식탁", 0], ["rp-1-11", "위층 거실", 0], ["rp-1-14", "위층 더블 침대", 0], ["rp-1-15", "위층 다른 더블 침대", 0], ["rp-1-20", "위층 소파", 0], ["rp-1-21", "샤워실", 0], ["rp-1-13", "화장실", 0]], "url": "https://www.airbnb.co.kr/rooms/17576464?check_in=2027-01-14&check_out=2027-01-17&adults=6", "at": [35.6579, 139.7321], "taxi": "2시간 40분"}, {"id": "ov", "ok": 0, "n": "오벌 도쿄 요쓰야", "st": "마주 보는 원룸 두 개", "won": 1155343, "rate": "4.74", "rv": "후기 199개", "bed": "더블 침대 5개와 퀸 소파베드 1개", "bath": "방마다 샤워실 1개, 화장실 1개", "el": "엘리베이터 있음, 여행 가방 보관 가능", "loc": "요쓰야역 걸어서 2~4분, 신주쿠 택시 13분", "good": "가장 저렴하고, 일정 전체의 택시 시간이 가장 짧습니다.", "bad": "", "why": "평면도를 보면 401호와 402호로 나뉜 원룸 두 개입니다. 한 명은 소파베드에서 자야 하고, 한 방에서 3명이 같이 잡니다.", "ph": [["ov-3-0", "방 하나", 0], ["ov-3-8", "같은 방, 문 쪽", 0], ["ov-3-2", "다른 방", 0], ["ov-3-4", "다른 방의 침대와 소파", 0], ["ov-3-20", "소파와 식탁", 0], ["ov-3-36", "주방", 0], ["ov-3-9", "세면대와 화장실", 0], ["ov-3-33", "다른 방 세면대", 0], ["ov-3-42", "두 방의 구조", 1]], "url": "https://www.airbnb.co.kr/rooms/1735166233728860903?check_in=2027-01-14&check_out=2027-01-17&adults=6", "at": [35.6845, 139.7278], "taxi": "2시간 30분"}];
   var CRED = {"s16": ["MaedaAkihiko", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shinjuku-West_Omoide-Yokocho.jpg"], "p2": ["Aimaimyi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Don_Quijote_Headquarters_-01.jpg"], "f2": ["海鮮ドン", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kaisendon.jpg"], "f1": ["chidorian from Japan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"], "s1": ["Stephen Kelly from San Francisco, CA, USA", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Skyscrapers_from_Shibuya_Sky_Observation_Deck_(53416648661).jpg"], "s2": ["David Kernan", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"], "f12": ["Japanexperterna.se", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Izakaya_Exterior_Gotanda.jpg"], "s8": ["Ka23 13", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Ueno_20241210_133139.jpg"], "f6": ["Quercus acuta", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"], "s7": ["Kakidai", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg"], "f3": ["Jonathan Lin", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Yakiniku_002.jpg"], "s9": ["Akonnchiroll", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg"]};
   var NAMES = ["일룡이", "이룡이", "삼룡이", "사룡이", "오룡이", "육룡이"];
   var DAYS = [
@@ -263,10 +292,67 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   }
 
   var st = { name: "", depart: "", first: "", second: "", dirty: false, sent: false, seq: 0 };
+  /* 약도: 야마노테선 역과 스미다강 다리의 실제 좌표를 같은 비율로 옮겨 그립니다 */
+  var LOOP = [[35.6197,139.7286],[35.6264,139.7234],[35.634,139.7158],[35.6467,139.7101],[35.658,139.7016],[35.6702,139.7027],[35.683,139.702],[35.69,139.7004],[35.7013,139.7],[35.7127,139.7038],[35.7212,139.7066],[35.7295,139.7109],[35.7317,139.7284],[35.7334,139.7393],[35.7365,139.747],[35.7381,139.7608],[35.7321,139.7668],[35.7278,139.771],[35.7215,139.778],[35.7138,139.7773],[35.7074,139.7746],[35.6984,139.7731],[35.6917,139.7709],[35.6812,139.7671],[35.675,139.7628],[35.6663,139.7583],[35.6554,139.7571],[35.6457,139.7476],[35.6355,139.7407],[35.6285,139.7387],[35.6197,139.7286]];
+  var RIVER = [[35.7475,139.79],[35.739,139.7975],[35.7268,139.8087],[35.7137,139.8035],[35.7106,139.7985],[35.7003,139.793],[35.6952,139.7885],[35.6863,139.7925],[35.6763,139.787],[35.6705,139.7815],[35.6622,139.7748],[35.65,139.766],[35.638,139.7615]];
+  var SPOT = [["오모이데요코초", 35.6931, 139.6996, 9, 5, "start"], ["시부야 스카이", 35.6585, 139.7023, -9, -10, "start"], ["에비스 요코초", 35.648, 139.7115, 9, 5, "start"], ["도쿄타워", 35.6586, 139.7454, 9, 5, "start"], ["쓰키지 시장", 35.6654, 139.7707, 9, 5, "start"], ["우에노·아메요코", 35.71, 139.7745, -9, 5, "end"], ["스카이트리", 35.7101, 139.8107, 9, -12, "end"]];
+  function pt(p) { return [((p[1] - 139.6865) * 2770).toFixed(1), ((35.7425 - p[0]) * 3411).toFixed(1)]; }
+  function line(a, c, w) { return '<path class="' + c + '" stroke-width="' + w + '" d="M' + a.map(function (p) { return pt(p).join(" "); }).join("L") + '"/>'; }
+  function star(p, r) { var c = pt(p), o = []; for (var i = 0; i < 10; i++) { var q = i % 2 ? r * 0.45 : r, t = Math.PI * i / 5; o.push((+c[0] + q * Math.sin(t)).toFixed(1) + "," + (c[1] - q * Math.cos(t)).toFixed(1)); } return '<polygon class="star" points="' + o.join(" ") + '"/>'; }
+  function word(t, p, x, y, a, z, c) { var q = pt(p); return '<text class="' + (c || "") + '" x="' + (+q[0] + x) + '" y="' + (+q[1] + y) + '" text-anchor="' + a + '" font-size="' + z + '">' + t + "</text>"; }
+  function bigMap() {
+    return '<svg class="map" viewBox="0 0 360 350" role="img" aria-label="숙소 7곳과 가기로 한 곳의 위치">' + line(RIVER, "river", 7) + line(LOOP, "rail", 3) +
+      word("야마노테선(전철)", [35.7317, 139.7284], 0, 20, "middle", 12, "soft") + word("스미다강", [35.6763, 139.787], 10, 4, "start", 12, "soft") + word("도쿄역", [35.6812, 139.7671], -8, 4, "end", 12, "soft") +
+      SPOT.map(function (p) { return star([p[1], p[2]], 7) + word(p[0], [p[1], p[2]], p[3], p[4], p[5], 13); }).join("") +
+      STAYS.map(function (s, i) { var c = pt(s.at); return '<a href="#c-' + s.id + '" aria-label="' + (i + 1) + "번 " + esc(s.n) + '"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="20" fill="transparent"/><circle class="pin" cx="' + c[0] + '" cy="' + c[1] + '" r="11"/><text class="n" x="' + c[0] + '" y="' + (+c[1] + 4.7) + '" text-anchor="middle" font-size="13">' + (i + 1) + "</text></a>"; }).join("") + "</svg>";
+  }
+  function miniMap(s) {
+    var c = pt(s.at);
+    return '<svg class="map" viewBox="0 0 360 330" role="img" aria-label="' + esc(s.n) + ' 위치">' + line(RIVER, "river", 9) + line(LOOP, "rail", 5) +
+      [["신주쿠", 35.69, 139.7004, 12, s.id === "ov" ? -16 : 12, "start"], ["시부야", 35.658, 139.7016, 12, s.id === "rp" ? -26 : 12, "start"], ["우에노", 35.7138, 139.7773, -12, 12, "end"]].map(function (p) { return word(p[0], [p[1], p[2]], p[3], p[4], p[5], 34, "soft"); }).join("") +
+      '<circle class="pin" cx="' + c[0] + '" cy="' + c[1] + '" r="19"/></svg>';
+  }
+  function strip(s) {
+    var arr = function (c, t, d) { return '<button type="button" class="arr ' + c + '" aria-label="' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>'; };
+    return '<div class="strip" tabindex="0" aria-label="' + esc(s.n) + ' 사진">' + s.ph.map(function (p, i) {
+      return "<figure" + (p[2] ? ' class="plan"' : "") + '><img src="/img/' + p[0] + '" alt="' + esc(p[1]) + '" width="1200" height="800" loading="lazy"><figcaption>' + esc(p[1]) + ", 사진 " + (i + 1) + "/" + s.ph.length + "</figcaption></figure>";
+    }).join("") + "</div>" + arr("prev", "이전 사진", "M15 5l-7 7 7 7") + arr("next", "다음 사진", "M9 5l7 7-7 7");
+  }
+  /* 사진 넘기기: 손가락으로 밀기, 화살표 버튼, 키보드 좌우 키가 같은 위치 값을 씁니다 */
+  function slider(box) {
+    var el = box.querySelector(".strip"), f = el.children, i = 0, t = 0, busy = 0;
+    function near() { var b = 0; for (var k = 0; k < f.length; k++) if (Math.abs(f[k].offsetLeft - f[0].offsetLeft - el.scrollLeft) < Math.abs(f[b].offsetLeft - f[0].offsetLeft - el.scrollLeft)) b = k; return el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 ? f.length - 1 : b; }
+    function mark() { box.querySelector(".prev").disabled = i === 0; box.querySelector(".next").disabled = i === f.length - 1; }
+    function go(k, now) {
+      i = Math.max(0, Math.min(f.length - 1, k)); busy = Date.now() + (now ? 0 : 700); mark();
+      if (f[i + 1]) f[i + 1].querySelector("img").loading = "eager";
+      var calm = now || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ left: f[i].offsetLeft - f[0].offsetLeft, behavior: calm ? "auto" : "smooth" });
+    }
+    el.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () { if (Date.now() > busy || near() === i) { i = near(); mark(); } }, 90); }, { passive: true });
+    box.querySelector(".prev").addEventListener("click", function () { go(i - 1); });
+    box.querySelector(".next").addEventListener("click", function () { go(i + 1); });
+    box.addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); go(i + (e.key === "ArrowRight" ? 1 : -1)); });
+    mark();
+    return { go: go, at: function () { return i; } };
+  }
+  var SL = {}, zoomed = null;
+  function openZoom(s, k) {
+    var z = $("zoom");
+    z.innerHTML = '<div class="shots"><div class="bar2"><b>' + esc(s.n) + '</b><button type="button" id="zoomClose">닫기</button></div>' + strip(s) + "</div>";
+    z.showModal(); document.documentElement.style.overflow = "hidden";
+    zoomed = { id: s.id, sl: slider(z.querySelector(".shots")) };
+    zoomed.sl.go(k, true); z.querySelector(".strip").focus();
+    $("zoomClose").addEventListener("click", function () { history.back(); });
+    history.pushState({ zoom: 1 }, "");
+  }
+  function closeZoom() {
+    if (!zoomed) return;
+    SL[zoomed.id].go(zoomed.sl.at(), true); zoomed = null;
+    $("zoom").close(); $("zoom").innerHTML = ""; document.documentElement.style.overflow = "";
+  }
   function card(s) {
-    return '<article class="card" id="c-' + s.id + '"><div class="shots"><div class="strip" tabindex="0" aria-label="' + esc(s.n) + ' 사진">' + s.ph.map(function (p, i) {
-      return "<figure" + (p[2] ? ' class="plan"' : "") + '><img src="/img/' + p[0] + '" alt="' + esc(p[1]) + '" width="720" height="480" loading="lazy"><figcaption>' + esc(p[1]) + ", 사진 " + (i + 1) + "/" + s.ph.length + "</figcaption></figure>";
-    }).join("") + '</div><span class="seal" hidden></span></div><h3>' + esc(s.n) + '</h3><p class="sub">' + esc(s.st) + ", " + (s.rate ? "별점 " + s.rate + ", " : "") + esc(s.rv) + '</p><p class="price"><b>한 사람 ' + Math.round(s.won / 60000) + "만 원</b><span>3박 총액 " + won(s.won) + "</span></p>" +
+    return '<article class="card" id="c-' + s.id + '"><div class="head">' + miniMap(s) + '<div><h3><span class="no">' + (STAYS.indexOf(s) + 1) + "</span>" + esc(s.n) + '</h3><p class="sub">' + esc(s.st) + ", " + (s.rate ? "별점 " + s.rate + ", " : "") + esc(s.rv) + '</p><p class="price"><b>한 사람 ' + Math.round(s.won / 60000) + "만 원</b><span>3박 총액 " + won(s.won) + "</span></p></div></div>" + '<div class="shots">' + strip(s) + '<span class="seal" hidden></span></div>' +
       (s.why ? '<p class="why"><b>조건에 걸리는 점</b>' + esc(s.why) + "</p>" : "") +
       "<dl><dt>침대</dt><dd>" + esc(s.bed) + "</dd><dt>욕실</dt><dd>" + esc(s.bath) + "</dd><dt>엘리베이터</dt><dd>" + esc(s.el) + "</dd><dt>위치</dt><dd>" + esc(s.loc) + "</dd><dt>택시</dt><dd>일정 전체를 합쳐 약 " + s.taxi + "</dd><dt>좋은 점</dt><dd>" + esc(s.good) + "</dd>" + (s.bad ? "<dt>아쉬운 점</dt><dd>" + esc(s.bad) + "</dd>" : "") + "</dl>" +
       '<a class="link" href="' + s.url + '" target="_blank" rel="noopener">에어비앤비에서 사진 더 보기</a>' +
@@ -304,6 +390,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   function initStay() {
     $("names").innerHTML = NAMES.map(function (n) { return '<button type="button" aria-pressed="false">' + n + "</button>"; }).join("");
     var ok = STAYS.filter(function (s) { return s.ok; }), no = STAYS.filter(function (s) { return !s.ok; });
+    $("where").innerHTML = bigMap() + "<div><ol>" + STAYS.map(function (s, i) { return '<li><a href="#c-' + s.id + '"><span class="no">' + (i + 1) + "</span>" + esc(s.n) + "</a></li>"; }).join("") + '</ol><p class="key">실제 위치를 같은 비율로 옮긴 약도입니다. 숙소는 에어비앤비가 공개한 대략의 위치입니다.</p></div>';
     $("cards").innerHTML = '<section class="group"><h2>조건을 모두 갖춘 ' + ok.length + "곳</h2><p>엘리베이터가 있고, 침대 6개와 샤워실 2곳을 갖췄습니다.</p>" + ok.map(card).join("") + '</section><section class="group"><h2>걸리는 점이 있는 ' + no.length + "곳</h2><p>장점이 있어 남겼지만, 붉은 칸을 꼭 읽고 골라 주세요.</p>" + no.map(card).join("") + "</section>";
     $("names").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.textContent !== st.name) choose(b.textContent); });
     $("dep").addEventListener("click", function (e) {
@@ -318,10 +405,12 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
       if (st[r] === id) st[r] = ""; else { st[r] = id; if (st[o] === id) st[o] = ""; }
       st.dirty = true; paint();
     });
-    $("cards").addEventListener("keydown", function (e) {
-      if (!e.target.classList.contains("strip") || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
-      e.preventDefault(); e.target.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * e.target.clientWidth * 0.9, behavior: "smooth" });
+    STAYS.forEach(function (s) {
+      var box = document.querySelector("#c-" + s.id + " .shots"); SL[s.id] = slider(box);
+      box.querySelector(".strip").addEventListener("click", function (e) { var g = e.target.closest("figure"); if (g) openZoom(s, Array.prototype.indexOf.call(g.parentNode.children, g)); });
     });
+    window.addEventListener("popstate", closeZoom);
+    $("zoom").addEventListener("cancel", function (e) { e.preventDefault(); history.back(); });
     $("memo").addEventListener("input", function () { st.dirty = true; paint(); });
     $("send").addEventListener("click", function () {
       if (!st.name) return needName();
