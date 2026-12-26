@@ -39,7 +39,7 @@ button, textarea, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
 .top { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--color-paper-2); border-bottom: 2px solid var(--color-ink); padding-top: env(safe-area-inset-top, 0px); }
-.top .wrap { display: flex; align-items: stretch; justify-content: space-between; gap: var(--space-md); }
+.top .wrap { min-height: 52px; display: flex; align-items: stretch; justify-content: space-between; gap: var(--space-md); }
 .top strong { font-family: var(--font-display); font-size: var(--text-lg); align-self: center; white-space: nowrap; }
 .top nav { display: flex; gap: var(--space-md); }
 .top nav a { display: flex; align-items: center; min-height: 52px; color: var(--color-ink-2); text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; white-space: nowrap; }
@@ -86,6 +86,7 @@ button, textarea, input { font: inherit; color: inherit; }
 .names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); margin-top: var(--space-sm); }
 .names button { min-height: 54px; border: 1px solid var(--color-ink); background: var(--color-paper-2); font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); cursor: pointer; }
 .names button:hover, .pick button:hover { background: var(--color-paper-3); }
+.pick.two { margin-top: var(--space-md); } .pick.two button { min-height: 80px; font-size: var(--text-lg); line-height: 1.35; } .two small { display: block; font-size: var(--text-xs); font-weight: 400; color: var(--color-ink-2); }
 .names button[aria-pressed="true"], .pick button[aria-pressed="true"] { background: var(--color-accent-wash); box-shadow: inset 0 0 0 3px var(--color-accent); }
 .msg { min-height: 1.6em; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
 .msg.err { color: var(--color-error); font-weight: 600; } .msg.ok { color: var(--color-success); }
@@ -130,19 +131,20 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 .rank img { width: 84px; height: 64px; object-fit: cover; } .rank b { display: block; line-height: 1.35; font-family: var(--font-display); } .rank span { display: block; font-size: var(--text-sm); color: var(--color-ink-2); }
 .rank .pt { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); white-space: nowrap; }
 .row { display: flex; justify-content: space-between; gap: var(--space-md); align-items: center; padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+.row .num { flex: none; font-family: var(--font-display); font-size: var(--text-lg); }
 .row button { flex: none; min-height: 44px; border: 0; background: none; color: var(--color-error); cursor: pointer; white-space: nowrap; } .row button:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><strong>도쿄 여행</strong>
-<nav aria-label="페이지"><a href="/" data-p="/">일정 안내</a><a href="/stay" data-p="/stay">숙소 투표</a></nav></div></header>
+<nav aria-label="페이지"><a href="/#vote" data-v="stay">투표</a><a href="/#plan" data-v="plan">일정 안내</a></nav></div></header>
 
 <main class="wrap" id="plan" hidden>
   <section class="lead">
     <h1>도쿄 3박 4일 일정</h1>
     <p>2027년 1월 14일 목요일부터 17일 일요일까지, 6명이 함께 갑니다. 여러분이 고른 곳 중 표가 많은 곳으로 하루에 큰 일정 두 개까지만 넣었습니다.</p>
-    <p class="draft">아직 초안입니다. 항공권과 숙소가 정해지면 시간이 바뀔 수 있습니다.</p>
+    <p class="draft">아직 초안입니다. 항공권과 숙소가 정해지면 시간이 바뀔 수 있습니다. 13일에 먼저 떠나는 분들의 첫날 일정은 인원이 정해지면 넣겠습니다.</p>
   </section>
   <nav class="days" aria-label="날짜" id="dayNav"></nav>
   <div id="dayList"></div>
@@ -157,18 +159,26 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     <li><b>바닥이 미끄럽지 않은 편한 신발</b><span>시장과 공원에서는 걷습니다.</span></li>
     <li><b>드시는 약</b><span>4일 치보다 하루 이틀 넉넉하게 가져오세요.</span></li>
   </ul></section>
-  <section class="next"><p>숙소는 아직 정하지 않았습니다. 사진을 보고 투표해 주세요.</p><a class="btn" href="/stay">숙소 투표하러 가기</a></section>
+  <section class="next"><p>출발일과 숙소는 아직 정하지 않았습니다. 투표해 주세요.</p><a class="btn" href="/#vote">투표하러 가기</a></section>
   <footer><details><summary>사진 출처 (위키미디어 공용)</summary><ul id="cred"></ul></details></footer>
 </main>
 
 <main class="wrap" id="stay" hidden>
   <section class="lead">
-    <h1>어느 숙소가 좋으세요?</h1>
-    <p>마음에 드는 곳을 1순위와 2순위로 하나씩 골라 주세요. 사진은 옆으로 밀면 더 나옵니다.</p>
+    <h1>출발일과 숙소를 골라 주세요</h1>
+    <p>이름을 누르고, 출발일과 숙소를 고른 뒤 화면 아래 붉은 버튼을 누르면 끝납니다.</p>
+    <p class="draft">고른 내용은 관리자만 봅니다. 다른 사람에게는 보이지 않습니다.</p>
   </section>
   <h2 class="q">먼저 이름을 눌러 주세요</h2>
   <div class="names" id="names" role="group" aria-label="이름"></div>
   <p class="msg" id="whoMsg" aria-live="polite"></p>
+  <section class="group"><h2>13일에 먼저 출발할 수 있으세요?</h2>
+    <p>14일 출발 항공권이 비쌉니다. 비용을 줄이려고 13일 수요일에 먼저 떠나는 선발대를 알아보고 있습니다. 꼭 가야 하는 것은 아니니 편하게 골라 주세요.</p>
+    <p>선발대는 도쿄에서 하룻밤을 더 묵습니다. 돌아오는 날은 17일로 같습니다.</p>
+    <div class="pick two" id="dep" role="group" aria-label="13일 출발"><button type="button" data-d="yes" aria-pressed="false">가능 (희망)<small>13일에 먼저 갈 수 있어요</small></button><button type="button" data-d="no" aria-pressed="false">불가<small>14일에 갈게요</small></button></div>
+  </section>
+  <section class="group"><h2>어느 숙소가 좋으세요?</h2>
+    <p>마음에 드는 곳을 1순위와 2순위로 하나씩 골라 주세요. 사진은 옆으로 밀면 더 나옵니다.</p></section>
   <div id="cards"></div>
   <label class="field">하고 싶은 말 (안 써도 됩니다)<textarea id="memo" maxlength="300" placeholder="예: 코골이가 심해서 방이 많은 곳이 좋아요"></textarea></label>
   <footer>가격은 12월 26일에 확인한 3박 총액입니다. 날짜가 지나면 바뀌거나 예약이 끝날 수 있습니다. 택시 시간은 지도 거리로 어림했습니다. 사진은 각 에어비앤비 숙소 페이지에서 가져왔습니다.</footer>
@@ -176,12 +186,13 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 <div class="bar" id="bar" hidden><div class="wrap"><p id="sum" aria-live="polite"></p><button class="btn" id="send" type="button">투표 보내기</button></div></div>
 
 <main class="wrap" id="admin" hidden>
-  <section class="lead" id="loginBox"><h1>숙소 투표 결과</h1>
+  <section class="lead" id="loginBox"><h1>투표 결과</h1>
     <label class="field">관리자 코드<input type="password" id="code" inputmode="numeric" autocomplete="off"></label>
     <p class="msg" id="loginMsg" aria-live="polite"></p><button class="btn" id="login" type="button">들어가기</button></section>
   <div id="dash" hidden>
-    <section class="lead"><h1>숙소 투표 결과</h1><p id="cnt"></p><div class="chips" id="chips"></div></section>
-    <section class="group"><h2>득표 순위</h2><p>1순위는 2점, 2순위는 1점으로 셉니다.</p><div id="ranks"></div></section>
+    <section class="lead"><h1>투표 결과</h1><p id="cnt"></p><div class="chips" id="chips"></div></section>
+    <section class="group"><h2>13일 선발대</h2><div id="depRes"></div></section>
+    <section class="group"><h2>숙소 득표 순위</h2><p>1순위는 2점, 2순위는 1점으로 셉니다.</p><div id="ranks"></div></section>
     <section class="group"><h2>사람별 선택</h2><div id="rows"></div><p class="msg" id="admMsg" aria-live="polite"></p><button class="btn" id="reload" type="button">새로고침</button></section>
   </div>
   <footer></footer>
@@ -228,10 +239,18 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     });
   }
   var path = location.pathname.length > 1 ? location.pathname.replace(/\/+$/, "") : "/";
-  Array.prototype.forEach.call(document.querySelectorAll(".top a"), function (a) { if (a.getAttribute("data-p") === path) a.setAttribute("aria-current", "page"); });
+  function show(first) {
+    var h = location.hash, plan = h === "#plan" || /^#d[1-4]$/.test(h), was = $("plan").hidden;
+    $("plan").hidden = !plan; $("stay").hidden = plan; $("bar").hidden = plan;
+    document.body.className = plan ? "" : "votes";
+    document.title = plan ? "도쿄 여행 일정 안내" : "도쿄 여행 투표";
+    Array.prototype.forEach.call(document.querySelectorAll(".top a"), function (a) {
+      if ((a.getAttribute("data-v") === "plan") === plan) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (plan && h !== "#plan") $(h.slice(1)).scrollIntoView(); else if (!first && was === plan) window.scrollTo(0, 0);
+  }
 
   function initPlan() {
-    $("plan").hidden = false;
     $("dayNav").innerHTML = DAYS.map(function (d, i) { return '<a href="#d' + (i + 1) + '">' + d.d + "<small>" + d.w + "요일</small></a>"; }).join("");
     $("dayList").innerHTML = DAYS.map(function (d, i) {
       return '<section class="day" id="d' + (i + 1) + '"><div class="day-h"><h2>' + d.d + " " + d.w + "요일, " + esc(d.t) + "</h2><p>" + esc(d.s) + "</p></div><ol>" + d.l.map(function (x) {
@@ -243,7 +262,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     $("cred").innerHTML = Object.keys(CRED).map(function (k) { var c = CRED[k]; return "<li>" + esc(nm[k] || k) + ": " + esc(c[0] || "작자 미상") + ", " + esc(c[1]) + ', <a href="' + esc(c[2]) + '">원본</a></li>'; }).join("");
   }
 
-  var st = { name: "", first: "", second: "", dirty: false, sent: false, seq: 0 };
+  var st = { name: "", depart: "", first: "", second: "", dirty: false, sent: false, seq: 0 };
   function card(s) {
     return '<article class="card" id="c-' + s.id + '"><div class="shots"><div class="strip" tabindex="0" aria-label="' + esc(s.n) + ' 사진">' + s.ph.map(function (p, i) {
       return "<figure" + (p[2] ? ' class="plan"' : "") + '><img src="/img/' + p[0] + '" alt="' + esc(p[1]) + '" width="720" height="480" loading="lazy"><figcaption>' + esc(p[1]) + ", 사진 " + (i + 1) + "/" + s.ph.length + "</figcaption></figure>";
@@ -255,7 +274,8 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   }
   function paint() {
     Array.prototype.forEach.call(document.querySelectorAll("#names button"), function (b) { b.setAttribute("aria-pressed", String(b.textContent === st.name)); });
-    Array.prototype.forEach.call(document.querySelectorAll(".pick button"), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll("#dep button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-d") === st.depart)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#cards .pick button"), function (b) {
       var on = st[b.getAttribute("data-r")] === b.getAttribute("data-id");
       b.setAttribute("aria-pressed", String(on));
       b.textContent = (b.getAttribute("data-r") === "first" ? "1순위" : "2순위") + (on ? "로 골랐어요" : "로 고르기");
@@ -264,27 +284,33 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
       var e = document.querySelector("#c-" + s.id + " .seal"), r = st.first === s.id ? 1 : st.second === s.id ? 2 : 0;
       e.hidden = !r; e.className = "seal s" + r; e.textContent = r ? r + "순위" : "";
     });
-    var h = st.first || st.second ? "1순위 " + (st.first ? esc(BY[st.first].n) : "아직 없음") + "<br>2순위 " + (st.second ? esc(BY[st.second].n) : "아직 없음") : "아직 고르지 않았습니다";
-    if (st.dirty && st.first) h += "<br><em>버튼을 눌러야 전달됩니다</em>"; else if (st.sent) h += "<br>전달됐습니다. 다시 바꿀 수 있습니다";
+    var h = st.depart || st.first || st.second ? "13일 출발 " + (st.depart === "yes" ? "가능" : st.depart === "no" ? "불가" : "<em>아직</em>") + "<br>1순위 " + (st.first ? esc(BY[st.first].n) : "<em>아직</em>") + (st.second ? "<br>2순위 " + esc(BY[st.second].n) : "") : "아직 고르지 않았습니다";
+    if (st.dirty && st.first && st.depart) h += "<br><em>버튼을 눌러야 전달됩니다</em>"; else if (st.sent) h += "<br>전달됐습니다. 다시 바꿀 수 있습니다";
     $("sum").innerHTML = h;
   }
   function say(t, c) { $("whoMsg").className = "msg " + (c || ""); $("whoMsg").textContent = t; }
+  function mine() { try { return JSON.parse(store("tt.mine") || "null"); } catch (e) { return null; } }
   function choose(n) {
-    st.name = n; st.first = ""; st.second = ""; st.dirty = false; st.sent = false; $("memo").value = "";
+    st.name = n; st.depart = ""; st.first = ""; st.second = ""; st.dirty = false; st.sent = false; $("memo").value = "";
     var seq = ++st.seq; store("tt.name", n); say("불러오는 중입니다"); paint();
     api("/api/vote?name=" + encodeURIComponent(n)).then(function (j) {
       if (seq !== st.seq) return;
-      if (j.vote && !st.dirty) { st.first = BY[j.vote.first] ? j.vote.first : ""; st.second = BY[j.vote.second] ? j.vote.second : ""; $("memo").value = j.vote.memo || ""; st.sent = true; }
-      say(j.vote ? n + " 님이 전에 고른 것을 불러왔습니다." : n + " 님, 아래에서 골라 주세요.", "ok"); paint();
+      var m = mine(), own = j.voted && m && m.name === n;
+      if (own && !st.dirty) { st.depart = m.depart; st.first = BY[m.first] ? m.first : ""; st.second = BY[m.second] ? m.second : ""; $("memo").value = m.memo || ""; st.sent = true; }
+      say(own ? n + " 님이 이 휴대폰에서 보낸 투표입니다. 바꿔서 다시 보낼 수 있습니다." : j.voted ? n + " 님은 이미 투표했습니다. 바꾸려면 다시 골라서 보내 주세요." : n + " 님, 아래에서 골라 주세요.", "ok"); paint();
     }).catch(function (e) { if (seq === st.seq) say(e.message, "err"); });
   }
   function needName() { say("먼저 이름을 눌러 주세요.", "err"); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function initStay() {
-    $("stay").hidden = false; $("bar").hidden = false; document.body.className = "votes";
     $("names").innerHTML = NAMES.map(function (n) { return '<button type="button" aria-pressed="false">' + n + "</button>"; }).join("");
     var ok = STAYS.filter(function (s) { return s.ok; }), no = STAYS.filter(function (s) { return !s.ok; });
     $("cards").innerHTML = '<section class="group"><h2>조건을 모두 갖춘 ' + ok.length + "곳</h2><p>엘리베이터가 있고, 침대 6개와 샤워실 2곳을 갖췄습니다.</p>" + ok.map(card).join("") + '</section><section class="group"><h2>걸리는 점이 있는 ' + no.length + "곳</h2><p>장점이 있어 남겼지만, 붉은 칸을 꼭 읽고 골라 주세요.</p>" + no.map(card).join("") + "</section>";
     $("names").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.textContent !== st.name) choose(b.textContent); });
+    $("dep").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (!st.name) return needName();
+      st.depart = b.getAttribute("data-d"); st.dirty = true; paint();
+    });
     $("cards").addEventListener("click", function (e) {
       var b = e.target.closest(".pick button"); if (!b) return;
       if (!st.name) return needName();
@@ -299,31 +325,36 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     $("memo").addEventListener("input", function () { st.dirty = true; paint(); });
     $("send").addEventListener("click", function () {
       if (!st.name) return needName();
+      if (!st.depart) { $("sum").innerHTML = "<em>13일 출발이 되는지 골라 주세요</em>"; $("dep").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
       if (!st.first) { $("sum").innerHTML = "<em>1순위 숙소를 하나 골라 주세요</em>"; return; }
-      var b = $("send"), seq = st.seq, was = [st.first, st.second, $("memo").value].join("|");
+      var b = $("send"), seq = st.seq, v = { name: st.name, depart: st.depart, first: st.first, second: st.second, memo: $("memo").value }, now = function () { return [st.depart, st.first, st.second, $("memo").value].join("|"); }, was = now();
       b.disabled = true; b.textContent = "보내는 중";
-      api("/api/vote", { name: st.name, first: st.first, second: st.second, memo: $("memo").value }).then(function () {
-        if (seq === st.seq) { st.sent = true; st.dirty = [st.first, st.second, $("memo").value].join("|") !== was; paint(); }
+      api("/api/vote", v).then(function () {
+        store("tt.mine", JSON.stringify(v));
+        if (seq === st.seq) { st.sent = true; st.dirty = now() !== was; paint(); }
         b.disabled = false; b.textContent = "투표 보내기";
       }).catch(function (e) { b.disabled = false; b.textContent = "다시 보내기"; $("sum").innerHTML = "<em>" + esc(e.message) + "</em>"; });
     });
-    window.addEventListener("beforeunload", function (e) { if (st.dirty && st.first) { e.preventDefault(); e.returnValue = ""; } });
+    window.addEventListener("beforeunload", function (e) { if (st.dirty) { e.preventDefault(); e.returnValue = ""; } });
     paint(); var last = store("tt.name"); if (NAMES.indexOf(last) >= 0) choose(last);
   }
 
   function initAdmin() {
-    $("admin").hidden = false; var code = "", ask = "";
+    $("admin").hidden = false; document.querySelector(".top nav").hidden = true; var code = "", ask = "";
     function draw(j) {
       var V = {}; j.votes.forEach(function (v) { V[v.name] = v; });
       $("cnt").textContent = j.names.length + "명 중 " + j.votes.length + "명이 투표했습니다.";
       $("chips").innerHTML = j.names.map(function (n) { return '<span class="' + (V[n] ? "done" : "") + '">' + esc(n) + (V[n] ? " 완료" : " 아직") + "</span>"; }).join("");
+      var who = function (d) { return j.votes.filter(function (v) { return v.depart === d; }).map(function (v) { return v.name; }); }, y = who("yes"), n0 = who("no");
+      var rest = j.names.filter(function (n) { return y.indexOf(n) < 0 && n0.indexOf(n) < 0; });
+      $("depRes").innerHTML = [["가능 (희망)", y], ["불가", n0], ["아직 답 없음", rest]].map(function (g) { return '<div class="row"><div><b>' + g[0] + "</b><br>" + (g[1].length ? esc(g[1].join(", ")) : "없음") + '</div><b class="num">' + g[1].length + "명</b></div>"; }).join("");
       var R = STAYS.map(function (s) {
         var a = j.votes.filter(function (v) { return v.first === s.id; }), b = j.votes.filter(function (v) { return v.second === s.id; });
         return { s: s, a: a, b: b, p: a.length * 2 + b.length };
       }).sort(function (x, y) { return y.p - x.p || y.a.length - x.a.length; });
       var nm = function (l) { return l.map(function (v) { return esc(v.name); }).join(", "); };
       $("ranks").innerHTML = R.map(function (r) { return '<div class="rank"><img src="/img/' + r.s.ph[0][0] + '" alt=""><div><b>' + esc(r.s.n) + "</b>" + (r.a.length ? "<span>1순위: " + nm(r.a) + "</span>" : "") + (r.b.length ? "<span>2순위: " + nm(r.b) + "</span>" : "") + (r.s.ok ? "" : "<span>걸리는 점 있음</span>") + '<a class="link" href="' + r.s.url + '" target="_blank" rel="noopener">에어비앤비</a></div><span class="pt">' + r.p + "점</span></div>"; }).join("");
-      $("rows").innerHTML = j.votes.length ? j.votes.map(function (v) { return '<div class="row"><div><b>' + esc(v.name) + "</b><br>1순위 " + esc(BY[v.first] ? BY[v.first].n : "-") + ", 2순위 " + esc(BY[v.second] ? BY[v.second].n : "없음") + (v.memo ? "<br>" + esc(v.memo) : "") + '</div><button type="button" data-n="' + esc(v.name) + '">' + (ask === v.name ? "정말 지우기" : "지우기") + "</button></div>"; }).join("") : "<p>아직 투표가 없습니다.</p>";
+      $("rows").innerHTML = j.votes.length ? j.votes.map(function (v) { return '<div class="row"><div><b>' + esc(v.name) + "</b><br>13일 출발 " + (v.depart === "yes" ? "가능" : v.depart === "no" ? "불가" : "답 없음") + "<br>1순위 " + esc(BY[v.first] ? BY[v.first].n : "-") + ", 2순위 " + esc(BY[v.second] ? BY[v.second].n : "없음") + (v.memo ? "<br>" + esc(v.memo) : "") + '</div><button type="button" data-n="' + esc(v.name) + '">' + (ask === v.name ? "정말 지우기" : "지우기") + "</button></div>"; }).join("") : "<p>아직 투표가 없습니다.</p>";
     }
     var last = null;
     function go(action, n) { return api("/api/admin", { code: code, action: action, name: n }).then(function (j) { last = j; draw(j); $("loginBox").hidden = true; $("dash").hidden = false; }); }
@@ -334,7 +365,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     $("reload").addEventListener("click", function () { go("all").catch(bad); });
     $("rows").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var n = b.getAttribute("data-n"); if (ask !== n) { ask = n; draw(last); return; } ask = ""; go("clear", n).catch(bad); });
   }
-  if (path === "/stay") initStay(); else if (path === "/admin") initAdmin(); else initPlan();
+  if (path === "/admin") initAdmin(); else { initPlan(); initStay(); show(true); window.addEventListener("hashchange", function () { show(false); }); }
 })();
 </script>
 </body>
