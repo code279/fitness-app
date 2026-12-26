@@ -62,7 +62,8 @@ async function api(request, env, url) {
     if (IDS.indexOf(b.first) < 0) return json({ error: "1순위 숙소를 골라 주세요" }, 400);
     const second = IDS.indexOf(b.second) >= 0 && b.second !== b.first ? b.second : "";
     const memo = typeof b.memo === "string" ? b.memo.slice(0, 300) : "";
-    await db.prepare("INSERT INTO votes (name, depart, first, second, memo, updated_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(name) DO UPDATE SET depart = excluded.depart, first = excluded.first, second = excluded.second, memo = excluded.memo, updated_at = excluded.updated_at").bind(b.name, b.depart, b.first, second, memo, new Date().toISOString()).run();
+    const put = await db.prepare("INSERT INTO votes (name, depart, first, second, memo, updated_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(name) DO NOTHING").bind(b.name, b.depart, b.first, second, memo, new Date().toISOString()).run();
+    if (!put.meta || !put.meta.changes) return json({ error: "이미 제출하였습니다. 바꾸려면 관리자에게 말씀해 주세요." }, 409);
     return json({ ok: true });
   }
   if (path === "/api/admin" && request.method === "POST") {

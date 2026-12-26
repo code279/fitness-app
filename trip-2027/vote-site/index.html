@@ -196,7 +196,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 <main class="wrap" id="stay" hidden>
   <section class="lead">
     <h1>출발일과 숙소를 골라 주세요</h1>
-    <p>이름을 누르고, 출발일과 숙소를 고른 뒤 화면 아래 붉은 버튼을 누르면 끝납니다.</p>
+    <p>이름을 누르고, 출발일과 숙소를 고른 뒤 화면 아래 붉은 버튼을 누르면 끝납니다. 한 번 보내면 마감되니 확인하고 눌러 주세요.</p>
     <p class="draft">고른 내용은 관리자만 봅니다. 다른 사람에게는 보이지 않습니다.</p>
   </section>
   <h2 class="q">먼저 이름을 눌러 주세요</h2>
@@ -297,7 +297,8 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     $("cred").innerHTML = Object.keys(CRED).map(function (k) { var c = CRED[k]; return "<li>" + esc(nm[k] || k) + ": " + esc(c[0] || "작자 미상") + ", " + esc(c[1]) + ', <a href="' + esc(c[2]) + '">원본</a></li>'; }).join("");
   }
 
-  var st = { name: "", depart: "", first: "", second: "", dirty: false, sent: false, seq: 0 };
+  var st = { name: "", depart: "", first: "", second: "", dirty: false, sent: false, closed: false, seq: 0 };
+  var DONE = "이미 제출하였습니다. 바꾸려면 관리자에게 말씀해 주세요.";
   /* 약도: 야마노테선 역과 스미다강 다리의 실제 좌표를 같은 비율로 옮겨 그립니다 */
   var LOOP = [[35.6197,139.7286],[35.6264,139.7234],[35.634,139.7158],[35.6467,139.7101],[35.658,139.7016],[35.6702,139.7027],[35.683,139.702],[35.69,139.7004],[35.7013,139.7],[35.7127,139.7038],[35.7212,139.7066],[35.7295,139.7109],[35.7317,139.7284],[35.7334,139.7393],[35.7365,139.747],[35.7381,139.7608],[35.7321,139.7668],[35.7278,139.771],[35.7215,139.778],[35.7138,139.7773],[35.7074,139.7746],[35.6984,139.7731],[35.6917,139.7709],[35.6812,139.7671],[35.675,139.7628],[35.6663,139.7583],[35.6554,139.7571],[35.6457,139.7476],[35.6355,139.7407],[35.6285,139.7387],[35.6197,139.7286]];
   var RIVER = [[35.7475,139.79],[35.739,139.7975],[35.7268,139.8087],[35.7137,139.8035],[35.7106,139.7985],[35.7003,139.793],[35.6952,139.7885],[35.6863,139.7925],[35.6763,139.787],[35.6705,139.7815],[35.6622,139.7748],[35.65,139.766],[35.638,139.7615]];
@@ -377,19 +378,23 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
       e.hidden = !r; e.className = "seal s" + r; e.textContent = r ? r + "순위" : "";
     });
     var h = st.depart || st.first || st.second ? "출발일 " + (st.depart === "yes" ? "13일" : st.depart === "no" ? "14일" : "<em>아직</em>") + "<br>1순위 " + (st.first ? esc(BY[st.first].n) : "<em>아직</em>") + (st.second ? "<br>2순위 " + esc(BY[st.second].n) : "") : "아직 고르지 않았습니다";
-    if (st.dirty && st.first && st.depart) h += "<br><em>버튼을 눌러야 전달됩니다</em>"; else if (st.sent) h += "<br>전달됐습니다. 다시 바꿀 수 있습니다";
+    if (st.closed) h = "<em>" + (st.sent ? "제출이 완료됐습니다" : "이미 제출하였습니다") + "</em>" + (st.first ? "<br>" + h : "");
+    else if (st.dirty && st.first && st.depart) h += "<br><em>보낸 뒤에는 바꿀 수 없습니다</em>";
+    if (!st.busy) { $("send").disabled = st.closed; $("send").textContent = st.closed ? "투표 마감" : "투표 보내기"; }
+    $("memo").disabled = st.closed;
     $("sum").innerHTML = h;
   }
   function say(t, c) { $("whoMsg").className = "msg " + (c || ""); $("whoMsg").textContent = t; }
   function mine() { try { return JSON.parse(store("tt.mine") || "null"); } catch (e) { return null; } }
   function choose(n) {
-    st.name = n; st.depart = ""; st.first = ""; st.second = ""; st.dirty = false; st.sent = false; $("memo").value = "";
+    st.name = n; st.depart = ""; st.first = ""; st.second = ""; st.dirty = false; st.sent = false; st.closed = false; $("memo").value = "";
     var seq = ++st.seq; store("tt.name", n); say("불러오는 중입니다"); paint();
     api("/api/vote?name=" + encodeURIComponent(n)).then(function (j) {
       if (seq !== st.seq) return;
       var m = mine(), own = j.voted && m && m.name === n;
       if (own && !st.dirty) { st.depart = m.depart; st.first = BY[m.first] ? m.first : ""; st.second = BY[m.second] ? m.second : ""; $("memo").value = m.memo || ""; st.sent = true; }
-      say(own ? n + " 님이 이 휴대폰에서 보낸 투표입니다. 바꿔서 다시 보낼 수 있습니다." : j.voted ? n + " 님은 이미 투표했습니다. 바꾸려면 다시 골라서 보내 주세요." : n + " 님, 아래에서 골라 주세요.", "ok"); paint();
+      if (j.voted) { st.closed = true; if (!own) { st.depart = ""; st.first = ""; st.second = ""; } st.dirty = false; st.sent = false; }
+      say(j.voted ? n + " 님은 " + DONE : n + " 님, 아래에서 골라 주세요.", j.voted ? "err" : "ok"); paint();
     }).catch(function (e) { if (seq === st.seq) say(e.message, "err"); });
   }
   function needName() { say("먼저 이름을 눌러 주세요.", "err"); window.scrollTo({ top: 0, behavior: "smooth" }); }
@@ -402,11 +407,13 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     $("dep").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (!st.name) return needName();
+      if (st.closed) return say(st.name + " 님은 " + DONE, "err");
       st.depart = b.getAttribute("data-d"); st.dirty = true; paint();
     });
     $("cards").addEventListener("click", function (e) {
       var b = e.target.closest(".pick button"); if (!b) return;
       if (!st.name) return needName();
+      if (st.closed) { b.closest(".card").querySelector(".moved").textContent = DONE; return; }
       var r = b.getAttribute("data-r"), o = r === "first" ? "second" : "first", id = b.getAttribute("data-id");
       var old = st[r], rn = r === "first" ? "1순위" : "2순위", on = r === "first" ? "2순위" : "1순위", t = "";
       if (old === id) { st[r] = ""; t = rn + " 선택을 취소했습니다."; }
@@ -430,13 +437,18 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
       if (!st.name) return needName();
       if (!st.depart) { $("sum").innerHTML = "<em>출발일을 골라 주세요</em>"; $("dep").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
       if (!st.first) { $("sum").innerHTML = "<em>1순위 숙소를 하나 골라 주세요</em>"; return; }
-      var b = $("send"), seq = st.seq, v = { name: st.name, depart: st.depart, first: st.first, second: st.second, memo: $("memo").value }, now = function () { return [st.depart, st.first, st.second, $("memo").value].join("|"); }, was = now();
-      b.disabled = true; b.textContent = "보내는 중";
+      var b = $("send"), seq = st.seq, v = { name: st.name, depart: st.depart, first: st.first, second: st.second, memo: $("memo").value };
+      st.busy = true; b.disabled = true; b.textContent = "보내는 중";
       api("/api/vote", v).then(function () {
         store("tt.mine", JSON.stringify(v));
-        if (seq === st.seq) { st.sent = true; st.dirty = now() !== was; paint(); }
-        b.disabled = false; b.textContent = "투표 보내기";
-      }).catch(function (e) { b.disabled = false; b.textContent = "다시 보내기"; $("sum").innerHTML = "<em>" + esc(e.message) + "</em>"; });
+        st.busy = false;
+        if (seq === st.seq) { st.depart = v.depart; st.first = v.first; st.second = v.second; $("memo").value = v.memo; st.sent = true; st.closed = true; st.dirty = false; say(st.name + " 님, 제출이 완료됐습니다. 고맙습니다.", "ok"); }
+        paint();
+      }).catch(function (e) {
+        st.busy = false;
+        if (seq !== st.seq) return paint();
+        if (e.message.indexOf("이미 제출") === 0) { st.closed = true; st.depart = ""; st.first = ""; st.second = ""; st.dirty = false; say(st.name + " 님은 " + DONE, "err"); return paint(); }
+        b.disabled = false; b.textContent = "다시 보내기"; $("sum").innerHTML = "<em>" + esc(e.message) + "</em>"; });
     });
     window.addEventListener("beforeunload", function (e) { if (st.dirty) { e.preventDefault(); e.returnValue = ""; } });
     paint(); var last = store("tt.name"); if (NAMES.indexOf(last) >= 0) choose(last);
