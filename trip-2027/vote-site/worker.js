@@ -58,7 +58,7 @@ async function api(request, env, url) {
   if (!b || typeof b !== "object") return json({ error: "잘못된 요청입니다" }, 400);
   if (path === "/api/vote" && request.method === "POST") {
     if (NAMES.indexOf(b.name) < 0) return json({ error: "이름을 먼저 눌러 주세요" }, 400);
-    if (b.depart !== "yes" && b.depart !== "no") return json({ error: "13일 출발이 되는지 골라 주세요" }, 400);
+    if (b.depart !== "yes" && b.depart !== "no") return json({ error: "출발일을 골라 주세요" }, 400);
     if (IDS.indexOf(b.first) < 0) return json({ error: "1순위 숙소를 골라 주세요" }, 400);
     const second = IDS.indexOf(b.second) >= 0 && b.second !== b.first ? b.second : "";
     const memo = typeof b.memo === "string" ? b.memo.slice(0, 300) : "";
