@@ -352,7 +352,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     $("zoom").close(); $("zoom").innerHTML = ""; document.documentElement.style.overflow = "";
   }
   function card(s) {
-    return '<article class="card" id="c-' + s.id + '"><div class="head">' + miniMap(s) + '<div><h3><span class="no">' + (STAYS.indexOf(s) + 1) + "</span>" + esc(s.n) + '</h3><p class="sub">' + esc(s.st) + ", " + (s.rate ? "별점 " + s.rate + ", " : "") + esc(s.rv) + '</p><p class="price"><b>한 사람 ' + Math.round(s.won / 60000) + "만 원</b><span>3박 총액 " + won(s.won) + "</span></p></div></div>" + '<div class="shots">' + strip(s) + '<span class="seal" hidden></span></div>' +
+    return '<article class="card" id="c-' + s.id + '"><div class="head">' + miniMap(s) + '<div><h3><span class="no">' + (STAYS.indexOf(s) + 1) + "</span>" + esc(s.n) + '</h3><p class="sub">' + esc(s.st) + ", " + (s.rate ? "별점 " + s.rate + ", " : "") + esc(s.rv) + '</p><p class="price"><b>1박 약 ' + Math.round(s.won / 30000) + "만 원</b><span>3박 총액 " + won(s.won) + "</span></p></div></div>" + '<div class="shots">' + strip(s) + '<span class="seal" hidden></span></div>' +
       (s.why ? '<p class="why"><b>조건에 걸리는 점</b>' + esc(s.why) + "</p>" : "") +
       "<dl><dt>침대</dt><dd>" + esc(s.bed) + "</dd><dt>욕실</dt><dd>" + esc(s.bath) + "</dd><dt>엘리베이터</dt><dd>" + esc(s.el) + "</dd><dt>위치</dt><dd>" + esc(s.loc) + "</dd><dt>택시</dt><dd>일정 전체를 합쳐 약 " + s.taxi + "</dd><dt>좋은 점</dt><dd>" + esc(s.good) + "</dd>" + (s.bad ? "<dt>아쉬운 점</dt><dd>" + esc(s.bad) + "</dd>" : "") + "</dl>" +
       '<a class="link" href="' + s.url + '" target="_blank" rel="noopener">에어비앤비에서 사진 더 보기</a>' +
