@@ -1,0 +1,233 @@
+(function () {
+  var NAMES = ["일룡이", "이룡이", "삼룡이", "사룡이", "오룡이", "육룡이"], FIRST = ["삼룡이", "오룡이", "육룡이"];
+  var H = [35.7032, 139.7071], G = [35.7119, 139.7004], NRT = [35.7731, 140.3873], NIP = [35.728, 139.7708];
+  var PL = {
+    omo: ["오모이데요코초", "新宿西口 思い出横丁", [35.6931, 139.6996]], donki: ["돈키호테 가부키초점", "ドン・キホーテ 新宿歌舞伎町店", [35.6939, 139.7015]],
+    tsu: ["쓰키지 장외시장", "築地場外市場", [35.6654, 139.7707]], sky1: ["시부야 스카이", "渋谷スクランブルスクエア", [35.6585, 139.7023]],
+    ebi: ["에비스 요코초", "恵比寿横丁", [35.6478, 139.7118]], ueno: ["우에노 아메요코 시장", "アメ横商店街（上野）", [35.71, 139.7745]],
+    tree: ["도쿄 스카이트리", "東京スカイツリー", [35.7101, 139.8107]], kabu: ["신주쿠 가부키초", "新宿東宝ビル（歌舞伎町）", [35.6951, 139.7019]],
+    meiji: ["메이지 신궁", "明治神宮 原宿口", [35.6702, 139.7027]], baba: ["다카다노바바역", "高田馬場駅", [35.7127, 139.7038]], nrt: ["나리타공항", "成田空港", NRT], nip: ["닛포리역", "日暮里駅", NIP],
+    h14: ["신주쿠 숙소", "", H], h13: ["13일 숙소", "", G]
+  };
+  /* 이동 m: [수단, 출발, 도착, 거리, 분, 요금 글, 합계 엔, 지도 방식] */
+  var DAYS = [
+    { d: 13, w: "수", t: "선발대 3명 먼저 출발", l: [
+      { i: "a1", w: "a", k: "fly", h: "15시대", t: "청주공항 출발", s: "공항에는 두 시간 전까지 오세요. 정확한 시각은 항공권을 예매하면 바꿉니다." },
+      { i: "a2", w: "a", k: "stop", h: "17시대", t: "나리타 도착, 입국 심사", s: "Visit Japan Web QR을 미리 켜 두세요. 공항에서 스카이라이너 표를 받고, 갤럭시는 교통카드도 삽니다.", at: "nrt" },
+      { i: "a3", w: "a", k: "move", h: "19:03", m: ["스카이라이너와 야마노테선", "nrt", "baba", "", 73, "세 명 8,370엔", 8370, "r"], s: "공항 제2빌딩역에서 타고 닛포리역에서 야마노테선(신주쿠 방면)으로 갈아탑니다. 열차는 20분마다 있어 놓쳐도 됩니다. 캐리어가 버거우면 닛포리에서 숙소까지 택시로 29분, 약 4,500엔입니다." },
+      { i: "a4", w: "a", k: "rest", h: "20:20", t: "숙소에 짐 놓기", s: "역에서 가깝습니다. 들어가는 방법은 숙소 안내 메시지를 보세요.", at: "h13" },
+      { i: "a5", w: "a", k: "meal", h: "20:40", t: "저녁", meal: "d13", n: 3, s: "따뜻한 한 끼부터 먹습니다." },
+      { i: "a6", w: "a", k: "meal", h: "22:00", t: "2차로 오뎅과 맥주", meal: "n13", n: 3, s: "피곤하면 건너뛰어도 됩니다." }] },
+    { d: 14, w: "목", t: "여섯 명이 만나 신주쿠에서 저녁", l: [
+      { i: "b1", w: "a", k: "rest", h: "10:00", t: "체크아웃, 짐은 문 쪽에", s: "호스트가 14시 전까지 캐리어 3개를 맡아 주기로 했습니다.", at: "h13" },
+      { i: "b2", w: "a", k: "move", h: "10:15", m: ["야마노테선 전철", "h13", "meiji", "", 28, "세 명 약 600엔", 600, "r"], s: "다카다노바바역에서 하라주쿠역까지 갈아타지 않습니다. 교통카드를 찍고 탑니다." },
+      { i: "b3", w: "a", k: "stop", h: "10:45", t: "메이지 신궁", s: "숲길을 걷는 신사입니다. 입장료가 없습니다.", y: "약 1시간", at: "meiji" },
+      { i: "b4", w: "a", k: "move", h: "11:45", m: ["야마노테선 전철", "meiji", "baba", "", 28, "세 명 약 600엔", 600, "r"], s: "하라주쿠역에서 다카다노바바역으로 돌아옵니다." },
+      { i: "b5", w: "a", k: "meal", h: "12:15", t: "점심", meal: "l14", n: 3, s: "숙소 근처에서 먹고 13시 30분까지 짐을 찾습니다." },
+      { i: "b6", w: "a", k: "move", h: "13:45", m: ["택시 1대", "h13", "donki", "2.6km", 12, "약 1,400엔", 1400, "d"], s: "짐을 찾아 신주쿠로 갑니다. 돈키호테 1층 짐 보관소(ecbo)는 9시부터 22시까지, 캐리어 하나에 하루 800엔입니다." },
+      { i: "b7", w: "a", k: "stop", h: "14:00", t: "짐 맡기고 신주쿠에서 쉬기", s: "카페에서 쉬거나 백화점을 둘러봅니다. 14일 숙소가 짐을 먼저 받아 주면 보관소는 건너뜁니다.", y: "약 1시간 40분", at: "donki" },
+      { i: "b8", w: "a", k: "move", h: "15:45", m: ["택시 1대", "donki", "h14", "1.8km", 10, "약 1,100엔", 1100, "d"], s: "짐을 찾아 숙소로 갑니다." },
+      { i: "c1", w: "b", k: "fly", h: "09:45", t: "청주공항 출발", s: "에어로케이, 11:55 나리타 도착. 공항에는 두 시간 전까지 오세요." },
+      { i: "c2", w: "b", k: "stop", h: "11:55", t: "나리타 도착, 입국하고 점심", s: "Visit Japan Web QR을 미리 켜 두세요. 점심은 공항에서 가볍게 먹고 스카이라이너 표를 받습니다.", at: "nrt" },
+      { i: "c3", w: "b", k: "move", h: "14:42", m: ["스카이라이너", "nrt", "nip", "", 36, "세 명 7,740엔", 7740, "r"], s: "공항 제2빌딩역에서 닛포리역까지 앉아서 갑니다. 20분마다 있습니다. 제3터미널에서 역까지는 무료 버스나 걸어서 15분을 잡으세요." },
+      { i: "c4", w: "b", k: "move", h: "15:25", m: ["택시 1대", "nip", "h14", "8.7km", 30, "약 4,500엔", 4500, "d"], s: "역 앞 택시 승강장에서 탑니다. 전철로 갈아타면 싸지만 짐을 들고 17분쯤 걸어야 합니다." },
+      { i: "e1", k: "rest", h: "16:00", t: "숙소에서 모두 만나 휴식", s: "여섯 명이 함께 체크인하고 쉽니다.", at: "h14" },
+      { i: "e2", k: "move", h: "17:45", m: ["택시 2대", "h14", "omo", "2.0km", 12, "한 대 약 1,200엔, 두 대 2,400엔", 2400, "d"], s: "" },
+      { i: "e3", k: "meal", h: "18:00", t: "오모이데요코초에서 저녁", meal: "d14", n: 6, s: "신주쿠역 옆 옛 골목입니다. 골목 안 가게는 좁아 여섯 명이 한자리에 앉기 어려우니, 구경하고 근처 가게에서 먹는 편이 편합니다.", y: "약 2시간", at: "omo", p: "s16" },
+      { i: "e4", k: "move", h: "20:00", m: ["걷기", "omo", "donki", "350m", 5, "무료", 0, "w"], s: "" },
+      { i: "e5", k: "stop", h: "20:05", t: "돈키호테", s: "과자, 약, 기념품을 삽니다. 피곤하면 먼저 들어가도 됩니다.", y: "약 1시간", at: "donki", p: "p2" },
+      { i: "e6", k: "move", h: "21:00", m: ["택시 2대", "donki", "h14", "1.8km", 10, "한 대 약 1,100엔, 두 대 2,200엔", 2200, "d"], s: "걸으면 20분입니다. 22시부터는 요금이 20% 오릅니다." }] },
+    { d: 15, w: "금", t: "쓰키지 시장과 시부야 노을", l: [
+      { i: "f1", k: "move", h: "09:25", m: ["택시 2대", "h14", "tsu", "8.9km", 35, "한 대 약 4,500엔, 두 대 9,000엔", 9000, "d"], s: "" },
+      { i: "f2", k: "stop", h: "10:00", t: "쓰키지 장외시장", s: "계란말이와 해산물 꼬치를 맛보며 걷습니다.", y: "약 1시간 30분", at: "tsu", p: "f2" },
+      { i: "f3", k: "meal", h: "12:00", t: "점심은 스시", meal: "l15", n: 6, s: "여섯 명이라 미리 예약해야 합니다.", y: "약 1시간 30분", at: "tsu", p: "f1" },
+      { i: "f4", k: "move", h: "13:30", m: ["택시 2대", "tsu", "h14", "8.7km", 35, "한 대 약 4,500엔, 두 대 9,000엔", 9000, "d"], s: "" },
+      { i: "f5", k: "rest", h: "14:05", t: "숙소에서 휴식", s: "저녁까지 걸을 일이 많으니 푹 쉽니다.", at: "h14" },
+      { i: "f6", k: "move", h: "15:20", m: ["택시 2대", "h14", "sky1", "5.9km", 32, "한 대 약 3,100엔, 두 대 6,200엔", 6200, "d"], s: "이 시간 시부야는 길이 막힙니다. 늦지 않게 나섭니다." },
+      { i: "f7", k: "stop", h: "16:00", t: "시부야 스카이", s: "옥상 전망대에서 노을과 야경을 봅니다. 해는 16시 50분쯤 집니다. 표를 미리 사야 합니다.", y: "약 1시간 30분", at: "sky1", p: "s1" },
+      { i: "f8", k: "stop", h: "17:30", t: "스크램블 교차로", s: "전망대 바로 아래입니다. 건너 보고 사진을 찍습니다.", y: "약 30분", at: "sky1", p: "s2" },
+      { i: "f9", k: "move", h: "18:00", m: ["택시 2대", "sky1", "ebi", "2.4km", 15, "한 대 약 1,400엔, 두 대 2,800엔", 2800, "d"], s: "" },
+      { i: "f10", k: "meal", h: "18:30", t: "에비스에서 저녁", meal: "d15", n: 6, s: "에비스 요코초는 예약 없이 앉는 골목입니다. 금요일 저녁이라 여섯 자리가 없을 수 있으니 근처 가게를 하나 예약해 두세요.", y: "약 2시간", at: "ebi", p: "f12" },
+      { i: "f11", k: "move", h: "20:30", m: ["택시 2대", "ebi", "h14", "8.2km", 32, "한 대 약 4,200엔, 두 대 8,400엔", 8400, "d"], s: "" }] },
+    { d: 16, w: "토", t: "우에노와 스카이트리", l: [
+      { i: "g1", k: "move", h: "09:55", m: ["택시 2대", "h14", "ueno", "9.1km", 34, "한 대 약 4,600엔, 두 대 9,200엔", 9200, "d"], s: "" },
+      { i: "g2", k: "stop", h: "10:30", t: "우에노 공원과 아메요코 시장", s: "공원을 잠깐 걷고 시장 골목을 구경합니다.", y: "약 2시간", at: "ueno", p: "s8" },
+      { i: "g3", k: "meal", h: "12:30", t: "점심은 라멘", meal: "l16", n: 6, s: "라멘집은 자리가 좁아 나눠 앉을 수 있습니다.", y: "약 1시간", at: "ueno", p: "f6" },
+      { i: "g4", k: "move", h: "13:35", m: ["택시 2대", "ueno", "tree", "4.2km", 17, "한 대 약 2,200엔, 두 대 4,400엔", 4400, "d"], s: "" },
+      { i: "g5", k: "stop", h: "14:00", t: "도쿄 스카이트리", s: "높이 634m 탑의 전망대입니다. 아래층에 쇼핑몰이 있습니다.", y: "약 2시간", at: "tree", p: "s7" },
+      { i: "g6", k: "move", h: "16:00", m: ["택시 2대", "tree", "h14", "11.3km", 45, "한 대 약 5,700엔, 두 대 11,400엔", 11400, "d"], s: "고속도로를 타면 39분이지만 통행료가 붙습니다." },
+      { i: "g7", k: "rest", h: "16:45", t: "숙소에서 휴식", s: "저녁 전까지 쉽니다.", at: "h14" },
+      { i: "g8", k: "move", h: "18:10", m: ["택시 2대", "h14", "kabu", "2.0km", 12, "한 대 약 1,200엔, 두 대 2,400엔", 2400, "d"], s: "식당이 정해지면 그 앞까지 갑니다." },
+      { i: "g9", k: "meal", h: "18:30", t: "저녁은 와규 야키니쿠", meal: "d16", n: 6, s: "토요일 저녁이라 예약이 꼭 필요합니다. 길에서 부르는 호객꾼은 따라가지 마세요.", y: "약 2시간", at: "kabu", p: "f3" },
+      { i: "g10", k: "move", h: "20:30", m: ["택시 2대", "kabu", "h14", "1.8km", 10, "한 대 약 1,100엔, 두 대 2,200엔", 2200, "d"], s: "도쿄타워 야경을 볼 사람은 여기서 바로 갑니다. 7.4km, 29분, 한 대 약 3,900엔입니다. 돌아올 때도 비슷합니다." }] },
+    { d: 17, w: "일", t: "집으로", l: [
+      { i: "h1", k: "rest", h: "07:30", t: "짐 싸서 나설 준비", s: "큰 짐은 전날 밤에 싸 두세요.", at: "h14" },
+      { i: "h2", k: "move", h: "08:00", m: ["예약한 큰 차 1대", "h14", "nrt", "80km", 80, "여섯 명과 짐까지 24,000~31,000엔", 28000, "d"], s: "숙소 문 앞에서 공항까지 바로 갑니다. 눈으로 고속도로가 막히면 택시로 닛포리역까지 가서 스카이라이너를 탑니다." },
+      { i: "h3", k: "stop", h: "09:30", t: "나리타공항, 탑승 수속과 아침", s: "면세점과 아침 식사 시간이 넉넉합니다.", at: "nrt" },
+      { i: "h4", k: "fly", h: "12:55", t: "나리타공항 출발", s: "여섯 명이 함께 탑니다. 15:25 청주공항 도착." }] }
+  ];
+  var FOOD = __FOOD__;
+  var MEAL = { d13: ["13일 저녁", 13, "20:40", 3], n13: ["13일 2차", 13, "22:00", 3], l14: ["14일 점심", 14, "12:15", 3], d14: ["14일 저녁", 14, "18:00", 6], l15: ["15일 점심", 15, "12:00", 6], d15: ["15일 저녁", 15, "18:30", 6], l16: ["16일 점심", 16, "12:30", 6], d16: ["16일 저녁", 16, "18:30", 6] };
+  var WDAY = { 13: "水", 14: "木", 15: "金", 16: "土", 17: "日" };
+  var WORD = { fly: "비행기", stop: "지금 여기", rest: "쉬는 시간", meal: "식사", move: "이동 중" };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function api(path, body) {
+    return fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || "연결에 실패했습니다. 다시 눌러 주세요"); e.code = r.status; throw e; } return j; });
+    });
+  }
+  var qs = new URLSearchParams(location.search), key = qs.get("k") || store("tl.k") || "", me = store("tl.me") || "", pos = null, watch = 0, tab = "today", pick = "", view = 0, live = { done: {}, picks: [], fix: {}, set: {} }, mock = {}, mapOf = "", busy = false;
+  if (qs.get("k")) { store("tl.k", key); }
+
+  function tokyo() { var p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = +x.value; }); return p; }
+  function realDay() { var t = tokyo(); return t.year === 2027 && t.month === 1 && t.day >= 13 && t.day <= 17 ? t.day : 0; }
+  function daysLeft() { var t = tokyo(), d = FIRST.indexOf(me) >= 0 ? 13 : 14; return Math.round((Date.UTC(2027, 0, d) - Date.UTC(t.year, t.month - 1, t.day)) / 864e5); }
+  function practice() { return view && view !== realDay(); }
+  function done() { return practice() ? mock : live.done; }
+  function team() { return FIRST.indexOf(me) >= 0 ? "a" : "b"; }
+  function list(d) { var o = DAYS.filter(function (x) { return x.d === d; })[0]; return o.l.filter(function (x) { return !x.w || x.w === team(); }); }
+  function yen(n) { return n.toLocaleString("ko-KR") + "엔"; }
+  function dist(a, b) { var r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371000; }
+  function far(m) { return m < 1000 ? Math.max(10, Math.round(m / 10) * 10) + "m" : (m / 1000).toFixed(1) + "km"; }
+  function foodOf(m, id) { return (FOOD[m] || []).filter(function (f) { return f.i === id; })[0]; }
+  function mapPlace(f) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(f.j + " " + f.q); }
+  function route(to, mode) { return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(to) + "&travelmode=" + ({ d: "driving", w: "walking", r: "transit" }[mode] || "walking"); }
+  function mealAfter(it) { var l = list(view || realDay()), i = l.indexOf(it); var n = l[i + 1]; return n && n.k === "meal" ? n : null; }
+  /* 이동 목적지: 다음이 식사이고 식당이 정해졌으면 그 식당으로 바뀝니다 */
+  function target(it) {
+    var id = it.k === "move" ? it.m[2] : it.at, p = PL[id], n = it.k === "move" ? mealAfter(it) : null, f = n && live.fix[n.meal] && foodOf(n.meal, live.fix[n.meal]);
+    if (f && id !== "baba") return { n: f.n, j: f.j, a: f.q, at: f.a };
+    if (id === "h14" || id === "h13") { var ad = live.set[id] || ""; return { n: p[0], j: ad, a: "", at: p[2], home: true }; }
+    return p ? { n: p[0], j: p[1], a: "", at: p[2] } : null;
+  }
+
+  function act(type, id, place) {
+    if (busy) return; if (type === "done" || type === "undo") { if (practice()) { if (type === "done") mock[id] = { by: me, at: "" }; else delete mock[id]; draw(); window.scrollTo(0, 0); return; } }
+    busy = true; say("보내는 중입니다");
+    api("/api/act", { k: key, name: me, type: type, id: id, place: place || "" }).then(function (j) { live = j; busy = false; say(""); draw(); if (type === "done" || type === "undo") window.scrollTo(0, 0); }).catch(function (e) { busy = false; say(e.message, 1); });
+  }
+  function say(t, bad) { $("say").textContent = t; $("say").className = "say" + (bad ? " bad" : ""); $("say").hidden = !t; }
+  function sync() { if (!key || !me || document.hidden || busy) return; api("/api/state", { k: key }).then(function (j) { if (busy) return; var a = JSON.stringify(j), b = JSON.stringify(live); live = j; if (a !== b) draw(); }).catch(function (e) { if (e.code === 401) { key = ""; store("tl.k", null); draw(); } }); }
+
+  function btn(cls, a, v, t, x) { return '<button type="button" class="' + cls + '" data-a="' + a + '" data-v="' + esc(v || "") + '"' + (x || "") + ">" + t + "</button>"; }
+  function line(it, cls) {
+    if (it.k === "move") { var t = target(it); return '<li class="leg ' + (cls || "") + '"><span class="t">' + it.h + "</span><div><b>" + esc(it.m[0]) + "</b>, " + esc(t.n) + "까지<br>" + [it.m[3], it.m[4] + "분쯤", it.m[5].replace(/^한 대 약 [\d,]+엔, 두 대 /, "두 대 약 ")].filter(Boolean).map(esc).join(" · ") + "</div></li>"; }
+    var f = it.meal && live.fix[it.meal] && foodOf(it.meal, live.fix[it.meal]);
+    return '<li class="stp ' + (cls || "") + '"><span class="t">' + it.h + "</span><div><b>" + esc(it.t) + "</b>" + (f ? "<br>정한 곳: " + esc(f.n) : it.y ? "<br>" + it.y : "") + "</div></li>";
+  }
+  function foodCard(m, f) {
+    var who = live.picks.filter(function (p) { return p.meal === m && p.place === f.i; }).map(function (p) { return p.name; }), mine = who.indexOf(me) >= 0, fixed = live.fix[m] === f.i, d = dist(pos || base(m), f.a);
+    return '<li class="food' + (fixed ? " fixed" : "") + '"><div class="fh"><h3>' + esc(f.n) + '</h3><span class="rate">평점 ' + f.r + "</span></div><p>" + esc(f.c) + ", " + (pos ? "내 위치" : baseName(m)) + "에서 " + far(d) + '</p><p class="memo">' + esc(f.m) + "</p>" +
+      '<p class="who">' + (who.length ? who.length + "명이 골랐습니다: " + esc(who.join(", ")) : "아직 고른 사람이 없습니다") + "</p>" +
+      '<div class="acts">' + btn("b" + (mine ? " on" : ""), "pick", m + ":" + f.i, mine ? "고름" : "여기 좋아요", ' aria-pressed="' + mine + '"') + btn("b" + (fixed ? " on" : ""), fixed ? "unfix" : "fix", m + ":" + f.i, fixed ? "정한 곳 취소" : "여기로 정하기") + "</div>" +
+      '<div class="lk"><a href="' + route(f.j + " " + f.q, "walking") + '" target="_blank" rel="noopener">가는 길</a><a href="' + mapPlace(f) + '" target="_blank" rel="noopener">사진과 메뉴</a>' + (f.p ? '<a href="tel:' + f.p + '">전화</a>' : "") + (f.w ? '<a href="' + f.w + '" target="_blank" rel="noopener">온라인 예약</a>' : "") + btn("a", "say", m + ":" + f.i, "예약 문장") + "</div></li>";
+  }
+  function mealItem(m) { var r; DAYS.forEach(function (d) { d.l.forEach(function (x) { if (x.meal === m) r = x; }); }); return r; }
+  function base(m) { var it = mealItem(m); return it.at ? PL[it.at][2] : G; }
+  function baseName(m) { var it = mealItem(m); return it.at ? PL[it.at][0] : "13일 숙소"; }
+  function foods(m) {
+    var o = pos || base(m), L = FOOD[m].slice().sort(function (a, b) { return (live.fix[m] === b.i) - (live.fix[m] === a.i) || dist(o, a.a) - dist(o, b.a); }), c = o.join(",");
+    return '<div class="near">' + btn("b", "loc", "", pos ? "내 위치 쓰는 중" : "내 위치에서 가까운 순으로 보기") + '<a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' + encodeURIComponent({ n13: "居酒屋 おでん", l15: "寿司", l16: "ラーメン", d16: "焼肉" }[m] || "居酒屋 レストラン") + "/@" + c + ',17z?hl=ko">근처 식당 더 찾기</a></div><ul class="foods">' + L.map(function (f) { return foodCard(m, f); }).join("") + "</ul>";
+  }
+  function mapBox(it) {
+    var a = pos || PL[it.m[1]][2], t = target(it), id = it.i + (pos ? "p" : "") + t.n;
+    return '<div class="mapbox" data-id="' + esc(id) + '"><iframe title="' + esc(t.n) + '까지 가는 길 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?saddr=' + a.join(",") + "&daddr=" + t.at.join(",") + "&dirflg=" + it.m[7] + '&hl=ko&output=embed"></iframe></div>';
+  }
+  function nowCard(it) {
+    var t = it.k === "move" || it.at ? target(it) : null, o = '<section class="now k-' + it.k + '"><p class="st">' + WORD[it.k] + '<span>예정 ' + it.h + "</span></p>";
+    if (it.k === "move") {
+      o += "<h1>" + esc(t.n) + "까지" + ' 갑니다</h1><p class="big">' + esc(it.m[0]) + '</p><dl class="facts">' + (it.m[3] ? "<div><dt>거리</dt><dd>" + it.m[3] + "</dd></div>" : "") + "<div><dt>시간</dt><dd>" + it.m[4] + "분쯤</dd></div><div><dt>요금</dt><dd>" + it.m[5] + "</dd></div></dl>";
+      if (it.s) o += "<p>" + esc(it.s) + "</p>";
+      if (pos && dist(pos, t.at) < 60000) o += '<p class="left">지금 위치에서 직선으로 ' + far(dist(pos, t.at)) + (dist(pos, t.at) < 250 ? ". 거의 다 왔습니다." : " 남았습니다.") + "</p>";
+      o += mapBox(it) + '<div class="acts">' + (it.m[7] === "d" ? btn("b", "driver", it.i, "기사님께 보여 주기") : "") + '<a class="b" target="_blank" rel="noopener" href="' + route(t.home && !t.j ? t.at.join(",") : t.j + " " + t.a, it.m[7]) + '">구글 지도로 길 찾기</a>' + btn("b", "loc", "", pos ? "내 위치 쓰는 중" : "내 위치에서 다시 보기") + "</div>" + btn("go", "done", it.i, "도착했습니다");
+    } else {
+      o += "<h1>" + esc(it.t) + "</h1>" + (it.p ? '<img src="https://kumgu-tokyo.pages.dev/img/' + it.p + '" alt="" width="500" height="280">' : "") + "<p>" + esc(it.s) + "</p>" + (it.y ? '<p class="big">머무는 시간 ' + it.y + "</p>" : "");
+      if (it.meal) { var f = live.fix[it.meal] && foodOf(it.meal, live.fix[it.meal]); o += f ? '<p class="big">정한 곳: ' + esc(f.n) + "</p>" : "<p>같이 고르고 한 분이 여기로 정하기를 눌러 주세요.</p>"; }
+      o += btn("go", "done", it.i, it.meal ? "다 먹었습니다" : it.k === "fly" ? "탔습니다" : it.k === "rest" ? "이제 출발합니다" : "다 봤습니다");
+      if (it.meal) o += '<h2 class="sec">식당 고르기</h2>' + foods(it.meal);
+    }
+    return o + "</section>";
+  }
+  function drawToday() {
+    var rd = realDay(), d = view || rd, o = "";
+    if (live.set.notice) o += '<p class="notice">' + esc(live.set.notice) + "</p>";
+    if (!d) {
+      var n = daysLeft();
+      $("today").innerHTML = o + (n > 0 ? '<section class="wait"><h1>출발까지 ' + n + '일</h1><p>13일이 되면 이 화면에 그날 일정만 자동으로 나옵니다. 지금은 준비와 식당 고르기를 해 주세요.</p><div class="acts"><a class="b" href="#prep">출발 전 준비</a><a class="b" href="#food">식당 고르기</a></div></section>' : '<section class="wait"><h1>여행이 끝났습니다</h1><p>수고하셨습니다.</p></section>') +
+        '<section class="try"><h2>미리 눌러 보기</h2><p>당일 화면이 어떻게 움직이는지 연습할 수 있습니다. 연습 중에 누른 것은 다른 사람에게 보이지 않습니다.</p><div class="days">' + DAYS.filter(function (x) { return x.d > 13 || team() === "a"; }).map(function (x) { return btn("b", "view", x.d, x.d + "일"); }).join("") + "</div></section>"; return;
+    }
+    if (d === 13 && team() === "b") { $("today").innerHTML = o + '<section class="wait"><h1>오늘은 선발대가 떠나는 날입니다</h1><p>후발대는 내일 09:45 비행기입니다. 짐과 여권을 챙겨 주세요.</p></section>'; return; }
+    var L = list(d), D = done(), cur = L.filter(function (x) { return !D[x.i]; })[0], past = L.filter(function (x) { return D[x.i]; }), rest = cur ? L.slice(L.indexOf(cur) + 1).filter(function (x) { return !D[x.i]; }) : [], day = DAYS.filter(function (x) { return x.d === d; })[0];
+    if (practice()) o += '<p class="notice">연습 화면입니다. ' + btn("a", "view", "0", "연습 끝내기") + "</p>";
+    o += '<p class="dayt">1월 ' + d + "일 " + day.w + "요일, " + esc(day.t) + "</p>";
+    var keep = $("today").querySelector(".mapbox"), kid = keep && keep.getAttribute("data-id");
+    o += cur ? nowCard(cur) : '<section class="wait"><h1>오늘 일정이 끝났습니다</h1><p>' + (d < 17 ? "푹 쉬고 내일 봅시다." : "수고하셨습니다.") + "</p></section>";
+    if (rest.length) o += '<section class="rest"><h2 class="sec">이다음 일정</h2><ol class="tl">' + rest.map(function (x) { return line(x); }).join("") + "</ol></section>";
+    if (past.length) { var z = past[past.length - 1]; o += '<section class="past"><h2 class="sec">지나간 일정</h2><ol class="tl">' + past.map(function (x) { return line(x, "off"); }).join("") + "</ol>" + btn("b", "undo", z.i, "마지막 것 되돌리기") + "</section>"; }
+    $("today").innerHTML = o;
+    var nb = $("today").querySelector(".mapbox"); if (keep && nb && nb.getAttribute("data-id") === kid) nb.replaceWith(keep);
+  }
+  function drawFood() {
+    if (!pick) { var d = realDay(); pick = Object.keys(MEAL).filter(function (m) { return (MEAL[m][3] === 6 || team() === "a") && (!d || MEAL[m][1] >= d); })[0] || "d16"; }
+    var ms = Object.keys(MEAL).filter(function (m) { return MEAL[m][3] === 6 || team() === "a"; });
+    $("food").innerHTML = '<section class="lead"><h1>식당 고르기</h1><p>마음에 드는 곳을 여러 개 눌러도 됩니다. 누가 골랐는지 서로 보입니다.</p></section><div class="meals" role="group" aria-label="끼니">' + ms.map(function (m) { return btn("b" + (m === pick ? " on" : ""), "meal", m, MEAL[m][0] + (live.fix[m] ? "<small>정함</small>" : ""), ' aria-pressed="' + (m === pick) + '"'); }).join("") + "</div><p>" + esc(mealItem(pick).s) + "</p>" + foods(pick) + '<p class="fine">평점은 2026년 12월 구글 지도 기준입니다. 쉬는 날과 영업시간은 가기 전에 사진과 메뉴 버튼으로 다시 확인해 주세요.</p>';
+  }
+  function drawPlan() {
+    var sum = 0; DAYS.forEach(function (d) { d.l.forEach(function (x) { if (!x.w && x.m && /택시/.test(x.m[0])) sum += x.m[6]; }); });
+    $("plan").innerHTML = '<section class="lead"><h1>전체 일정과 교통편</h1><p>시내는 대부분 택시로 다닙니다. 여섯 명이라 일반 택시 두 대입니다. 요금은 2026년 요금표와 지도 거리로 어림한 것이라 길이 막히면 더 나옵니다.</p><p class="big">시내 택시 합계 약 ' + yen(Math.round(sum / 1000) * 1000) + " (두 대, 14일 저녁부터 16일까지)</p></section>" + DAYS.map(function (d) {
+      var c = 0; d.l.forEach(function (x) { if (!x.w && x.m) c += x.m[6]; });
+      var g = function (w, h) { var l = d.l.filter(function (x) { return (x.w || "") === w; }); return l.length ? (h ? "<h3>" + h + "</h3>" : "") + '<ol class="tl">' + l.map(function (x) { return line(x); }).join("") + "</ol>" : ""; };
+      return '<section class="day"><h2 class="sec">' + d.d + "일 " + d.w + "요일, " + esc(d.t) + "</h2>" + (c ? '<p class="sumc">여섯 명이 함께 타는 차비 약 ' + yen(c) + "</p>" : "") + g("a", d.d === 14 ? "선발대 3명 (추천 일정)" : "") + g("b", "후발대 3명") + g("", d.d === 14 ? "여섯 명 함께" : "") + "</section>";
+    }).join("");
+  }
+  function draw() {
+    var free = tab === "prep"; $("gate").hidden = free || (key && me); $("nokey").hidden = !!key; $("names").hidden = !key;
+    ["today", "food", "plan", "prep"].forEach(function (t) { $(t).hidden = t !== tab || (!free && !(key && me)); });
+    $("me").textContent = me ? me : ""; $("me").hidden = !me || !key;
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs a"), function (a) { if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (key && me) { if (tab === "today") drawToday(); if (tab === "food") drawFood(); if (tab === "plan") drawPlan(); }
+  }
+  function openDlg(h) { $("dlgIn").innerHTML = h; $("dlg").showModal(); }
+  function find(id) { var r; DAYS.forEach(function (d) { d.l.forEach(function (x) { if (x.i === id) r = x; }); }); return r; }
+  function locate() {
+    if (watch) { navigator.geolocation.clearWatch(watch); watch = 0; pos = null; draw(); return; }
+    if (!navigator.geolocation) { say("이 휴대폰에서는 위치를 쓸 수 없습니다", 1); return; }
+    say("위치를 찾는 중입니다");
+    var firstFix = true;
+    watch = navigator.geolocation.watchPosition(function (p) { var n = [+p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5)]; if (firstFix || dist(n, pos) > 80) { pos = n; if (firstFix) say(""); firstFix = false; draw(); } }, function (e) { if (firstFix) { navigator.geolocation.clearWatch(watch); watch = 0; say(e.code === 1 ? "위치 사용을 허용해 주세요. 휴대폰 설정에서 바꿀 수 있습니다" : "위치를 찾지 못했습니다. 잠시 뒤 다시 눌러 주세요", 1); } }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 15000 });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-a]"); if (!b) return; var a = b.getAttribute("data-a"), v = b.getAttribute("data-v") || "", s = v.split(":");
+    if (a === "name") { me = v; store("tl.me", v); draw(); sync(); window.scrollTo(0, 0); }
+    else if (a === "who") { me = ""; draw(); window.scrollTo(0, 0); }
+    else if (a === "done" || a === "undo") act(a, v);
+    else if (a === "pick" || a === "fix" || a === "unfix") act(a, s[0], s[1]);
+    else if (a === "meal") { pick = v; draw(); }
+    else if (a === "view") { view = +v; mock = {}; draw(); window.scrollTo(0, 0); }
+    else if (a === "loc") locate();
+    else if (a === "close") $("dlg").close();
+    else if (a === "driver") { var t = target(find(v)); openDlg(t.home && !t.j ? "<p>숙소 주소가 아직 들어 있지 않습니다. 관리자가 숙소를 예약한 뒤 넣으면 여기에 일본어로 나옵니다.</p>" : '<p lang="ja" class="jp">' + esc(t.j) + '</p><p lang="ja" class="jp2">' + esc(t.a) + '</p><p lang="ja" class="jp2">ここまでお願いします。</p><p>뜻: ' + esc(t.n) + "까지 부탁합니다.</p>"); }
+    else if (a === "say") {
+      var m = MEAL[s[0]], f = foodOf(s[0], s[1]), n = m[3], txt = "1月" + m[1] + "日(" + WDAY[m[1]] + ") " + m[2].replace(":", "時").replace("時00", "時") + (/:00$/.test(m[2]) ? "" : "分") + "に、大人" + n + "名で予約をお願いできますでしょうか。韓国からの旅行者です。よろしくお願いいたします。";
+      openDlg("<h2>" + esc(f.n) + ' 예약 문장</h2><p lang="ja" class="jt" id="jt">' + txt + "</p><p>1월 " + m[1] + "일 " + m[2] + ", 어른 " + n + "명 예약을 부탁드립니다. 한국에서 온 여행자입니다.</p>" + btn("go", "copy", "", "일본어 문장 복사") + '<h2>전화로 말할 때</h2><p>"요야쿠 오네가이시마스. ' + (n === 6 ? "로쿠메이" : "산메이") + '데스." (예약 부탁합니다. ' + n + "명입니다.)</p><p>일본어로만 받는 가게가 많습니다. 온라인 예약이 있으면 그쪽이 쉽습니다.</p>" + (f.p ? '<a class="b" href="tel:' + f.p + '">' + f.p + " 전화하기</a>" : ""));
+    }
+    else if (a === "copy") { navigator.clipboard.writeText($("jt").textContent).then(function () { b.textContent = "복사했습니다"; }, function () { b.textContent = "글을 길게 눌러 복사해 주세요"; }); }
+    else if (a === "copypass") { navigator.clipboard.writeText($("passText").innerText).then(function () { b.textContent = "복사했습니다"; }, function () { b.textContent = "글을 길게 눌러 복사해 주세요"; }); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#prep input[type=checkbox]"), function (c) { c.checked = store("tl.c." + c.id) === "1"; c.addEventListener("change", function () { store("tl.c." + c.id, c.checked ? "1" : null); }); });
+  $("names").innerHTML = NAMES.map(function (n) { return btn("b", "name", n, n); }).join("");
+
+  function initAdmin() {
+    $("admin").hidden = false; $("tabs").hidden = true; var code = "";
+    function put(j) { ["notice", "h13", "h14"].forEach(function (k) { $("s_" + k).value = j.set[k] || ""; }); $("adl").hidden = true; $("adb").hidden = false; }
+    function run(a, x) { $("adm").textContent = "처리 중입니다"; return api("/api/admin", Object.assign({ code: code, action: a }, x)).then(function (j) { put(j); $("adm").textContent = a === "get" ? "" : "저장했습니다"; }).catch(function (e) { $("adm").textContent = e.message; }); }
+    $("adg").addEventListener("click", function () { code = $("adc").value.trim(); run("get"); });
+    $("ads").addEventListener("click", function () { run("save", { set: { notice: $("s_notice").value, h13: $("s_h13").value, h14: $("s_h14").value } }); });
+    var sure = false; $("adr").addEventListener("click", function () { if (!sure) { sure = true; this.textContent = "정말 지우기"; return; } sure = false; this.textContent = "진행 기록과 식당 투표 지우기"; run("reset"); });
+  }
+  function go() { var h = location.hash.slice(1); tab = /^(today|food|plan|prep)$/.test(h) ? h : h === "pass" || h === "app" ? "prep" : (location.pathname === "/prep" ? "prep" : "today"); draw(); if (h === "pass" || h === "app") $(h).scrollIntoView(); else window.scrollTo(0, 0); }
+  if (location.pathname === "/admin") initAdmin();
+  else { window.addEventListener("hashchange", go); document.addEventListener("visibilitychange", sync); go(); sync(); setInterval(sync, 15000); }
+})();
