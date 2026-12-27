@@ -154,6 +154,13 @@ textarea { min-height: 88px; resize: vertical; } input[type=password] { min-heig
 footer { padding-block: var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
 footer summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; } footer li { overflow-wrap: anywhere; } footer a { color: inherit; }
 body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.ways { display: grid; gap: var(--space-md); margin-top: var(--space-md); }
+@media (min-width: 46rem) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.way { border: 2px solid var(--color-ink); background: var(--color-paper-2); padding: var(--space-md); display: flex; flex-direction: column; }
+.way h3 { font-size: var(--text-xl); }
+.way ol { margin-top: var(--space-sm); flex: 1; } .way li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-xs); border-top: 1px solid var(--color-rule); }
+.way li b { color: var(--color-muted); font-weight: 600; }
+.ab { display: inline-block; margin-right: var(--space-xs); padding-inline: var(--space-xs); border: 2px solid var(--color-accent); color: var(--color-accent); font-family: var(--font-display); font-weight: 800; }
 /* admin */
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
 .chips span { padding: var(--space-2xs) var(--space-sm); border: 1px solid var(--color-rule); } .chips .done { border-color: var(--color-success); color: var(--color-success); font-weight: 600; }
@@ -173,7 +180,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 <main class="wrap" id="plan" hidden>
   <section class="lead">
     <h1>선발대 13일과 14일 일정</h1>
-    <p>2027년 1월 13일 수요일에 3명이 먼저 떠나고, 14일에 후발대 3명과 만납니다. 나리타에서 자는 경우와 도쿄에서 자는 경우를 따로 적었습니다.</p>
+    <p>2027년 1월 13일 수요일에 3명이 먼저 떠나고, 14일에 후발대 3명과 만납니다. A는 공항 근처에서 자고 함께 이동하는 일정, B는 도쿄에 먼저 가서 자는 일정입니다.</p>
     <p class="draft">아직 초안입니다. 항공권과 숙소가 정해지면 시간이 바뀝니다. 14일 저녁부터는 여섯 명이 함께하는 일정입니다.</p>
   </section>
   <nav class="days" aria-label="날짜" id="dayNav"></nav>
@@ -202,10 +209,26 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   <h2 class="q">먼저 이름을 눌러 주세요</h2>
   <div class="names" id="names" role="group" aria-label="이름"></div>
   <p class="msg" id="whoMsg" aria-live="polite"></p>
-  <section class="group"><h2>먼저 읽어 주세요</h2>
-    <p>13일 하룻밤, 선발대 3명이 묵을 곳입니다. 어디든 침대가 3개 이상입니다.</p>
+  <section class="group"><h2>13일 밤, 어디서 잘까요?</h2>
+    <p>방법은 두 가지입니다. A와 B 중 마음에 드는 쪽을 먼저 정하고, 그 안에서 숙소를 고르면 쉽습니다.</p>
+    <div class="ways">
+      <div class="way"><h3><span class="ab">A</span>공항 근처에서 자고 후발대와 함께 이동</h3><ol>
+        <li><b>13일</b><span>나리타 호텔에서 쉽니다. 저녁은 나리타역 앞에서 가볍게 먹습니다.</span></li>
+        <li><b>14일</b><span>공항에서 후발대 3명을 만나 <strong>여섯 명이 함께 도쿄로 갑니다.</strong></span></li>
+        <li><b>짐</b><span>들고 공항으로 가면 되니 맡길 필요가 없습니다.</span></li>
+        <li><b>단점</b><span>13일 밤에 도쿄를 못 보고, 14일 공항에서 1시간쯤 기다립니다.</span></li>
+        <li><b>비용</b><span>한 사람 약 4만 2천~5만 2천 원</span></li></ol>
+        <a class="link" href="#c-mn">A 숙소 2곳 보기</a></div>
+      <div class="way"><h3><span class="ab">B</span>도쿄에 먼저 가서 자고 14일에 합류</h3><ol>
+        <li><b>13일</b><span>바로 도쿄로 갑니다. 밤 8시쯤 도착해 근처에서 늦은 저녁을 먹습니다.</span></li>
+        <li><b>14일</b><span>오전은 선발대끼리 보내고, 오후에 <strong>14일 숙소 근처에서 후발대를 만납니다.</strong></span></li>
+        <li><b>짐</b><span>오전에 숙소에서 나와 오후까지 맡겨야 합니다.</span></li>
+        <li><b>단점</b><span>13일에 1시간 넘게 더 이동하고, 14일에 짐을 한 번 더 옮깁니다.</span></li>
+        <li><b>비용</b><span>한 사람 약 4만 6천~9만 3천 원</span></li></ol>
+        <a class="link" href="#c-tg">B 숙소 3곳 보기</a></div>
+    </div>
     <p class="cost">13일 선발대는 개인 비용 지출 <span>(숙소, 식사 등등)</span></p>
-    <p>크게 두 가지입니다. 나리타에서 자면 몸이 편하고 짐 걱정이 없습니다. 도쿄에서 자면 밤에 구경할 수 있지만 다음 날 짐을 맡겨야 합니다.</p>
+    <p>어느 숙소든 침대가 3개 이상입니다.</p>
     <div id="dep" hidden></div>
   </section>
   <section class="group"><h2>어느 숙소가 좋으세요?</h2>
@@ -225,7 +248,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     <p class="msg" id="loginMsg" aria-live="polite"></p><button class="btn" id="login" type="button">들어가기</button></section>
   <div id="dash" hidden>
     <section class="lead"><h1>투표 결과</h1><p id="cnt"></p><div class="chips" id="chips"></div></section>
-    <div id="depRes" hidden></div>
+    <section class="group"><h2>A와 B, 어느 쪽인가요?</h2><p>1순위로 고른 숙소를 기준으로 셉니다.</p><div id="depRes"></div></section>
     <section class="group"><h2>숙소 득표 순위</h2><p>1순위는 2점, 2순위는 1점으로 셉니다.</p><div id="ranks"></div></section>
     <section class="group"><h2>사람별 선택</h2><div id="rows"></div><p class="msg" id="admMsg" aria-live="polite"></p><button class="btn" id="reload" type="button">새로고침</button></section>
   </div>
@@ -238,7 +261,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   var KIND = {"mn":["나리타 호텔","호텔, 28㎡ 객실"],"nt":["나리타 호텔","호텔, 32㎡ 객실"],"tg":["다카다노바바","아파트 1층"],"ts":["다카다노바바","아파트 3층, 4층짜리 건물"],"ry":["료고쿠","아파트형 숙소, 엘리베이터 있는 건물"]};
   var CRED = {"s16":["MaedaAkihiko","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Shinjuku-West_Omoide-Yokocho.jpg"],"p2":["Aimaimyi","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Don_Quijote_Headquarters_-01.jpg"],"s6":["Akonnchiroll","CC0","https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg"]};
   var NAMES = ["삼룡이", "오룡이", "육룡이"];
-  var DAYS = [{"d":"13일","w":"수","k":"나리타 1박","t":"나리타에서 자면","s":"공항 근처에서 쉬고 저녁만 가볍게 먹습니다.","l":[["15시대","청주공항 출발","정확한 시각은 항공권을 예매할 때 확정합니다. 공항에는 두 시간 전까지 오세요.","",""],["17시대","나리타 도착","입국 심사와 짐 찾기에 한 시간쯤 걸립니다.","",""],["18:30","호텔 체크인","무료 셔틀을 타고 가서 짐을 풉니다.","","","rest"],["19:30","나리타역 앞에서 저녁","셔틀로 나갑니다. 역 근처 골목에 오뎅 포장마차 다네야가 있습니다. 밤 11시까지로 나옵니다.","머무는 시간 약 2시간",""],["21:30","호텔로 돌아와 휴식","돌아오는 셔틀 막차 시간은 미리 확인합니다. 놓치면 택시로 10분쯤입니다.","","","rest"]]},{"d":"14일","w":"목","k":"나리타 1박","t":"공항에서 후발대와 합류","s":"짐을 맡길 필요가 없지만, 공항에서 한 시간쯤 기다립니다.","l":[["08:30","나리타산 신쇼지","오래된 절과 상점 거리를 아침에 걷습니다. 피곤하면 건너뜁니다.","머무는 시간 약 1시간 30분",""],["11:00","체크아웃","셔틀로 공항에 갑니다. 셔틀은 제1·제2터미널에 섭니다.","",""],["11:30","제3터미널에서 기다리기","푸드코트에서 점심을 먹으며 기다립니다. 후발대 비행기는 11:55에 도착합니다.","기다리는 시간 약 1시간~1시간 30분","","rest"],["12:50","후발대 3명과 만나기","도착 출구에서 만나 함께 도쿄로 갑니다. 터미널은 예약 확인서로 다시 확인합니다.","",""],["14:30","신주쿠 쪽 도착","14일 숙소는 오후 4시부터 들어갈 수 있습니다. 그 전에는 짐을 맡기고 근처에서 쉽니다.","",""],["16:00","14일 숙소 체크인","여섯 명이 함께 들어갑니다.","","","rest"]]},{"d":"13일","w":"수","k":"도쿄 1박","t":"도쿄에서 자면","s":"밤에 도착하니 숙소 근처에서 늦은 저녁만 먹습니다.","l":[["15시대","청주공항 출발","정확한 시각은 항공권을 예매할 때 확정합니다. 공항에는 두 시간 전까지 오세요.","",""],["17시대","나리타 도착","입국 심사와 짐 찾기에 한 시간쯤 걸립니다.","",""],["18:30","도쿄로 이동","전철로 1시간에서 1시간 30분 걸립니다.","",""],["20시대","숙소 체크인","도착 시간에 맞춰 숙소에 들어가 짐을 풉니다.","","","rest"],["21:00","가벼운 저녁","다카다노바바에서 자면 역 앞 이자카야, 료고쿠에서 자면 아사쿠사 쪽 오뎅집으로 갑니다.","머무는 시간 약 1시간 30분","s16"]]},{"d":"14일","w":"목","k":"도쿄 1박","t":"짐을 맡기고 후발대 기다리기","s":"숙소에서 오전에 나와야 해서 짐 맡길 곳이 중요합니다.","l":[["10:00","체크아웃, 짐 맡기기","숙소에 둘 수 없으면 가부키초 돈키호테 1층 보관소에 맡깁니다. 캐리어 하루 800엔, 9시부터 22시까지입니다.","","p2"],["11:00","가벼운 산책","신주쿠에서는 신주쿠 교엔, 료고쿠에서 자면 센소지를 걷습니다.","머무는 시간 약 1시간 30분","s6"],["12:30","점심","신주쿠나 숙소 근처에서 먹습니다.","머무는 시간 약 1시간",""],["14:30","짐 찾아 이동","택시로 14일 숙소 근처에 갑니다. 후발대는 14시 30분에서 15시 사이에 옵니다.","",""],["16:00","14일 숙소 체크인","여섯 명이 함께 들어갑니다.","","","rest"]]}];
+  var DAYS = [{"d":"13일","w":"수","k":"A 공항 근처","t":"A. 공항 근처에서 자면","s":"공항 근처에서 쉬고 저녁만 가볍게 먹습니다.","l":[["15시대","청주공항 출발","정확한 시각은 항공권을 예매할 때 확정합니다. 공항에는 두 시간 전까지 오세요.","",""],["17시대","나리타 도착","입국 심사와 짐 찾기에 한 시간쯤 걸립니다.","",""],["18:30","호텔 체크인","무료 셔틀을 타고 가서 짐을 풉니다.","","","rest"],["19:30","나리타역 앞에서 저녁","셔틀로 나갑니다. 역 근처 골목에 오뎅 포장마차 다네야가 있습니다. 밤 11시까지로 나옵니다.","머무는 시간 약 2시간",""],["21:30","호텔로 돌아와 휴식","돌아오는 셔틀 막차 시간은 미리 확인합니다. 놓치면 택시로 10분쯤입니다.","","","rest"]]},{"d":"14일","w":"목","k":"A 공항 근처","t":"A. 공항에서 만나 함께 이동","s":"짐을 맡길 필요가 없지만, 공항에서 한 시간쯤 기다립니다.","l":[["08:30","나리타산 신쇼지","오래된 절과 상점 거리를 아침에 걷습니다. 피곤하면 건너뜁니다.","머무는 시간 약 1시간 30분",""],["11:00","체크아웃","셔틀로 공항에 갑니다. 셔틀은 제1·제2터미널에 섭니다.","",""],["11:30","제3터미널에서 기다리기","푸드코트에서 점심을 먹으며 기다립니다. 후발대 비행기는 11:55에 도착합니다.","기다리는 시간 약 1시간~1시간 30분","","rest"],["12:50","후발대 3명과 만나기","도착 출구에서 만나 함께 도쿄로 갑니다. 터미널은 예약 확인서로 다시 확인합니다.","",""],["14:30","신주쿠 쪽 도착","14일 숙소는 오후 4시부터 들어갈 수 있습니다. 그 전에는 짐을 맡기고 근처에서 쉽니다.","",""],["16:00","14일 숙소 체크인","여섯 명이 함께 들어갑니다.","","","rest"]]},{"d":"13일","w":"수","k":"B 도쿄","t":"B. 도쿄에 먼저 가면","s":"밤에 도착하니 숙소 근처에서 늦은 저녁만 먹습니다.","l":[["15시대","청주공항 출발","정확한 시각은 항공권을 예매할 때 확정합니다. 공항에는 두 시간 전까지 오세요.","",""],["17시대","나리타 도착","입국 심사와 짐 찾기에 한 시간쯤 걸립니다.","",""],["18:30","도쿄로 이동","전철로 1시간에서 1시간 30분 걸립니다.","",""],["20시대","숙소 체크인","도착 시간에 맞춰 숙소에 들어가 짐을 풉니다.","","","rest"],["21:00","가벼운 저녁","다카다노바바에서 자면 역 앞 이자카야, 료고쿠에서 자면 아사쿠사 쪽 오뎅집으로 갑니다.","머무는 시간 약 1시간 30분","s16"]]},{"d":"14일","w":"목","k":"B 도쿄","t":"B. 짐을 맡기고 후발대 기다리기","s":"숙소에서 오전에 나와야 해서 짐 맡길 곳이 중요합니다.","l":[["10:00","체크아웃, 짐 맡기기","숙소에 둘 수 없으면 가부키초 돈키호테 1층 보관소에 맡깁니다. 캐리어 하루 800엔, 9시부터 22시까지입니다.","","p2"],["11:00","가벼운 산책","신주쿠에서는 신주쿠 교엔, 료고쿠에서 자면 센소지를 걷습니다.","머무는 시간 약 1시간 30분","s6"],["12:30","점심","신주쿠나 숙소 근처에서 먹습니다.","머무는 시간 약 1시간",""],["14:30","짐 찾아 이동","택시로 14일 숙소 근처에 갑니다. 후발대는 14시 30분에서 15시 사이에 옵니다.","",""],["16:00","14일 숙소 체크인","여섯 명이 함께 들어갑니다.","","","rest"]]}];
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var BY = {}; STAYS.forEach(function (s) { BY[s.id] = s; });
@@ -337,7 +360,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     $("zoom").close(); $("zoom").innerHTML = ""; document.documentElement.style.overflow = "";
   }
   function card(s) {
-    return '<article class="card" id="c-' + s.id + '"><div class="head">' + miniMap(s) + '<div><p class="kind">' + KIND[s.id][1] + '</p><h3><span class="no">' + (STAYS.indexOf(s) + 1) + "</span>" + esc(s.n) + '</h3><p class="sub">' + esc(s.st) + ", " + (s.rate ? "별점 " + s.rate + ", " : "") + esc(s.rv) + '</p><p class="price"><b>3명 ' + s.pr + "</b><span>" + s.pp + "</span></p></div></div>" + '<div class="shots">' + strip(s) + '<span class="seal" hidden></span></div>' +
+    return '<article class="card" id="c-' + s.id + '"><div class="head">' + miniMap(s) + '<div><p class="kind"><span class="ab">' + (s.ok ? "A" : "B") + "</span>" + KIND[s.id][1] + '</p><h3><span class="no">' + (STAYS.indexOf(s) + 1) + "</span>" + esc(s.n) + '</h3><p class="sub">' + esc(s.st) + ", " + (s.rate ? "별점 " + s.rate + ", " : "") + esc(s.rv) + '</p><p class="price"><b>3명 ' + s.pr + "</b><span>" + s.pp + "</span></p></div></div>" + '<div class="shots">' + strip(s) + '<span class="seal" hidden></span></div>' +
       (s.why ? '<p class="why"><b>먼저 확인할 점</b>' + esc(s.why) + "</p>" : "") +
       "<dl><dt>침대</dt><dd>" + esc(s.bed) + "</dd><dt>욕실</dt><dd>" + esc(s.bath) + "</dd><dt>엘리베이터</dt><dd>" + esc(s.el) + "</dd><dt>위치</dt><dd>" + esc(s.loc) + "</dd><dt>체크아웃</dt><dd>" + esc(s.out) + "</dd><dt>14일 짐</dt><dd>" + esc(s.bag) + "</dd><dt>취소</dt><dd>" + esc(s.cancel) + "</dd><dt>좋은 점</dt><dd>" + esc(s.good) + "</dd>" + (s.bad ? "<dt>아쉬운 점</dt><dd>" + esc(s.bad) + "</dd>" : "") + "</dl>" +
       '<a class="link" href="' + s.url + '" target="_blank" rel="noopener">' + s.site + "</a>" +
@@ -355,7 +378,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
       var e = document.querySelector("#c-" + s.id + " .seal"), r = st.first === s.id ? 1 : st.second === s.id ? 2 : 0;
       e.hidden = !r; e.className = "seal s" + r; e.textContent = r ? r + "순위" : "";
     });
-    var h = st.first || st.second ? "1순위 " + (st.first ? esc(BY[st.first].n) : "<em>아직</em>") + (st.second ? "<br>2순위 " + esc(BY[st.second].n) : "") : "아직 고르지 않았습니다";
+    var h = st.first || st.second ? "1순위 " + (st.first ? (BY[st.first].ok ? "A, " : "B, ") + esc(BY[st.first].n) : "<em>아직</em>") + (st.second ? "<br>2순위 " + (BY[st.second].ok ? "A, " : "B, ") + esc(BY[st.second].n) : "") : "아직 고르지 않았습니다";
     if (st.closed) h = "<em>" + (st.sent ? "제출이 완료됐습니다" : "이미 제출하였습니다") + "</em>" + (st.first ? "<br>" + h : "");
     else if (st.dirty && st.first && st.depart) h += "<br><em>보낸 뒤에는 바꿀 수 없습니다</em>";
     if (!st.busy) { $("send").disabled = st.closed; $("send").textContent = st.closed ? "투표 마감" : "투표 보내기"; }
@@ -380,7 +403,7 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     $("names").innerHTML = NAMES.map(function (n) { return '<button type="button" aria-pressed="false">' + n + "</button>"; }).join("");
     var ok = STAYS.filter(function (s) { return s.ok; }), no = STAYS.filter(function (s) { return !s.ok; });
     $("where").innerHTML = bigMap() + "<div><ol>" + STAYS.map(function (s, i) { return '<li><a href="#c-' + s.id + '"><span class="no">' + (i + 1) + "</span>" + esc(s.n) + '<span class="k">' + KIND[s.id][0] + "</span></a></li>"; }).join("") + '</ol><p class="key">실제 위치를 같은 비율로 옮긴 약도입니다. 숙소는 공개된 대략의 위치입니다.</p></div>';
-    $("cards").innerHTML = '<section class="group"><h2>나리타에서 자기, ' + ok.length + "곳</h2><p>공항 근처에서 쉬고, 14일에 공항에서 후발대와 만나 함께 갑니다.</p>" + ok.map(card).join("") + '</section><section class="group"><h2>도쿄에서 자기, ' + no.length + "곳</h2><p>밤에 도쿄를 볼 수 있습니다. 14일에는 짐을 맡기고 후발대를 기다립니다.</p>" + no.map(card).join("") + "</section>";
+    $("cards").innerHTML = '<section class="group"><h2><span class="ab">A</span>공항 근처에서 자고 함께 이동, ' + ok.length + "곳</h2><p>14일에 공항에서 후발대와 만나 여섯 명이 함께 도쿄로 갑니다.</p>" + ok.map(card).join("") + '</section><section class="group"><h2><span class="ab">B</span>도쿄에 먼저 가서 자기, ' + no.length + "곳</h2><p>14일 오전에 짐을 맡기고, 오후에 14일 숙소 근처에서 후발대를 만납니다.</p>" + no.map(card).join("") + "</section>";
     $("names").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.textContent !== st.name) choose(b.textContent); });
     $("dep").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
@@ -438,9 +461,9 @@ body.votes { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
       var V = {}; j.votes.forEach(function (v) { V[v.name] = v; });
       $("cnt").textContent = j.names.length + "명 중 " + j.votes.length + "명이 투표했습니다.";
       $("chips").innerHTML = j.names.map(function (n) { return '<span class="' + (V[n] ? "done" : "") + '">' + esc(n) + (V[n] ? " 완료" : " 아직") + "</span>"; }).join("");
-      var who = function (d) { return j.votes.filter(function (v) { return v.depart === d; }).map(function (v) { return v.name; }); }, y = who("yes"), n0 = who("no");
+      var who = function (d) { return j.votes.filter(function (v) { return BY[v.first] && BY[v.first].ok === d; }).map(function (v) { return v.name; }); }, y = who(1), n0 = who(0);
       var rest = j.names.filter(function (n) { return y.indexOf(n) < 0 && n0.indexOf(n) < 0; });
-      $("depRes").innerHTML = [["13일 가능 (희망)", y], ["14일 가능 (희망)", n0], ["아직 답 없음", rest]].map(function (g) { return '<div class="row"><div><b>' + g[0] + "</b><br>" + (g[1].length ? esc(g[1].join(", ")) : "없음") + '</div><b class="num">' + g[1].length + "명</b></div>"; }).join("");
+      $("depRes").innerHTML = [["A. 공항 근처에서 자고 함께 이동", y], ["B. 도쿄에 먼저 가서 자기", n0], ["아직 답 없음", rest]].map(function (g) { return '<div class="row"><div><b>' + g[0] + "</b><br>" + (g[1].length ? esc(g[1].join(", ")) : "없음") + '</div><b class="num">' + g[1].length + "명</b></div>"; }).join("");
       var R = STAYS.map(function (s) {
         var a = j.votes.filter(function (v) { return v.first === s.id; }), b = j.votes.filter(function (v) { return v.second === s.id; });
         return { s: s, a: a, b: b, p: a.length * 2 + b.length };
