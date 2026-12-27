@@ -5,9 +5,10 @@ async function open(who,when,path='/',w=390,geo){const c=await b.newContext({ign
 const T=(p,s)=>p.innerText(s);const wide=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
 await Promise.all([(async()=>{ // 출발 전
  const p=await open('일룡이');ok('D-day',/출발까지 \d+일/.test(await T(p,'#today')),await T(p,'#today'));ok('현재 폭',await wide(p)<=0);await p.screenshot({path:'v0.png',fullPage:true});
+ for(const n of['food','money','prep','plan']){await p.click(`.tabs a[href="#${n}"]`);await p.waitForTimeout(250);ok('출발 전 '+n+' 탭',(await T(p,'#'+n)).length>150)}await p.click('.tabs a[href="#today"]');await p.waitForTimeout(250);
  await p.click('[data-a=view][data-v="15"]');ok('연습',/연습 화면/.test(await T(p,'#today'))&&/쓰키지 장외시장까지 갑니다/.test(await T(p,'#today')));await p.click('.go[data-a=done]');ok('연습 다음',/쓰키지 장외시장/.test(await T(p,'.now h1')));
- for(const t of['food','plan','prep']){await p.click(`.tabs a[href="#${t}"]`);await p.waitForTimeout(250);ok(t+' 폭',await wide(p)<=0);await p.screenshot({path:`v-${t}.png`,fullPage:true})}
- await p.click('.tabs a[href="#plan"]');await p.waitForTimeout(300);ok('일정 교통',/8.9km · 35분쯤 · 두 대 약 9,000엔/.test(await T(p,'#plan')),(await T(p,'#plan')).slice(0,300));})(),
+ for(const t of['food','plan','money','prep']){await p.click(`.tabs a[href="#${t}"]`);await p.waitForTimeout(250);ok(t+' 폭',await wide(p)<=0);await p.screenshot({path:`v-${t}.png`,fullPage:true})}
+ await p.click('.tabs a[href="#plan"]');await p.waitForTimeout(300);ok('일정 교통',/9.7km · 35분쯤 · 두 대 약 9,600엔/.test(await T(p,'#plan')),(await T(p,'#plan')).slice(0,300));})(),
 (async()=>{const p=await open(null,null,'/prep?x=1');ok('준비는 키 없이',await p.isVisible('#prep')&&/패스를 안 사는 이유/.test(await T(p,'#prep')));await p.click('.tabs a[href="#food"]');await p.waitForTimeout(300);ok('키 없으면 막힘',await p.isVisible('#gate')&&!(await p.isVisible('#food')))})(),
 (async()=>{const p=await open('사룡이','2027-01-14T02:55:00Z','/',360);ok('후발대 14일',/청주공항 출발/.test(await T(p,'#today'))&&!/메이지/.test(await T(p,'#today')));ok('360폭',await wide(p)<=0);const q=await open('오룡이','2027-01-13T04:00:00Z');ok('선발대 13일',/수요일/.test(await T(q,'#today')));const r=await open('일룡이','2027-01-13T04:00:00Z');ok('후발대 13일 대기',/선발대가 떠나는 날/.test(await T(r,'#today')))})()]);
 if(!LIVE){const a=await open('일룡이','2027-01-15T00:20:00Z'),c=await open('육룡이','2027-01-15T00:20:00Z','/',390,{latitude:35.6650,longitude:139.7700});

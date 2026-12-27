@@ -29,6 +29,20 @@ for k, L in P.items():
         ph = '+81' + re.sub(r'^\+81', '', r['ph']) if r['ph'] else ''
         rs = r['rsv'][0].split('?')[0] if i in RSV and r['rsv'] else (r['web'].split('?')[0] if i in WEBR else '')
         out[k].append(dict(i=i, n=n, j=name.strip(), c=c, m=m, r=(r['st'] or '')[:3], p=ph, w=rs, a=(r['at'] and [round(x, 5) for x in r['at']]) or AT[i], q=re.sub(r'^(東京都|日本、|주소: )', '', r['ad']).strip()))
+
+# 신오쿠보 (13일 호텔 근처)
+D = json.load(open('../l2/det.json'))
+N = {
+ 'd13': [('杉玉','sugidama','스기다마','스시, 이자카야','안주까지 있는 스시 술집. 밤 11시까지로 나옵니다.'), ('焼肉幸家','sachiya','야키니쿠 사치야','야키니쿠','역 바로 앞. 밤 11시까지로 나옵니다.'), ('すみんちゅ','suminchu','스민추','야키니쿠, 곱창','역 동쪽. 밤 11시까지로 나옵니다.'), ('みやざき','miyazaki','슌사이 미야자키','일본 가정 요리','호텔에서 가까운 작은 집. 전화로 자리를 확인하세요.')],
+ 'n13': [('かんちゃん','kanchan','간짱','규슈 요리','새벽까지 여는 이자카야.'), ('しょうちゃん','shochan','쇼짱','닭꼬치','새벽 4시까지로 나옵니다. 온라인 예약 가능.'), ('てん家','tenya','덴야완야','오사카식 꼬치튀김','밤 11시 30분까지로 나옵니다.'), ('こいこい','koikoi','코이코이','이자카야','밤 11시 30분까지로 나옵니다.')],
+ 'l14': [('近江家','omiya','오미야','소바','따뜻한 국물 소바. 11시 30분부터.'), ('浜松家','hamamatsu','하마마쓰야','장어덮밥','점심은 14시까지로 나옵니다.'), ('魚べい','uobei','우오베이','회전초밥','15일 점심도 스시라 겹칠 수 있음.'), ('かつ味','katsumi','가쓰미','돈카츠','조금 걷지만 평점이 높음.')]}
+FIX = {'omiya': [35.70167, 139.70003], 'hamamatsu': [35.70021, 139.69628], 'tenya': [35.69967, 139.69866]}
+for k, L in N.items():
+    out[k] = []
+    for jp, i, n, c, m in L:
+        r = [r for r in D if jp in (r['jp'] + ' ' + r['t'])][0]
+        ph = ('+81' + re.sub(r'^(\+81|0)', '', r['ph'])) if r['ph'] else ''
+        out[k].append(dict(i=i, n=n, j=(r['jp'] or r['t']).strip(), c=c, m=m, r=r['st'][:3], p=ph, w=r['rsv'].split('?')[0] if i == 'shochan' else '', a=[round(x, 5) for x in r['at']] if r['at'] else FIX[i], q=re.sub(r'^주소: ', '', r['ad']).strip()))
 json.dump(out, open('food.json', 'w'), ensure_ascii=False)
 for k in out:
     for o in out[k]: print(k, o['i'], o['j'], o['r'], o['p'], o['a'], o['w'][:60])
