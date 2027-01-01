@@ -39,9 +39,9 @@ async function api(request, env, path) {
     const f = await db.prepare("SELECT COUNT(*) AS n FROM fails WHERE at > ?").bind(new Date(Date.now() - 600000).toISOString()).first();
     if (f.n >= 10) return json({ error: "코드를 여러 번 틀렸습니다. 10분 뒤에 다시 해 주세요" }, 429);
     if (!same(b.code, ADMIN_CODE)) { await db.prepare("INSERT INTO fails (at) VALUES (?)").bind(new Date().toISOString()).run(); return json({ error: "관리자 코드가 맞지 않습니다" }, 403); }
-    if (b.action === "save" && b.set) for (const k of ["notice", "h13", "h14"]) await db.prepare("INSERT OR REPLACE INTO go_set (k, v) VALUES (?, ?)").bind(k, String(b.set[k] || "").trim().slice(0, 200)).run();
+    if (b.action === "save" && b.set) for (const k of ["notice", "h13", "h14", "n13", "n14"]) await db.prepare("INSERT OR REPLACE INTO go_set (k, v) VALUES (?, ?)").bind(k, String(b.set[k] || "").trim().slice(0, 600)).run();
     if (b.action === "save" && b.set && +b.set.rate >= 300 && +b.set.rate <= 3000) await db.prepare("INSERT OR REPLACE INTO go_set (k, v) VALUES ('rate', ?)").bind(String(+b.set.rate)).run();
-    if (b.action === "reset") await db.batch(["go_done", "go_pick", "go_fix"].map(t => db.prepare("DELETE FROM " + t)));
+    if (b.action === "reset") await db.batch(["go_done WHERE id NOT LIKE 'r%'", "go_pick", "go_fix"].map(t => db.prepare("DELETE FROM " + t)));
     return json(Object.assign(await state(db), { money: (await db.prepare("SELECT " + COL + " FROM go_money ORDER BY at DESC").all()).results }));
   }
   if (!same(b.k, TRIP_KEY)) return json({ error: "단톡방에 있는 링크로 다시 들어와 주세요" }, 401);

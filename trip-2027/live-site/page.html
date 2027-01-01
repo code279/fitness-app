@@ -78,6 +78,8 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
 #prep p { margin-top: var(--space-xs); } #prep h3 { margin-top: var(--space-lg); }
 .chk label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); cursor: pointer; } .chk input { width: 26px; height: 26px; margin: 0; accent-color: var(--color-accent); } .chk span { display: block; font-size: var(--text-sm); color: var(--color-ink-2); }
 .num { counter-reset: n; margin-top: var(--space-sm); } .num li { counter-increment: n; display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); padding-block: var(--space-xs); } .num li::before { content: counter(n) "."; font-family: var(--font-display); font-weight: 800; color: var(--color-accent); }
+.res { list-style: none; margin: var(--space-sm) 0 0; padding: 0; } .res li { padding: var(--space-md) 0; border-top: 1px solid var(--color-rule); } .res li b { display: block; font-size: var(--text-lg); } .res li span { display: block; color: var(--color-ink-2); } .res .by { color: var(--color-accent); font-weight: 600; font-size: var(--text-sm); } .res .ok b, .res .ok span, .res .ok .by { color: var(--color-muted); } .res .ok b { text-decoration: line-through; } .rl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-top: var(--space-xs); } .rl .b { width: auto; margin: 0 0 0 auto; padding-inline: var(--space-md); }
+.b.wide { display: flex; margin-top: var(--space-sm); } .note { margin: var(--space-xs) 0; padding-left: 1.2em; list-style: disc; } .note li { padding: 0; border: 0; font-size: var(--text-sm); }
 .opt li { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); } .opt b { display: block; } .opt span { display: block; color: var(--color-ink-2); font-size: var(--text-sm); }
 .warn { padding: var(--space-sm) var(--space-md); background: var(--color-accent-wash); }
 #passText { margin-top: var(--space-sm); padding: var(--space-md); background: var(--color-paper-2); border: 1px solid var(--color-rule); } #passText p:first-child { margin-top: 0; }
@@ -110,9 +112,12 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
   </section>
   <div id="today" hidden></div><div id="food" hidden></div><div id="plan" hidden></div><div id="money" hidden></div>
   <div id="prep" hidden>
-    <section class="lead"><h1>출발 전 준비와 교통편</h1><p>한국에서 미리 끝내야 편한 것부터 적었습니다. 누르면 표시가 남습니다.</p></section>
+    <section class="lead"><h1>출발 전 준비와 교통편</h1></section>
+    <div id="res"></div>
+    <h2 class="sec">각자 할 일</h2><p>누르면 내 휴대폰에만 표시가 남습니다.</p>
     <div class="chk">
-      <label><input type="checkbox" id="k1"><div><b>Visit Japan Web 등록</b><span>입국 심사와 세관 신고를 QR 하나로 합니다. 무료이고, 돈을 받는 비슷한 사이트는 가짜입니다. 숙소 주소는 일정 화면 맨 위에 있습니다. QR은 화면을 찍어 두세요. <a href="https://vjw.digital.go.jp/" target="_blank" rel="noopener">vjw.digital.go.jp</a></span></div></label>
+      <label><input type="checkbox" id="k9"><div><b>여권 확인하고 사진 찍기</b><span>유효기간이 남아 있는지 봅니다. 사진이 있는 면을 찍어 1월 3일까지 오룡이에게 따로 보냅니다. 14~17일 숙소에 여섯 명 모두 등록해야 하고, 집 주소도 함께 필요합니다.</span></div></label>
+      <label><input type="checkbox" id="k1"><div><b>Visit Japan Web 등록</b><span>입국 심사와 세관 신고를 QR 하나로 합니다. 무료이고, 돈을 받는 비슷한 사이트는 가짜입니다. 숙소 주소는 일정 화면 맨 위에 있습니다. 13일 출발은 13일 호텔, 14일 출발은 14일 숙소 주소를 넣습니다. QR은 화면을 찍어 두세요. <a href="https://vjw.digital.go.jp/" target="_blank" rel="noopener">vjw.digital.go.jp</a></span></div></label>
       <label><input type="checkbox" id="k2"><div><b>택시 앱 GO 설치, 카드 등록</b><span>택시가 두 대라 앱도 두 명 이상 필요합니다. 선발대와 후발대에서 적어도 한 명씩 해 주세요. 방법은 아래에 있습니다.</span></div></label>
       <label><input type="checkbox" id="k3"><div><b>우버 설치, 카드 등록</b><span>GO가 안 될 때 씁니다. 한국에서 쓰던 계정을 그대로 씁니다.</span></div></label>
       <label><input type="checkbox" id="k4"><div><b>교통카드</b><span>아이폰은 Welcome Suica Mobile 앱을 미리 깔고 1,000엔쯤 충전합니다. 한국 카드는 충전이 거절될 때가 있어 꼭 미리 해 봅니다. 갤럭시는 이 앱을 못 쓰니 나리타공항에서 실물 카드를 삽니다.</span></div></label>
@@ -120,6 +125,7 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
       <label><input type="checkbox" id="k6"><div><b>카드 해외 결제 확인</b><span>카드사 앱에서 해외 결제가 막혀 있지 않은지 봅니다. 서로 다른 카드 두 장이 안전합니다.</span></div></label>
       <label><input type="checkbox" id="k7"><div><b>현금 1만 엔쯤</b><span>라멘집, 시장, 작은 술집은 현금만 받는 곳이 있습니다.</span></div></label>
       <label><input type="checkbox" id="k8"><div><b>로밍이나 eSIM</b><span>유심을 갈아 끼우면 한국 번호로 오는 인증 문자를 못 받습니다. 앱 가입과 카드 등록은 바꾸기 전에 끝내세요.</span></div></label>
+      <label><input type="checkbox" id="k10"><div><b>여행자보험</b><span>각자 가입합니다. 넘어져 다치거나 비행기가 늦어질 때를 대비합니다. 먹는 약이 있으면 넉넉히 챙깁니다.</span></div></label>
     </div>
 
     <h2 class="sec" id="app">택시 앱 미리 해 두는 방법</h2>
@@ -145,7 +151,7 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
     <h2 class="sec">나리타공항에서 도쿄로</h2>
     <p>두 팀 모두 <b>스카이라이너</b>를 탑니다. 나리타와 닛포리를 36~42분에 잇는 지정석 열차입니다. 한 번 타는 표이고 어른 2,580엔입니다.</p>
     <ul class="opt">
-      <li><b>표 사기</b><span>공항 역 창구에서 신용카드로 바로 삽니다. 미리 사려면 외국인용 <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/en/" target="_blank" rel="noopener">스카이라이너 e티켓</a>이 있고, 창구에서 여권을 보여 줍니다. 선발대와 후발대는 따로 삽니다.</span></li>
+      <li><b>표 사기</b><span>공항 역 창구에서 신용카드로 바로 삽니다. 미리 사면 한 명 약 2,310엔으로 270엔쯤 쌉니다. 외국인용 <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/en/" target="_blank" rel="noopener">스카이라이너 e티켓</a>이 있고, 창구에서 여권을 보여 줍니다. 선발대와 후발대는 따로 삽니다.</span></li>
       <li><b>역까지</b><span>제3터미널에 내리면 공항 제2빌딩역까지 무료 버스나 걸어서 15분을 잡으세요. 터미널은 항공권에서 확인합니다.</span></li>
       <li><b>선발대 (13일)</b><span>스카이라이너로 닛포리, 야마노테선으로 갈아타 신오쿠보까지 1시간 15분, 한 명 2,790엔입니다.</span></li>
       <li><b>후발대 (14일)</b><span>스카이라이너로 닛포리, 역 앞에서 택시로 숙소까지 31분. 세 명 합쳐 약 12,900엔입니다.</span></li>
@@ -154,7 +160,7 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
     <h2 class="sec">숙소에서 나리타공항으로 (17일)</h2>
     <p>숙소 근처에는 공항 가는 열차가 서지 않습니다. <b>예약한 큰 차 한 대가 문 앞에서 공항까지 가는 방법</b>을 권합니다. 여섯 명이면 열차와 값이 비슷하고 짐을 한 번만 싣습니다.</p>
     <ul class="opt">
-      <li><b>큰 차 예약 (권장)</b><span>문 앞에서 공항까지 1시간 10분~30분. 여섯 명과 짐까지 24,000~31,000엔. 큰 가방 여섯 개면 알파드 말고 하이에이스로 예약합니다.</span></li>
+      <li><b>큰 차 예약 (권장)</b><span>문 앞에서 공항까지 1시간 10분~30분. 여섯 명과 짐까지 대체로 24,000~31,000엔이고, 5만 엔 가까이 받는 곳도 있으니 비교하세요. 큰 가방 여섯 개면 알파드 말고 하이에이스로 예약합니다.</span></li>
       <li><b>택시로 닛포리역, 스카이라이너</b><span>택시 30분, 열차 36~41분. 여섯 명 약 26,000엔. 길이 막히거나 눈이 올 때 쓰는 예비 방법입니다.</span></li>
       <li><b>택시로 신주쿠역, 나리타 익스프레스</b><span>택시 10분쯤, 08:05 열차로 1시간 24분. 갈아타지 않지만 신주쿠역 안에서 짐을 끌고 걸어야 합니다. 여섯 명 약 22,000엔.</span></li>
       <li><b>택시로 신주쿠 버스터미널, 리무진 버스</b><span>버스 1시간 25분~45분. 여섯 명 약 24,000엔. 짐은 버스 아래에 싣습니다.</span></li>
@@ -178,6 +184,8 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
       <label>모두에게 보일 공지 한 줄<input id="s_notice" maxlength="120"></label>
       <label>13일 숙소 일본어 주소<textarea id="s_h13" rows="2" maxlength="200"></textarea></label>
       <label>14일 숙소 일본어 주소<textarea id="s_h14" rows="2" maxlength="200"></textarea></label>
+      <label>13일 숙소 안내 (한 줄에 하나)<textarea id="s_n13" rows="4" maxlength="600"></textarea></label>
+      <label>14일 숙소 안내 (한 줄에 하나)<textarea id="s_n14" rows="6" maxlength="600"></textarea></label>
       <label>100엔은 몇 원으로 계산할까요<input id="s_rate" inputmode="decimal" maxlength="7"></label>
       <button type="button" class="b on" id="ads">저장하기</button><button type="button" class="b" id="adr">진행 기록과 식당 투표 지우기</button>
       <h2 class="sec">여섯 명 가계부</h2><div id="adMoney"></div>
