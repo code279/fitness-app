@@ -11,11 +11,11 @@
   function rows() { var m = {}; ((mon && mon.items) || []).concat(wait.filter(function (w) { return w.op === "save" && w.item.name === me; }).map(function (w) { return Object.assign({ wait: 1 }, w.item); })).forEach(function (x) { m[x.id] = x; }); wait.forEach(function (w) { if (w.op === "del") delete m[w.item.id]; }); return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : (a.id < b.id ? 1 : -1); }); }
   function tally(L) { var o = {}; WK.forEach(function (w) { o[w] = { i: 0, o: 0, m: 0 }; }); L.forEach(function (x) { if (!o[x.wallet]) return; if (x.kind === "in") o[x.wallet].i += x.amount; else if (x.kind === "out") o[x.wallet].o += x.amount; else { o[x.wallet].m -= x.amount; if (o[x.wallet2]) o[x.wallet2].m += x.amount2; } }); return o; }
   function left(t, w) { return t[w].i + t[w].m - t[w].o; }
-  function moneyApi(op, item) { return api("/api/money", { k: key, name: me, op: op, item: item }); }
+  function moneyApi(op, item) { return api("/api/money", { k: key, name: me, token: token, op: op, item: item }); }
   function loadMoney() {
-    if (!key || !me || busy) return; var who = me;
-    var step = function () { if (!wait.length) return moneyApi("list"); var w = wait[0]; return api("/api/money", { k: key, name: w.item.name, op: w.op, item: w.item }).then(function () { wait.shift(); keep(); return step(); }, function (e) { if (e.code === 400) { wait.shift(); keep(); return step(); } throw e; }); };
-    step().then(function (j) { if (who !== me) return; var a = JSON.stringify(mon); mon = j; if (a !== JSON.stringify(j) && tab === "money" && !form) drawMoney(); }, function () { if (!mon) { mon = { items: [], sum: null, rate: 849.44 }; if (tab === "money" && !form) drawMoney(); } });
+    if (!key || !keeper(me) || !token || busy) return; var who = me;
+    var step = function () { var w = wait.filter(function (x) { return x.item.name === who; })[0]; if (who !== me || !w) return moneyApi("list"); var off = function () { wait = wait.filter(function (x) { return x !== w; }); }; return moneyApi(w.op, w.item).then(function () { off(); keep(); return step(); }, function (e) { if (e.code === 400) { off(); keep(); return step(); } throw e; }); };
+    step().then(function (j) { if (who !== me) return; var a = JSON.stringify(mon); mon = j; if (a !== JSON.stringify(j) && tab === "money" && !form) drawMoney(); }, function (e) { if (who !== me) return; if (e.code === 403) { lock(e.message); return; } if (!mon) { mon = { items: [], mate: null, rate: 849.44 }; if (tab === "money" && !form) drawMoney(); } });
   }
   function keep() { store("tl.q", wait.length ? JSON.stringify(wait) : null); }
   function push(op, item) { wait = wait.filter(function (w) { return w.item.id !== item.id; }); wait.push({ op: op, item: item }); keep(); loadMoney(); }
@@ -55,11 +55,24 @@
     o += btn("go", "msave", "", "저장하기") + '<div class="acts">' + (F.old ? btn("b", "mdel", F.id, killId === F.id ? "정말 지우기" : "지우기") : btn("b", "mmore", "", "저장하고 하나 더")) + btn("b", "mclose", "", "닫기") + "</div></section>";
     return o;
   }
+  function lock(t) { token = ""; store("tl.tk", null); if (rec) rec.abort(); rec = null; mon = null; form = null; note = ""; if (tab === "money") { drawMoney(); if (t) $("pinM").textContent = t; } }
+  function pinForm(fresh) {
+    $("money").innerHTML = '<section class="lead"><h1>' + (fresh ? "새 비밀번호" : "비밀번호") + "</h1><p>" + (fresh ? "숫자 여섯 자리로 정해 주세요." : "숫자 여섯 자리를 넣어 주세요.") + '</p></section><form id="pinF" class="pinf"><label for="pinI" class="sr">비밀번호</label><input id="pinI" type="password" inputmode="numeric" maxlength="6" autocomplete="' + (fresh ? "new-password" : "current-password") + '"><p id="pinM" role="alert"></p><button class="go" type="submit">' + (fresh ? "바꾸기" : "열기") + "</button>" + (fresh ? btn("b", "pinback", "", "그만두기") : "") + "</form>";
+    $("pinF").addEventListener("submit", function (e) {
+      e.preventDefault(); var v = $("pinI").value.trim(), who = me; if (!/^\d{6}$/.test(v)) { $("pinM").textContent = "숫자 여섯 자리로 넣어 주세요"; return; }
+      $("pinM").textContent = "확인하는 중입니다";
+      api(fresh ? "/api/pin" : "/api/login", { k: key, name: who, token: token, pin: v }).then(function (j) { if (who !== me) return; token = j.token; store("tl.tk", token); pinOn = false; if (fresh) note = "비밀번호를 바꿨습니다."; drawMoney(); window.scrollTo(0, 0); }, function (x) { if ($("pinM")) { $("pinM").textContent = x.message; $("pinI").value = ""; } });
+    });
+  }
+  var pinOn = false;
   function drawMoney() {
+    if (!keeper(me)) { $("money").innerHTML = ""; return; }
+    if (!token) { if (!$("pinF") || pinOn) { pinOn = false; pinForm(0); } return; }
+    if (pinOn) { if (!$("pinF")) pinForm(1); return; }
     if (!mon) { $("money").innerHTML = '<section class="lead"><h1>가계부</h1><p>불러오는 중입니다.</p></section>'; loadMoney(); return; }
     if (form) { $("money").innerHTML = drawForm(); return; }
     var L = rows(), t = tally(L), all = 0, got = 0, spent = 0; WK.forEach(function (w) { all += toWon(w, left(t, w)); got += toWon(w, t[w].i); spent += toWon(w, t[w].o); });
-    var o = '<section class="lead"><h1>' + esc(me) + " 가계부</h1><p>이름마다 따로 적습니다. 비밀번호가 없어서 다른 이름을 고르면 그 사람 내역이 보입니다.</p></section>" + (note ? '<p class="notice">' + esc(note) + "</p>" : "");
+    var o = '<section class="lead"><h1>' + esc(me) + " 가계부</h1><p>오룡이와 육룡이만 볼 수 있습니다.</p></section>" + (note ? '<p class="notice">' + esc(note) + "</p>" : "");
     if (/KAKAOTALK/i.test(navigator.userAgent)) o += '<p class="notice">카카오톡 안에서는 카메라와 음성이 막힐 수 있습니다. <a href="kakaotalk://web/openExternal?url=' + encodeURIComponent(location.origin + "/?k=" + key + "#money") + '">사파리나 크롬으로 열기</a></p>';
     o += '<div class="bal"><p>남은 돈 (원으로 어림)</p><p class="sum' + (all < 0 ? " minus" : "") + '">' + num(all) + "원</p><p class=\"hint\">받은 돈 " + num(got) + "원, 쓴 돈 " + num(spent) + "원</p>" + (got ? "" : '<p class="hint got">받은 돈을 먼저 적어 주세요. 그래야 남은 돈이 맞습니다.</p>') +
       '<ul class="wl">' + WK.map(function (w) { var v = left(t, w), u = WAL[w][1], d = [t[w].i ? "받음 " + num(t[w].i) : "", t[w].m ? (t[w].m < 0 ? "환전으로 나감 " : "환전으로 들어옴 ") + num(Math.abs(t[w].m)) : "", t[w].o ? "씀 " + num(t[w].o) : ""].filter(Boolean).join(", "); return "<li><b>" + WAL[w][0] + '</b><b class="n' + (v < 0 ? " minus" : "") + '">' + num(v) + u + "</b><small>" + (d || "아직 없음") + "</small></li>"; }).join("") + "</ul>" + WK.map(function (w) { var p = L.filter(function (x) { return x.kind === "out" && x.wallet === w && x.at > nowT(); }).reduce(function (s, x) { return s + x.amount; }, 0); return p ? '<p class="hint got">' + WAL[w][0] + "에서 아직 안 빠져나간 " + num(p) + WAL[w][1] + "을 미리 뺐습니다. 지금 실제 잔액은 " + num(left(t, w) + p) + WAL[w][1] + "이어야 맞습니다.</p>" : ""; }).join("") + "</div>";
@@ -71,9 +84,15 @@
       var amt = x.kind === "in" ? "+" + num(x.amount) + WAL[x.wallet][1] : x.kind === "move" ? num(x.amount2) + WAL[x.wallet2][1] : x.yen ? num(x.yen) + "엔" : num(x.amount) + WAL[x.wallet][1];
       return h + '<li><button type="button" data-a="medit" data-v="' + x.id + '"><span><b>' + esc(main) + "</b><small>" + x.at.slice(11) + " " + (x.kind === "out" ? esc(x.cat) + ", " + (x.wallet === "krw" ? "한국 카드" : WAL[x.wallet][0]) + (x.at > nowT() ? ", 결제 예정" : "") : x.kind === "in" ? ro(x.wallet) + " 받음" : num(x.amount) + WAL[x.wallet][1] + " 나감") + (x.wait ? ", 보내는 중" : "") + '</small></span><b class="n">' + amt + (x.yen ? "<small>약 " + num(x.amount) + "원</small>" : "") + "</b></button></li>";
     }).join("") + "</ul>" : '<p class="hint">아직 적은 내역이 없습니다.</p>');
-    if (mon.sum) { var T = tally(mon.sum), A = 0, B = 0; WK.forEach(function (w) { A += toWon(w, T[w].i); B += toWon(w, T[w].o); }); o += '<h2 class="sec">여섯 명 전체</h2><table class="tb"><tbody><tr><th scope="row">받은 돈</th><td>약 ' + num(A) + '원</td></tr><tr><th scope="row">쓴 돈</th><td>약 ' + num(B) + '원</td></tr><tr><th scope="row">남은 돈</th><td class="' + (A - B < 0 ? "minus" : "") + '">약 ' + num(A - B) + "원</td></tr></tbody></table>"; }
-    o += '<p class="fine">엔은 100엔에 ' + (Math.round(rate() * 10000) / 100) + "원으로 계산한 어림값입니다. 영수증 사진은 저장하지 않습니다.</p>"; $("money").innerHTML = o;
+    if (mon.mate) {
+      var S = { i: 0, o: 0 }, other = KEEP.filter(function (n) { return n !== me; })[0], MT = mon.mate.filter(function (x) { return x.name === other; });
+      o += '<h2 class="sec">두 사람 합계</h2><table class="tb"><thead><tr><th scope="col">원으로 어림</th><th scope="col">받음</th><th scope="col">씀</th><th scope="col">남음</th></tr></thead><tbody>' + [[me, L], [other, MT]].map(function (p) { var q = tally(p[1]), a = 0, b = 0; WK.forEach(function (w) { a += toWon(w, q[w].i); b += toWon(w, q[w].o); }); S.i += a; S.o += b; return sumRow(p[0], a, b); }).join("") + sumRow("합계", S.i, S.o) + "</tbody></table>";
+      o += '<details class="mate"><summary>' + other + "가 적은 내역 " + MT.length + "건</summary>" + (MT.length ? '<ul class="opt">' + MT.map(entry).join("") + "</ul>" : '<p class="hint">아직 적은 내역이 없습니다.</p>') + "</details>";
+    }
+    o += '<p class="fine">엔은 100엔에 ' + (Math.round(rate() * 10000) / 100) + "원으로 계산한 어림값입니다. 영수증 사진은 저장하지 않습니다.</p>" + '<div class="acts">' + btn("b", "newpin", "", "비밀번호 바꾸기") + btn("b", "lock", "", "잠그기") + "</div>"; $("money").innerHTML = o;
   }
+  function sumRow(n, a, b) { return '<tr><th scope="row">' + n + "</th><td>" + num(a) + "</td><td>" + num(b) + '</td><td class="' + (a - b < 0 ? "minus" : "") + '">' + num(a - b) + "</td></tr>"; }
+  function entry(x) { return "<li><b>" + (x.kind === "in" ? "받음 " : x.kind === "move" ? "충전·환전 " : "씀 ") + (x.yen ? num(x.yen) + "엔" : num(x.amount) + WAL[x.wallet][1]) + "</b><span>" + esc(x.at.replace("T", " ")) + ", " + WAL[x.wallet][0] + (x.cat ? ", " + esc(x.cat) : "") + (x.memo ? ", " + esc(x.memo) : "") + "</span></li>"; }
   function save(more) {
     if (form.kind === "move" ? !(+form.n && +form.n2) : !+form.n) { tell(form.kind === "move" ? "나간 금액과 들어온 금액을 모두 넣어 주세요" : "금액을 넣어 주세요"); return; }
     var a = amounts(), F = form, it = { id: F.id, name: me, kind: F.kind, wallet: F.wallet, amount: a.amount, yen: a.yen, wallet2: F.kind === "move" ? F.wallet2 : "", amount2: F.kind === "move" ? +F.n2 : 0, cat: F.kind === "out" ? F.cat : "", memo: F.memo.trim(), at: F.at || nowT(), how: F.how };
@@ -139,7 +158,8 @@
   }
 
   function moneyClick(a, v) {
-    if (a === "mnew") startForm(v); else if (a === "medit") { var x = rows().filter(function (y) { return y.id === v; })[0]; if (x) startForm(x.kind, x); }
+    if (a === "lock") { lock(); window.scrollTo(0, 0); } else if (a === "newpin") { pinOn = true; pinForm(1); window.scrollTo(0, 0); } else if (a === "pinback") { pinOn = false; drawMoney(); }
+    else if (a === "mnew") startForm(v); else if (a === "medit") { var x = rows().filter(function (y) { return y.id === v; })[0]; if (x) startForm(x.kind, x); }
     else if (!/^(mw|mw2|mcur|mcat|mf|pad|mic|msave|mmore|mclose|mdel)$/.test(a)) return false;
     else if (!form) return true;
     else if (a === "mclose") { if (rec) rec.abort(); rec = null; form = null; note = ""; ocr = null; drawMoney(); loadMoney(); }
@@ -161,7 +181,7 @@
   }
   function adminMoney(L) {
     mon = mon || {}; mon.rate = live.set && live.set.rate; var A = 0, B = 0;
-    var body = NAMES.map(function (n) { var mine = L.filter(function (x) { return x.name === n; }), t = tally(mine), i = 0, o = 0; WK.forEach(function (w) { i += toWon(w, t[w].i); o += toWon(w, t[w].o); }); A += i; B += o; return '<tr><th scope="row">' + n + "</th><td>" + num(i) + "</td><td>" + num(o) + '</td><td class="' + (i - o < 0 ? "minus" : "") + '">' + num(i - o) + "</td></tr>"; }).join("");
+    var body = NAMES.filter(function (n) { return keeper(n) || L.some(function (x) { return x.name === n; }); }).map(function (n) { var mine = L.filter(function (x) { return x.name === n; }), t = tally(mine), i = 0, o = 0; WK.forEach(function (w) { i += toWon(w, t[w].i); o += toWon(w, t[w].o); }); A += i; B += o; return '<tr><th scope="row">' + n + "</th><td>" + num(i) + "</td><td>" + num(o) + '</td><td class="' + (i - o < 0 ? "minus" : "") + '">' + num(i - o) + "</td></tr>"; }).join("");
     $("adMoney").innerHTML = '<table class="tb"><thead><tr><th scope="col">원으로 어림</th><th scope="col">받음</th><th scope="col">씀</th><th scope="col">남음</th></tr></thead><tbody>' + body + '<tr><th scope="row">합계</th><td>' + num(A) + "</td><td>" + num(B) + "</td><td>" + num(A - B) + '</td></tr></tbody></table><button type="button" class="b" id="csv">엑셀로 볼 파일 받기</button><h2 class="sec">모든 내역</h2><ul class="opt">' + L.map(function (x) { return "<li><b>" + esc(x.name) + ", " + (x.kind === "in" ? "받음 " : x.kind === "move" ? "충전·환전 " : "씀 ") + (x.yen ? num(x.yen) + "엔" : num(x.amount) + WAL[x.wallet][1]) + "</b><span>" + esc(x.at.replace("T", " ")) + ", " + WAL[x.wallet][0] + (x.cat ? ", " + esc(x.cat) : "") + (x.memo ? ", " + esc(x.memo) : "") + "</span></li>"; }).join("") + "</ul>";
     $("csv").addEventListener("click", function () { var q = function (s) { s = String(s == null ? "" : s); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }, K = { "in": "받음", out: "씀", move: "충전·환전" }, c = "\ufeff이름,날짜,구분,지갑,금액,단위,엔 금액,들어온 지갑,들어온 금액,분류,메모\n" + L.map(function (x) { return [x.name, x.at.replace("T", " "), K[x.kind], WAL[x.wallet][0], x.amount, WAL[x.wallet][1], x.yen || "", x.wallet2 ? WAL[x.wallet2][0] : "", x.amount2 || "", x.cat, x.memo].map(q).join(","); }).join("\n"), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([c], { type: "text/csv" })); a.download = "도쿄여행_가계부.csv"; a.click(); });
   }

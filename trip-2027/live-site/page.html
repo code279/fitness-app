@@ -43,7 +43,9 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
 .top strong { font-family: var(--font-display); font-size: var(--text-lg); white-space: nowrap; }
 .top button { min-height: 44px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
 .tabs { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-sticky); background: var(--color-paper-2); border-top: 2px solid var(--color-ink); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.tabs .wrap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 0; }
+.tabs .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 0; } .tabs.five .wrap { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pinf { display: grid; gap: var(--space-sm); margin-top: var(--space-md); } .pinf input { width: 100%; min-height: 60px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-ink); border-radius: 0; background: var(--color-paper-2); font-size: var(--text-xl); letter-spacing: 0.4em; } .pinf p { color: var(--color-error); } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mate { margin-top: var(--space-md); } .mate summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; }
 .tabs a { display: grid; place-items: center; min-height: 60px; text-decoration: none; font-weight: 600; color: var(--color-ink-2); border-top: 4px solid transparent; }
 .tabs a:hover { background: var(--color-paper-3); }
 .tabs a[aria-current] { color: var(--color-accent); border-top-color: var(--color-accent); }
@@ -79,6 +81,8 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
 .chk label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); cursor: pointer; } .chk input { width: 26px; height: 26px; margin: 0; accent-color: var(--color-accent); } .chk span { display: block; font-size: var(--text-sm); color: var(--color-ink-2); }
 .num { counter-reset: n; margin-top: var(--space-sm); } .num li { counter-increment: n; display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); padding-block: var(--space-xs); } .num li::before { content: counter(n) "."; font-family: var(--font-display); font-weight: 800; color: var(--color-accent); }
 .res { list-style: none; margin: var(--space-sm) 0 0; padding: 0; } .res li { padding: var(--space-md) 0; border-top: 1px solid var(--color-rule); } .res li b { display: block; font-size: var(--text-lg); } .res li span { display: block; color: var(--color-ink-2); } .res .by { color: var(--color-accent); font-weight: 600; font-size: var(--text-sm); } .res .ok b, .res .ok span, .res .ok .by { color: var(--color-muted); } .res .ok b { text-decoration: line-through; } .rl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-top: var(--space-xs); } .rl .b { width: auto; margin: 0 0 0 auto; padding-inline: var(--space-md); }
+.how { margin-top: var(--space-xs); } .how summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; } .how > div { padding: var(--space-sm) var(--space-md) var(--space-md); background: var(--color-paper-2); border-left: 3px solid var(--color-ink); } .how h3 { margin: var(--space-md) 0 var(--space-2xs); font-size: var(--text-md, 1.05rem); } .how ol { margin: 0; padding-left: 1.3em; list-style: decimal; } .how ol li { padding: var(--space-2xs) 0; border: 0; } .res .how li b, .res .how p b { display: inline; font-size: inherit; text-decoration: none; color: var(--color-ink); } .lab2 { margin-top: var(--space-sm); font-weight: 600; }
+.vals { display: grid; margin-top: var(--space-2xs); border-top: 1px solid var(--color-rule); } .vals button { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--space-xs); min-height: 44px; align-items: center; padding: var(--space-2xs) 0; border: 0; border-bottom: 1px solid var(--color-rule); background: none; text-align: left; cursor: pointer; } .vals button:hover { background: var(--color-paper-3); } .res .vals span { font-size: var(--text-sm); } .res .vals b { font-size: var(--text-base, 1rem); overflow-wrap: anywhere; text-decoration: none; }
 .b.wide { display: flex; margin-top: var(--space-sm); } .note { margin: var(--space-xs) 0; padding-left: 1.2em; list-style: disc; } .note li { padding: 0; border: 0; font-size: var(--text-sm); }
 .opt li { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); } .opt b { display: block; } .opt span { display: block; color: var(--color-ink-2); font-size: var(--text-sm); }
 .warn { padding: var(--space-sm) var(--space-md); background: var(--color-accent-wash); }
@@ -112,21 +116,9 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
   </section>
   <div id="today" hidden></div><div id="food" hidden></div><div id="plan" hidden></div><div id="money" hidden></div>
   <div id="prep" hidden>
-    <section class="lead"><h1>출발 전 준비와 교통편</h1></section>
+    <section class="lead"><h1>여행 전 준비</h1><p>할 일, 앱 등록 방법, 공항 오가는 길을 한곳에 모았습니다.</p></section>
     <div id="res"></div>
-    <h2 class="sec">각자 할 일</h2><p>누르면 내 휴대폰에만 표시가 남습니다.</p>
-    <div class="chk">
-      <label><input type="checkbox" id="k9"><div><b>여권 확인하고 사진 찍기</b><span>유효기간이 남아 있는지 봅니다. 사진이 있는 면을 찍어 1월 3일까지 오룡이에게 따로 보냅니다. 14~17일 숙소에 여섯 명 모두 등록해야 하고, 집 주소도 함께 필요합니다.</span></div></label>
-      <label><input type="checkbox" id="k1"><div><b>Visit Japan Web 등록</b><span>입국 심사와 세관 신고를 QR 하나로 합니다. 무료이고, 돈을 받는 비슷한 사이트는 가짜입니다. 숙소 주소는 일정 화면 맨 위에 있습니다. 13일 출발은 13일 호텔, 14일 출발은 14일 숙소 주소를 넣습니다. QR은 화면을 찍어 두세요. <a href="https://vjw.digital.go.jp/" target="_blank" rel="noopener">vjw.digital.go.jp</a></span></div></label>
-      <label><input type="checkbox" id="k2"><div><b>택시 앱 GO 설치, 카드 등록</b><span>택시가 두 대라 앱도 두 명 이상 필요합니다. 선발대와 후발대에서 적어도 한 명씩 해 주세요. 방법은 아래에 있습니다.</span></div></label>
-      <label><input type="checkbox" id="k3"><div><b>우버 설치, 카드 등록</b><span>GO가 안 될 때 씁니다. 한국에서 쓰던 계정을 그대로 씁니다.</span></div></label>
-      <label><input type="checkbox" id="k4"><div><b>교통카드</b><span>아이폰은 Welcome Suica Mobile 앱을 미리 깔고 1,000엔쯤 충전합니다. 한국 카드는 충전이 거절될 때가 있어 꼭 미리 해 봅니다. 갤럭시는 이 앱을 못 쓰니 나리타공항에서 실물 카드를 삽니다.</span></div></label>
-      <label><input type="checkbox" id="k5"><div><b>구글 지도, 파파고 설치</b><span>파파고는 메뉴판을 찍어 번역할 때 씁니다.</span></div></label>
-      <label><input type="checkbox" id="k6"><div><b>카드 해외 결제 확인</b><span>카드사 앱에서 해외 결제가 막혀 있지 않은지 봅니다. 서로 다른 카드 두 장이 안전합니다.</span></div></label>
-      <label><input type="checkbox" id="k7"><div><b>현금 1만 엔쯤</b><span>라멘집, 시장, 작은 술집은 현금만 받는 곳이 있습니다.</span></div></label>
-      <label><input type="checkbox" id="k8"><div><b>로밍이나 eSIM</b><span>유심을 갈아 끼우면 한국 번호로 오는 인증 문자를 못 받습니다. 앱 가입과 카드 등록은 바꾸기 전에 끝내세요.</span></div></label>
-      <label><input type="checkbox" id="k10"><div><b>여행자보험</b><span>각자 가입합니다. 넘어져 다치거나 비행기가 늦어질 때를 대비합니다. 먹는 약이 있으면 넉넉히 챙깁니다.</span></div></label>
-    </div>
+    <div id="todo"></div>
 
     <h2 class="sec" id="app">택시 앱 미리 해 두는 방법</h2>
     <h3>GO (일본 택시 앱)</h3>
@@ -188,12 +180,13 @@ button, input, textarea { font: inherit; color: inherit; } a { color: inherit; }
       <label>14일 숙소 안내 (한 줄에 하나)<textarea id="s_n14" rows="6" maxlength="600"></textarea></label>
       <label>100엔은 몇 원으로 계산할까요<input id="s_rate" inputmode="decimal" maxlength="7"></label>
       <button type="button" class="b on" id="ads">저장하기</button><button type="button" class="b" id="adr">진행 기록과 식당 투표 지우기</button>
-      <h2 class="sec">여섯 명 가계부</h2><div id="adMoney"></div>
+      <h2 class="sec">가계부 비밀번호</h2><p>처음 정하거나 잊어버렸을 때 씁니다.</p><label>새 비밀번호, 숫자 여섯 자리<input id="s_pin" inputmode="numeric" maxlength="6" autocomplete="off"></label><div class="acts"><button type="button" class="b" data-pin="오룡이">오룡이 것으로</button><button type="button" class="b" data-pin="육룡이">육룡이 것으로</button></div>
+      <h2 class="sec">가계부</h2><div id="adMoney"></div>
     </div>
   </section>
 </main>
 <p class="say" id="say" role="status" hidden></p>
-<nav class="tabs" id="tabs" aria-label="화면"><div class="wrap"><a href="#today">오늘</a><a href="#food">식당</a><a href="#plan">일정</a><a href="#money">가계부</a><a href="#prep">준비</a></div></nav>
+<nav class="tabs" id="tabs" aria-label="화면"><div class="wrap"><a href="#today">오늘</a><a href="#food">식당</a><a href="#plan">일정</a><a href="#money" id="tabMoney" hidden>가계부</a><a href="#prep">준비</a></div></nav>
 <dialog id="dlg"><button type="button" class="b x" data-a="close">닫기</button><div id="dlgIn"></div></dialog>
 <script>
 __APP__

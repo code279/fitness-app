@@ -1,5 +1,5 @@
 (function () {
-  var NAMES = ["일룡이", "이룡이", "삼룡이", "사룡이", "오룡이", "육룡이"], FIRST = ["삼룡이", "오룡이", "육룡이"];
+  var NAMES = ["일룡이", "이룡이", "삼룡이", "사룡이", "오룡이", "육룡이"], FIRST = ["삼룡이", "오룡이", "육룡이"], KEEP = ["오룡이", "육룡이"];
   var H = [35.7005, 139.69727], G = [35.70105, 139.70162], NRT = [35.7731, 140.3873], NIP = [35.728, 139.7708];
   var PL = {
     omo: ["오모이데요코초", "新宿西口 思い出横丁", [35.6931, 139.6996]], donki: ["돈키호테 가부키초점", "ドン・キホーテ 新宿歌舞伎町店", [35.6939, 139.7015]],
@@ -67,7 +67,7 @@
   ];
   /* 미리 할 일: id, 언제까지, 제목, 설명, 누가, [링크 이름, 주소] */
   var RES = [
-    ["r1", "1월 1일", "항공권 여섯 명", "13일 15:50 청주 출발 3명, 14일 09:45 청주 출발 3명, 17일 12:55 나리타 출발 6명입니다. 14~17일 숙소는 환불이 안 되니 가장 먼저 끝냅니다. 여권 영문 이름과 똑같이 넣으세요.", "오룡이", ["에어로케이", "https://www.aerok.com/"]],
+    ["r1", "1월 2일", "후발대 항공권 3명", "일룡이, 이룡이, 사룡이 표입니다. 14일 09:45 청주 출발, 17일 12:55 나리타 출발입니다. 선발대 3명은 모두 샀습니다. 14~17일 숙소는 환불이 안 되니 가장 먼저 끝냅니다. 여권 영문 이름과 똑같이 넣으세요.", "후발대", ["에어로케이", "https://www.aerok.com/"]],
     ["r2", "1월 1일", "시부야 스카이 표 6장", "15일 16:00 입장으로 삽니다. 해는 16시 50분쯤 집니다. 표는 2주 전인 1월 1일 0시부터 팔고, 노을 시간이 가장 먼저 나갑니다. 한 명 약 3,400엔, 여섯 명 약 20,400엔입니다.", "오룡이", ["공식 표 사는 곳", "https://www.shibuya-scramble-square.com/sky/ticket/"]],
     ["r3", "1월 3일", "여섯 명 여권 사진 모으기", "14~17일 숙소가 여섯 명 모두의 여권 사진과 집 주소를 체크인 전에 받습니다. 이름이 있는 면이 잘리거나 번지지 않게 찍어 두세요. 단톡방 말고 오룡이에게 따로 보냅니다.", "모두가 오룡이에게", 0],
     ["r4", "1월 4일", "식당 투표", "식당 화면에서 마음에 드는 곳을 누릅니다. 여러 곳을 눌러도 됩니다.", "여섯 명", ["식당 고르기", "#food"]],
@@ -78,6 +78,26 @@
     ["r9", "1월 11일", "Visit Japan Web, 모두 했는지 확인", "각자 자기 휴대폰으로 등록합니다. 13일 출발팀은 13일 호텔 주소, 14일 출발팀은 14일 숙소 주소를 넣습니다. QR은 화면을 찍어 두세요.", "여섯 명", ["Visit Japan Web", "https://vjw.digital.go.jp/"]],
     ["r10", "1월 11일", "스카이라이너 표", "외국인용으로 미리 사면 한 명 약 2,310엔, 역에서 사면 2,580엔입니다. 13일 팀과 14일 팀이 따로 삽니다. 미리 못 사도 역에서 살 수 있습니다.", "팀마다 한 명", 0],
     ["r11", "1월 13일", "스카이트리 표", "16일 14:00입니다. 날짜를 못 바꾸는 표라 날씨 예보를 보고 삽니다. 당일 창구는 한 명 500엔쯤 더 비쌉니다.", "오룡이", ["공식 사이트", "https://www.tokyo-skytree.jp/"]]
+  ];
+  /* 각자 할 일: id, 언제까지, 제목, 한 줄, 하는 방법, [링크 이름, 주소], 팀 */
+  var VJW = '<p>일본 입국 심사와 세관 신고를 미리 해 두고 공항에서 QR만 보여 주는 무료 서비스입니다. 앱이 아니라 인터넷 사이트이고 15분쯤 걸립니다. 카드 번호를 묻는 곳은 가짜입니다.</p><p class="lab2">준비물</p><p>여권, 이메일, 아래 입력값</p>' +
+    '<h3>1. 계정 만들기</h3><ol><li>공식 사이트를 열고 <b>새로운 계정 만들기</b>를 누릅니다.</li><li>이용약관과 개인정보 처리방침 두 곳에 체크하고 다음으로 갑니다.</li><li>이메일과 비밀번호를 넣습니다. 비밀번호는 10자 이상이고 영어 대문자, 소문자, 숫자, 기호가 모두 들어가야 합니다.</li><li>이메일로 온 6자리 확인 코드를 넣습니다. <b>코드 넣는 화면을 닫으면 처음부터 다시 해야 합니다.</b> 메일이 없으면 스팸함을 봅니다.</li><li>로그인합니다. 다중 인증을 쓰겠냐고 물으면 <b>아니요</b>를 눌러도 됩니다.</li></ol>' +
+    '<h3>2. 본인 정보</h3><ol><li>첫 화면에서 <b>본인 정보</b>를 누릅니다.</li><li>일본 정부가 발행한 여권이 있는지, 재입국 허가를 받았는지 묻습니다. 한국 여권으로 관광 가는 사람은 둘 다 <b>없음</b>입니다.</li><li><b>카메라로 읽기</b>를 골라 여권 사진 면을 찍습니다. 맨 아래 영어와 숫자 두 줄까지 들어가야 합니다. 안 되면 직접 입력합니다.</li><li>영문 이름, 여권번호, 생년월일을 여권과 한 글자씩 맞춰 봅니다. 숫자 0과 알파벳 O를 조심합니다.</li><li>직업을 고르고 등록합니다. 면세 QR은 안 만들어도 됩니다.</li></ol>' +
+    '<h3>3. 입국·귀국 예정</h3><ol><li>첫 화면에서 <b>입국·귀국 예정 신규 등록</b>을 누릅니다.</li><li>여행 이름은 도쿄 여행처럼 편하게 적습니다.</li><li>아래 입력값을 그대로 넣습니다. 항공사는 목록에서 RF로 시작하는 에어로케이를 고르고, 편명에는 숫자만 넣습니다. 목록에 없으면 ZZ(기타)를 고릅니다.</li><li>우편번호를 넣고 자동 입력을 누르면 도쿄도와 신주쿠구가 채워집니다. 나머지 주소와 숙소 이름은 영어로 넣습니다.</li></ol>__VALS__' +
+    '<h3>4. 입국심사 및 세관신고</h3><ol><li>방금 만든 일정을 열고 <b>입국심사 및 세관신고</b>를 누릅니다.</li><li>방문 목적은 <b>관광</b>, 머무는 기간은 위의 날짜대로 넣습니다.</li><li>입국 거부, 강제 퇴거, 범죄 기록, 금지 물품, 면세 한도, 100만 엔 넘는 현금, 따로 부친 짐을 묻습니다. <b>자기 상황대로</b> 답합니다.</li><li>끝까지 확인하고 등록합니다.</li></ol>' +
+    '<h3>5. QR 저장</h3><ol><li><b>QR코드 표시</b>를 누릅니다. 입국 심사와 세관이 QR 하나로 합쳐져 있습니다.</li><li>이름이 맞는지 보고 화면을 캡처합니다. 공항에서 인터넷이 안 될 때 씁니다.</li><li>나중에 내용을 고치면 QR을 다시 캡처합니다.</li></ol><p>공항에서는 여권과 QR을 함께 보여 줍니다. 끝내 안 되면 비행기나 공항에서 종이로 써도 되니 걱정하지 마세요.</p>' +
+    '<p><a href="https://services.digital.go.jp/ko/visit-japan-web/" target="_blank" rel="noopener">공식 한국어 안내</a>, <a href="https://foruplan.com/japan/osaka/start/visit-japan-web-registration/" target="_blank" rel="noopener">화면 사진이 있는 블로그</a></p>';
+  var TODO = [
+    ["t2", "1월 2일", "내 항공권 확인하기", "14일 09:45 청주 출발, 17일 12:55 나리타 출발입니다.", "<ol><li>출발과 돌아오는 날짜, 시각을 봅니다.</li><li>영문 이름이 여권과 똑같은지 봅니다. 한 글자라도 다르면 바로 항공사에 연락합니다.</li><li>부치는 짐이 들어 있는 표인지, 몇 kg까지인지 봅니다.</li></ol>", ["에어로케이", "https://www.aerok.com/"], "b"],
+    ["t1", "1월 3일", "여권 사진 보내기", "사진이 있는 면을 찍어 오룡이에게 보냅니다.", "<ol><li>여권 유효기간이 남아 있는지 봅니다.</li><li>사진이 있는 면을 펴서 밝은 곳에서 찍습니다. 네 귀퉁이와 맨 아래 영어 두 줄이 모두 보여야 합니다.</li><li><b>단톡방에 올리지 말고</b> 오룡이에게 따로 보냅니다.</li><li>집 주소도 함께 보냅니다.</li></ol><p>14~17일 숙소가 여섯 명 모두의 여권 사진과 집 주소를 체크인 전에 받습니다. 일본에서는 외국인 손님에게 꼭 받는 절차입니다.</p>", 0],
+    ["t3", "1월 4일", "가고 싶은 식당 고르기", "여러 곳을 눌러도 됩니다. 많이 고른 곳으로 예약합니다.", "", ["식당 고르기", "#food"]],
+    ["t4", "1월 8일", "휴대폰 앱 깔기", "구글 지도, 파파고, 택시 앱 GO, 우버입니다.", "<ol><li>구글 지도와 파파고를 깝니다. 파파고는 메뉴판을 찍어 번역할 때 씁니다.</li><li>택시 앱 GO를 깔고 신용카드를 등록합니다. 택시를 두 대로 나눠 타니 팀마다 적어도 한 명은 꼭 해 둡니다.</li><li>우버를 깔고 카드를 등록합니다. GO가 안 될 때 씁니다.</li></ol>", ["GO와 우버 등록 방법", "#app"]],
+    ["t5", "1월 8일", "카드와 현금", "해외 결제가 되는 카드 두 장, 현금 1만 엔쯤입니다.", "<ol><li>카드사 앱에서 해외 결제가 막혀 있지 않은지 봅니다.</li><li>서로 다른 카드 두 장을 챙깁니다.</li><li>현금은 1만 엔쯤 바꿉니다. 라멘집, 시장, 작은 술집은 현금만 받는 곳이 있습니다.</li></ol>", 0],
+    ["t6", "1월 10일", "여행자보험", "각자 가입합니다.", "<ol><li>보험사 앱이나 공항에서 가입할 수 있지만, 집에서 미리 하는 편이 쌉니다.</li><li>기간은 집에서 나서는 날부터 17일까지로 넣습니다.</li><li>다치거나 아플 때 병원비, 휴대폰 파손, 비행기 지연이 들어 있는지 봅니다.</li></ol>", 0],
+    ["t7", "1월 10일", "로밍이나 eSIM", "일본에서 쓸 인터넷입니다.", "<ol><li>쉬운 쪽은 통신사 로밍입니다. 한국 번호로 전화와 문자를 그대로 받습니다.</li><li>eSIM은 더 싸지만 휴대폰이 지원해야 합니다.</li><li>유심을 갈아 끼우면 한국 번호로 오는 인증 문자를 못 받습니다. 앱 가입과 카드 등록은 그 전에 끝내세요.</li></ol>", 0],
+    ["t8", "1월 11일", "비짓재팬웹(Visit Japan Web) 등록하기", "입국 심사와 세관 신고를 미리 합니다. 15분쯤 걸립니다.", VJW, ["공식 사이트 열기", "https://www.vjw.digital.go.jp/"]],
+    ["t9", "1월 11일", "교통카드", "13일 밤 닛포리역에서 전철로 갈아탈 때 씁니다.", "<ol><li>아이폰은 Welcome Suica Mobile 앱을 깔고 1,000엔쯤 충전해 봅니다. 한국 카드는 충전이 거절될 때가 있어 미리 해 봅니다.</li><li>갤럭시는 이 앱을 못 씁니다. 나리타공항에서 실물 카드를 사거나 역 기계에서 표를 삽니다.</li></ol>", 0, "a"],
+    ["t10", "1월 12일", "짐 싸기", "여권, 어댑터, 따뜻한 옷을 먼저 챙깁니다.", "<ol><li>여권, 카드 두 장, 현금, 휴대폰 충전기</li><li><b>110V 어댑터.</b> 일본은 콘센트 모양이 다릅니다.</li><li>보조배터리는 부치는 짐에 넣지 말고 들고 탑니다.</li><li>두꺼운 외투, 목도리, 장갑, 편한 운동화. 저녁에 걷는 시간이 있습니다.</li><li>먹는 약은 넉넉히, 처방전 사진도 찍어 둡니다.</li><li>잠옷과 세면도구. 14~17일 숙소는 수건을 한 번만 줍니다.</li></ol>", 0]
   ];
   var FOOD = __FOOD__;
   var MEAL = { d13: ["13일 저녁", 13, "21:00", 3], n13: ["13일 2차", 13, "22:15", 3], l14: ["14일 점심", 14, "12:00", 3], d14: ["14일 저녁", 14, "18:00", 6], l15: ["15일 점심", 15, "12:00", 6], d15: ["15일 저녁", 15, "18:30", 6], l16: ["16일 점심", 16, "12:30", 6], d16: ["16일 저녁", 16, "18:30", 6] };
@@ -91,7 +111,8 @@
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || "연결에 실패했습니다. 다시 눌러 주세요"); e.code = r.status; throw e; } return j; });
     });
   }
-  var qs = new URLSearchParams(location.search), key = qs.get("k") || store("tl.k") || "", me = store("tl.me") || "", pos = null, watch = 0, tab = "today", pick = "", view = 0, live = { done: {}, picks: [], fix: {}, set: {} }, mock = {}, mapOf = "", busy = false;
+  var qs = new URLSearchParams(location.search), key = qs.get("k") || store("tl.k") || "", me = store("tl.me") || "", pos = null, watch = 0, tab = "today", pick = "", view = 0, live = { done: {}, picks: [], fix: {}, set: {} }, mock = {}, mapOf = "", busy = false, token = store("tl.tk") || "";
+  function keeper(n) { return KEEP.indexOf(n) >= 0; }
   if (qs.get("k")) { store("tl.k", key); }
 
   function tokyo() { var p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = +x.value; }); return p; }
@@ -164,15 +185,15 @@
     return o + "</section>";
   }
   function nextRes() {
-    var L = RES.filter(function (x) { return !live.done[x[0]]; });
-    return L.length ? '<h2 class="sec">다음에 할 일</h2><ol class="res">' + L.slice(0, 3).map(resItem).join("") + "</ol>" + (L.length > 3 ? '<a class="b wide" href="#prep">남은 일 ' + L.length + "개 모두 보기</a>" : "") : "";
+    var org = me === "오룡이", L = org ? RES.filter(function (x) { return !live.done[x[0]]; }) : mine().filter(function (x) { return didBy(x[0]).indexOf(me) < 0; });
+    return L.length ? '<h2 class="sec">다음에 할 일</h2><ol class="res">' + L.slice(0, 3).map(org ? resItem : todoItem).join("") + '</ol><a class="b wide" href="#prep">' + (L.length > 3 ? "남은 일 " + L.length + "개 모두 보기" : "여행 전 준비 보기") + "</a>" : "";
   }
   function drawToday() {
     var rd = realDay(), d = view || rd, o = "";
     if (live.set.notice) o += '<p class="notice">' + esc(live.set.notice) + "</p>";
     if (!d) {
       var n = daysLeft();
-      $("today").innerHTML = o + (n > 0 ? '<section class="wait"><h1>출발까지 ' + n + '일</h1><p>13일이 되면 이 화면에 그날 일정만 자동으로 나옵니다. 지금은 아래 일을 순서대로 해 주세요.</p><div class="acts"><a class="b" href="#prep">출발 전 준비</a><a class="b" href="#food">식당 고르기</a></div></section>' + nextRes() : '<section class="wait"><h1>여행이 끝났습니다</h1><p>수고하셨습니다.</p></section>') +
+      $("today").innerHTML = o + (n > 0 ? '<section class="wait"><h1>출발까지 ' + n + '일</h1><p>13일이 되면 이 화면에 그날 일정만 자동으로 나옵니다. 지금은 아래 일을 순서대로 해 주세요.</p><div class="acts"><a class="b" href="#prep">여행 전 준비</a><a class="b" href="#food">식당 고르기</a></div></section>' + nextRes() : '<section class="wait"><h1>여행이 끝났습니다</h1><p>수고하셨습니다.</p></section>') +
         '<section class="try"><h2>미리 눌러 보기</h2><p>당일 화면이 어떻게 움직이는지 연습할 수 있습니다. 연습 중에 누른 것은 다른 사람에게 보이지 않습니다.</p><div class="days">' + DAYS.filter(function (x) { return x.d > 13 || team() === "a"; }).map(function (x) { return btn("b", "view", x.d, x.d + "일"); }).join("") + "</div></section>"; return;
     }
     if (d === 13 && team() === "b") { $("today").innerHTML = o + '<section class="wait"><h1>오늘은 선발대가 떠나는 날입니다</h1><p>후발대는 내일 09:45 비행기입니다. 짐과 여권을 챙겨 주세요.</p></section>'; return; }
@@ -193,12 +214,30 @@
   }
   function resItem(x) {
     var d = live.done[x[0]], ok = key && me;
-    return '<li class="' + (d ? "ok" : "") + '"><p class="by">' + x[1] + "까지, " + x[4] + "</p><b>" + x[2] + "</b><span>" + x[3] + "</span>" + '<div class="rl">' + (x[5] ? '<a href="' + x[5][1] + '"' + (x[5][1].charAt(0) === "#" ? "" : ' target="_blank" rel="noopener"') + ">" + x[5][0] + "</a>" : "") + (ok ? btn("b" + (d ? " on" : ""), d ? "undo" : "done", x[0], d ? "끝냄 (" + esc(d.by) + ")" : "끝냈습니다", ' aria-pressed="' + !!d + '"') : "") + "</div></li>";
+    return '<li class="' + (d ? "ok" : "") + '"><p class="by">' + x[1] + "까지, " + x[4] + "</p><b>" + x[2] + "</b><span>" + x[3] + "</span>" + '<div class="rl">' + (x[5] ? '<a href="' + x[5][1] + '"' + (x[5][1].charAt(0) === "#" ? "" : ' target="_blank" rel="noopener"') + ">" + x[5][0] + "</a>" : "") + (ok ? btn("b" + (d ? " on" : ""), d ? "undo" : "done", x[0], d ? "끝냄" : "끝냈습니다", ' aria-pressed="' + !!d + '"') : "") + "</div></li>";
+  }
+  function mine() { return TODO.filter(function (x) { return !x[6] || !me || x[6] === team(); }); }
+  function didBy(id) { return live.picks.filter(function (p) { return p.meal === "todo" && p.place === id; }).map(function (p) { return p.name; }); }
+  function vals() {
+    var t = live.set[team() === "a" ? "v13" : "v14"]; if (!key || !me || !t) return '<p class="hint">입력값은 단톡방 링크로 들어와 이름을 누르면 나옵니다.</p>';
+    return '<p class="lab2">' + esc(me) + '의 입력값 (누르면 복사)</p><div class="vals">' + t.split("\n").filter(Boolean).map(function (l) { var i = l.indexOf(":"), v = l.slice(i + 1).trim(); return '<button type="button" data-a="cp" data-v="' + esc(v) + '"><span>' + esc(l.slice(0, i)) + "</span><b>" + esc(v) + "</b></button>"; }).join("") + "</div>";
+  }
+  function todoItem(x) {
+    var d = didBy(x[0]).indexOf(me) >= 0, ok = key && me, l = x[5];
+    return '<li class="' + (d && ok ? "ok" : "") + '"><p class="by">' + x[1] + "까지</p><b>" + x[2] + "</b><span>" + x[3] + "</span>" + (x[4] ? '<details class="how" data-t="' + x[0] + '"><summary>하는 방법</summary><div>' + x[4].replace("__VALS__", vals) + "</div></details>" : "") + '<div class="rl">' + (l ? '<a href="' + l[1] + '"' + (l[1].charAt(0) === "#" ? "" : ' target="_blank" rel="noopener"') + ">" + l[0] + "</a>" : "") + (ok ? btn("b" + (d ? " on" : ""), "todo", x[0], d ? "끝냄" : "끝냈습니다", ' aria-pressed="' + d + '"') : "") + "</div></li>";
+  }
+  function drawTodo() {
+    var open = Array.prototype.map.call(document.querySelectorAll("#todo details[open]"), function (d) { return d.getAttribute("data-t"); }), L = mine(), n = L.filter(function (x) { return didBy(x[0]).indexOf(me) < 0; }).length;
+    $("todo").innerHTML = '<h2 class="sec">' + (me && key ? esc(me) + "가 할 일" : "각자 할 일") + "</h2><p>" + (me && key ? (n ? "위에서부터 차례대로 하면 됩니다. " + L.length + "개 가운데 " + n + "개 남았습니다." : "모두 끝냈습니다. 비행기만 타면 됩니다.") : "위에서부터 차례대로 하면 됩니다.") + '</p><ol class="res">' + L.map(todoItem).join("") + "</ol>";
+    open.forEach(function (t) { var d = document.querySelector('#todo details[data-t="' + t + '"]'); if (d) d.open = true; });
+  }
+  function team6() {
+    return '<h2 class="sec">팀원 준비 현황</h2><ul class="opt">' + TODO.map(function (x) { var all = NAMES.filter(function (n) { return !x[6] || (x[6] === "a") === (FIRST.indexOf(n) >= 0); }), did = didBy(x[0]), no = all.filter(function (n) { return did.indexOf(n) < 0; }); return "<li><b>" + x[2] + "</b><span>" + (no.length ? (all.length - no.length) + "명 끝냄, 남은 사람: " + no.join(", ") : "모두 끝냈습니다") + "</span></li>"; }).join("") + "</ul>";
   }
   function drawRes() {
     var n = RES.filter(function (x) { return !live.done[x[0]]; }).length, ok = key && me;
-    if (!ok) { $("res").innerHTML = ""; return; }
-    $("res").innerHTML = '<h2 class="sec">미리 예약하고 준비할 것</h2><p>' + (n ? "급한 순서입니다. 남은 일은 " + n + "개입니다. 누가 눌러도 여섯 명 화면에 함께 표시됩니다." : "모두 끝냈습니다.") + '</p><ol class="res">' + RES.map(resItem).join("") + "</ol>";
+    if (!ok || me !== "오룡이") { $("res").innerHTML = ""; return; }
+    $("res").innerHTML = '<h2 class="sec">준비 담당이 할 일 (오룡이에게만 보임)</h2><p>' + (n ? "급한 순서입니다. 남은 일은 " + n + "개입니다. " : "모두 끝냈습니다.") + '</p><ol class="res">' + RES.map(resItem).join("") + "</ol>" + team6();
   }
   function homeNote(id) { var t = live.set[id === "h13" ? "n13" : "n14"]; return (id === "h13" || id === "h14") && t ? '<ul class="note">' + t.split("\n").filter(Boolean).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
   function stays() {
@@ -215,11 +254,13 @@
   }
 __MONEY__
   function draw() {
-    var free = tab === "prep"; $("gate").hidden = free || (key && me); $("nokey").hidden = !!key; $("names").hidden = !key;
+    if (tab === "money" && me && !keeper(me)) { tab = "today"; history.replaceState(null, "", location.pathname + location.search + "#today"); }
+    $("tabMoney").hidden = !(key && keeper(me)); $("tabs").classList.toggle("five", !$("tabMoney").hidden);
+    var free = tab === "prep" && !(key && !me); $("gate").hidden = free || (key && me); $("nokey").hidden = !!key; $("names").hidden = !key;
     ["today", "food", "plan", "money", "prep"].forEach(function (t) { $(t).hidden = t !== tab || (!free && !(key && me)); });
     $("me").textContent = me ? me : ""; $("me").hidden = !me || !key;
     Array.prototype.forEach.call(document.querySelectorAll(".tabs a"), function (a) { if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    if (free) drawRes(); if (key && me) { if (tab === "today") drawToday(); if (tab === "food") drawFood(); if (tab === "plan") drawPlan(); if (tab === "money") drawMoney(); }
+    if (free) { drawRes(); drawTodo(); } if (key && me) { if (tab === "today") drawToday(); if (tab === "food") drawFood(); if (tab === "plan") drawPlan(); if (tab === "money") drawMoney(); }
   }
   function openDlg(h) { $("dlgIn").innerHTML = h; $("dlg").showModal(); }
   function find(id) { var r; DAYS.forEach(function (d) { d.l.forEach(function (x) { if (x.i === id) r = x; }); }); return r; }
@@ -233,10 +274,12 @@ __MONEY__
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-a]"); if (!b) return; var a = b.getAttribute("data-a"), v = b.getAttribute("data-v") || "", s = v.split(":");
     if (moneyClick(a, v, b)) return;
-    if (a === "name") { me = v; mon = null; form = null; store("tl.me", v); draw(); sync(); window.scrollTo(0, 0); }
-    else if (a === "who") { me = ""; draw(); window.scrollTo(0, 0); }
+    if (a === "name") { if (v !== me) { token = ""; store("tl.tk", null); } me = v; mon = null; form = null; $("money").innerHTML = ""; store("tl.me", v); draw(); sync(); window.scrollTo(0, 0); }
+    else if (a === "who") { me = ""; token = ""; store("tl.tk", null); mon = null; form = null; $("money").innerHTML = ""; draw(); window.scrollTo(0, 0); }
     else if (a === "done" || a === "undo") act(a, v);
     else if (a === "pick" || a === "fix" || a === "unfix") act(a, s[0], s[1]);
+    else if (a === "todo") act("pick", "todo", v);
+    else if (a === "cp") { navigator.clipboard.writeText(v).then(function () { say("복사했습니다: " + v); setTimeout(function () { say(""); }, 2000); }, function () { say("글을 길게 눌러 복사해 주세요", 1); }); }
     else if (a === "meal") { pick = v; draw(); }
     else if (a === "view") { view = +v; mock = {}; draw(); window.scrollTo(0, 0); }
     else if (a === "loc") locate();
@@ -249,15 +292,15 @@ __MONEY__
     else if (a === "copy") { navigator.clipboard.writeText($("jt").textContent).then(function () { b.textContent = "복사했습니다"; }, function () { b.textContent = "글을 길게 눌러 복사해 주세요"; }); }
     else if (a === "copypass") { navigator.clipboard.writeText($("passText").innerText).then(function () { b.textContent = "복사했습니다"; }, function () { b.textContent = "글을 길게 눌러 복사해 주세요"; }); }
   });
-  Array.prototype.forEach.call(document.querySelectorAll("#prep input[type=checkbox]"), function (c) { c.checked = store("tl.c." + c.id) === "1"; c.addEventListener("change", function () { store("tl.c." + c.id, c.checked ? "1" : null); }); });
   $("names").innerHTML = NAMES.map(function (n) { return btn("b", "name", n, n); }).join("");
 
   function initAdmin() {
     $("admin").hidden = false; $("tabs").hidden = true; var code = "";
-    function put(j) { ["notice", "h13", "h14", "n13", "n14"].forEach(function (k) { $("s_" + k).value = j.set[k] || ""; }); $("adl").hidden = true; $("adb").hidden = false; adminMoney(j.money || []); $("s_rate").value = j.set.rate || 849.44; }
+    function put(j) { ["notice", "h13", "h14", "n13", "n14"].forEach(function (k) { $("s_" + k).value = j.set[k] || ""; }); $("adl").hidden = true; $("adb").hidden = false; $("s_pin").value = ""; adminMoney(j.money || []); $("s_rate").value = j.set.rate || 849.44; }
     function run(a, x) { $("adm").textContent = "처리 중입니다"; return api("/api/admin", Object.assign({ code: code, action: a }, x)).then(function (j) { put(j); $("adm").textContent = a === "get" ? "" : "저장했습니다"; }).catch(function (e) { $("adm").textContent = e.message; }); }
     $("adg").addEventListener("click", function () { code = $("adc").value.trim(); run("get"); });
     $("ads").addEventListener("click", function () { run("save", { set: { notice: $("s_notice").value, h13: $("s_h13").value, h14: $("s_h14").value, n13: $("s_n13").value, n14: $("s_n14").value, rate: $("s_rate").value } }); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pin]"), function (b) { b.addEventListener("click", function () { run("pin", { name: b.getAttribute("data-pin"), pin: $("s_pin").value.trim() }); }); });
     var sure = false; $("adr").addEventListener("click", function () { if (!sure) { sure = true; this.textContent = "정말 지우기"; return; } sure = false; this.textContent = "진행 기록과 식당 투표 지우기"; run("reset"); });
   }
   function go() { var h = location.hash.slice(1); tab = /^(today|food|plan|money|prep)$/.test(h) ? h : h === "pass" || h === "app" ? "prep" : (location.pathname === "/prep" ? "prep" : "today"); draw(); if (h === "pass" || h === "app") $(h).scrollIntoView(); else window.scrollTo(0, 0); }
