@@ -11,14 +11,14 @@
   };
   /* 이동 m: [수단, 출발, 도착, 거리, 분, 요금 글, 합계 엔, 지도 방식] */
   var DAYS = [
-    { d: 13, w: "수", t: "선발대 3명 먼저 출발", l: [
+    { d: 13, w: "수", t: "선발대 먼저 출발", l: [
       { i: "a1", w: "a", k: "fly", h: "15:50", t: "청주공항 출발", s: "에어로케이 RF324. 13시 50분까지 공항에 오세요." },
       { i: "a2", w: "a", k: "stop", h: "18:00", t: "나리타 도착, 입국 심사", s: "Visit Japan Web QR을 미리 켜 두세요. 공항에서 스카이라이너 표를 받고, 갤럭시는 교통카드도 삽니다.", at: "nrt" },
       { i: "a3", w: "a", k: "move", h: "19:23", m: ["스카이라이너와 야마노테선", "nrt", "shin", "", 75, "세 명 8,370엔", 8370, "r"], s: "공항 제2빌딩역에서 타고 닛포리역에서 야마노테선(신주쿠 방면)으로 갈아탑니다. 열차는 20분마다 있어 놓쳐도 됩니다. 캐리어가 버거우면 닛포리에서 호텔까지 택시로 30분, 약 5,000엔입니다." },
       { i: "a4", w: "a", k: "rest", h: "20:45", t: "호텔 체크인", s: "신오쿠보역에서 걸어서 2~3분입니다. 저녁 8~9시 도착으로 승인받았습니다. 여권과 예약에 쓴 카드를 보여 줍니다.", at: "h13" },
       { i: "a5", w: "a", k: "meal", h: "21:00", t: "저녁", meal: "d13", n: 3, s: "따뜻한 한 끼부터 먹습니다. 늦은 시간이라 마지막 주문 시각을 미리 확인하고 예약해 두세요." },
       { i: "a6", w: "a", k: "meal", h: "22:15", t: "2차로 오뎅과 맥주", meal: "n13", n: 3, s: "피곤하면 건너뛰어도 됩니다." }] },
-    { d: 14, w: "목", t: "여섯 명이 만나 신주쿠에서 저녁", l: [
+    { d: 14, w: "목", t: "신주쿠 골목의 저녁", l: [
       { i: "b1", w: "a", k: "rest", h: "10:00", t: "체크아웃, 짐은 프런트에", s: "호텔이 저녁 8시까지 캐리어를 맡아 주기로 했습니다.", at: "h13" },
       { i: "b2", w: "a", k: "move", h: "10:15", m: ["택시 1대", "h13", "gyoen", "2.4km", 9, "약 1,300엔", 1300, "d"], s: "신주쿠 문 앞에서 내립니다." },
       { i: "b3", w: "a", k: "stop", h: "10:30", t: "신주쿠 교엔", s: "넓은 정원을 가볍게 걷는 공원입니다. 추우면 온실에서 쉽니다. 입장료는 한 명 500엔입니다.", y: "약 1시간 10분", at: "gyoen" },
@@ -151,9 +151,11 @@
     var f = it.meal && live.fix[it.meal] && foodOf(it.meal, live.fix[it.meal]);
     return '<li class="stp ' + (cls || "") + '"><span class="t">' + it.h + "</span><div><b>" + esc(it.t) + "</b>" + (f ? "<br>정한 곳: " + esc(f.n) : it.y ? "<br>" + it.y : "") + "</div></li>";
   }
+  var DISH = [[/라멘|쓰케멘/, "f6"], [/야키니쿠|곱창|와규/, "f3"], [/덮밥|해산물/, "f2"], [/스시|초밥/, "f1"], [/소바/, "f13"], [/장어/, "f9"], [/돈카츠/, "f4"], [/샤브|전골|나베/, "f7"], [/오뎅/, "f15"], [/꼬치/, "f11"], [/./, "f12"]];
+  function dish(c) { return DISH.filter(function (d) { return d[0].test(c); })[0][1]; }
   function foodCard(m, f) {
     var who = live.picks.filter(function (p) { return p.meal === m && p.place === f.i; }).map(function (p) { return p.name; }), mine = who.indexOf(me) >= 0, fixed = live.fix[m] === f.i, d = dist(pos || base(m), f.a);
-    return '<li class="food' + (fixed ? " fixed" : "") + '"><div class="fh"><h3>' + esc(f.n) + '</h3><span class="rate">평점 ' + f.r + "</span></div><p>" + esc(f.c) + ", " + (pos ? "내 위치" : baseName(m)) + "에서 " + far(d) + '</p><p class="memo">' + esc(f.m) + "</p>" +
+    return '<li class="food' + (fixed ? " fixed" : "") + '"><img class="dp" src="' + IMG + dish(f.c) + '" alt="" loading="lazy" width="300" height="225"><div class="fh"><h3>' + esc(f.n) + '</h3><span class="rate">평점 ' + f.r + "</span></div><p>" + esc(f.c) + ", " + (pos ? "내 위치" : baseName(m)) + "에서 " + far(d) + '</p><p class="memo">' + esc(f.m) + "</p>" +
       '<p class="who">' + (who.length ? who.length + "명이 골랐습니다: " + esc(who.join(", ")) : "아직 고른 사람이 없습니다") + "</p>" +
       '<div class="acts">' + btn("b" + (mine ? " on" : ""), "pick", m + ":" + f.i, mine ? "고름" : "여기 좋아요", ' aria-pressed="' + mine + '"') + btn("b" + (fixed ? " on" : ""), fixed ? "unfix" : "fix", m + ":" + f.i, fixed ? "정한 곳 취소" : "여기로 정하기") + "</div>" +
       '<div class="lk"><a href="' + route(f.j + " " + f.q, "walking") + '" target="_blank" rel="noopener">가는 길</a><a href="' + mapPlace(f) + '" target="_blank" rel="noopener">사진과 메뉴</a>' + (f.p ? '<a href="tel:' + f.p + '">전화</a>' : "") + (f.w ? '<a href="' + f.w + '" target="_blank" rel="noopener">온라인 예약</a>' : "") + btn("a", "say", m + ":" + f.i, "예약 문장") + "</div></li>";
@@ -169,15 +171,21 @@
     var a = pos || PL[it.m[1]][2], t = target(it), id = it.i + (pos ? "p" : "") + t.n;
     return '<div class="mapbox" data-id="' + esc(id) + '"><iframe title="' + esc(t.n) + '까지 가는 길 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?saddr=' + a.join(",") + "&daddr=" + t.at.join(",") + "&dirflg=" + it.m[7] + '&hl=ko&output=embed"></iframe></div>';
   }
-  function nowCard(it) {
-    var t = it.k === "move" || it.at ? target(it) : null, o = '<section class="now k-' + it.k + '"><p class="st">' + WORD[it.k] + '<span>예정 ' + it.h + "</span></p>";
+  function sign(it, S) {
+    var t = it.k === "move" || it.at ? target(it) : null, k = -1; S.forEach(function (s, i) { if (s.ids.indexOf(it.i) >= 0) k = i; });
+    var a = S[k - 1], b = S[k + 1], jp = t && !t.home && it.k !== "fly" ? t.j : "";
+    return '<p class="st"><b>' + (it.k === "move" ? "지금 이동 중" : it.k === "stop" ? "지금 여기" : WORD[it.k]) + "</b>예정 " + it.h + '</p><div class="sign"><h1>' + (it.k === "move" ? esc(t.n) + '<span class="sr">까지 갑니다</span>' : esc(it.t)) + "</h1>" + (jp ? '<p lang="ja">' + esc(jp) + "</p>" : "") + '<i class="arw"></i><div class="pn"><span>' + (a ? a.n : "") + "</span><span>" + (b ? b.n : "") + "</span></div></div>";
+  }
+  function nowCard(it, S) {
+    var t = it.k === "move" || it.at ? target(it) : null, o = '<section class="now k-' + it.k + '">' + sign(it, S);
     if (it.k === "move") {
-      o += "<h1>" + esc(t.n) + "까지" + ' 갑니다</h1><p class="big">' + esc(it.m[0]) + '</p><dl class="facts">' + (it.m[3] ? "<div><dt>거리</dt><dd>" + it.m[3] + "</dd></div>" : "") + "<div><dt>시간</dt><dd>" + it.m[4] + "분쯤</dd></div><div><dt>요금</dt><dd>" + it.m[5] + "</dd></div></dl>";
+      var two = /두 대 ([\d,]+엔)/.exec(it.m[5]), fee = two ? two[1] : it.m[5].replace(/^(약|세 명|여섯 명과 짐까지) /, "");
+      o += '<dl class="facts"><div><dt>' + esc(it.m[0]) + "</dt><dd>" + it.m[4] + "분쯤</dd></div>" + (it.m[3] ? "<div><dt>거리</dt><dd>" + it.m[3] + "</dd></div>" : "") + "<div><dt>" + (two ? "두 대 합계" : /세 명/.test(it.m[5]) ? "세 명 합계" : "요금") + "</dt><dd>" + fee + "</dd></div></dl>" + btn("go", "done", it.i, "도착했습니다");
       if (it.s) o += "<p>" + esc(it.s) + "</p>";
       if (pos && dist(pos, t.at) < 60000) o += '<p class="left">지금 위치에서 직선으로 ' + far(dist(pos, t.at)) + (dist(pos, t.at) < 250 ? ". 거의 다 왔습니다." : " 남았습니다.") + "</p>";
-      o += mapBox(it) + '<div class="acts">' + (it.m[7] === "d" ? btn("b", "driver", it.i, "기사님께 보여 주기") : "") + '<a class="b" target="_blank" rel="noopener" href="' + route(t.home && !t.j ? t.at.join(",") : t.j + " " + t.a, it.m[7]) + '">구글 지도로 길 찾기</a>' + btn("b", "loc", "", pos ? "내 위치 쓰는 중" : "내 위치에서 다시 보기") + "</div>" + btn("go", "done", it.i, "도착했습니다");
+      o += mapBox(it) + '<div class="acts">' + (it.m[7] === "d" ? btn("b", "driver", it.i, "기사님께 보여 주기") : "") + '<a class="b" target="_blank" rel="noopener" href="' + route(t.home && !t.j ? t.at.join(",") : t.j + " " + t.a, it.m[7]) + '">구글 지도로 길 찾기</a>' + btn("b", "loc", "", pos ? "내 위치 쓰는 중" : "내 위치에서 다시 보기") + "</div>";
     } else {
-      o += "<h1>" + esc(it.t) + "</h1>" + (it.p ? '<img src="https://kumgu-tokyo.pages.dev/img/' + it.p + '" alt="" width="500" height="280">' : "") + "<p>" + esc(it.s) + "</p>" + homeNote(it.at) + (it.y ? '<p class="big">머무는 시간 ' + it.y + "</p>" : "");
+      o += (it.p ? '<img src="https://kumgu-tokyo.pages.dev/img/' + it.p + '" alt="" width="500" height="280">' : "") + "<p>" + esc(it.s) + "</p>" + homeNote(it.at) + (it.y ? '<p class="big">머무는 시간 ' + it.y + "</p>" : "");
       if (it.meal) { var f = live.fix[it.meal] && foodOf(it.meal, live.fix[it.meal]); o += f ? '<p class="big">정한 곳: ' + esc(f.n) + "</p>" : "<p>같이 고르고 한 분이 여기로 정하기를 눌러 주세요.</p>"; }
       o += btn("go", "done", it.i, it.meal ? "다 먹었습니다" : it.k === "fly" ? "탔습니다" : it.k === "rest" ? "이제 출발합니다" : "다 봤습니다");
       if (it.meal) o += '<h2 class="sec">식당 고르기</h2>' + foods(it.meal);
@@ -193,26 +201,26 @@
     if (live.set.notice) o += '<p class="notice">' + esc(live.set.notice) + "</p>";
     if (!d) {
       var n = daysLeft();
-      $("today").innerHTML = o + (n > 0 ? '<section class="wait"><h1>출발까지 ' + n + '일</h1><p>13일이 되면 이 화면에 그날 일정만 자동으로 나옵니다. 지금은 아래 일을 순서대로 해 주세요.</p><div class="acts"><a class="b" href="#prep">여행 전 준비</a><a class="b" href="#food">식당 고르기</a></div></section>' + nextRes() : '<section class="wait"><h1>여행이 끝났습니다</h1><p>수고하셨습니다.</p></section>') +
+      $("today").innerHTML = o + (n > 0 ? '<section class="cv mid"><img src="' + IMG + 's1" alt="" width="960" height="720"><div><h1>출발까지<br>' + n + '일</h1></div></section><section class="wait"><p>13일이 되면 이 화면에 그날 일정만 자동으로 나옵니다. 지금은 아래 일을 순서대로 해 주세요.</p><div class="acts"><a class="b" href="#prep">여행 전 준비</a><a class="b" href="#food">식당 고르기</a></div></section>' + nextRes() : '<section class="wait"><h1>여행이 끝났습니다</h1><p>수고하셨습니다.</p></section>') +
         '<section class="try"><h2>미리 눌러 보기</h2><p>당일 화면이 어떻게 움직이는지 연습할 수 있습니다. 연습 중에 누른 것은 다른 사람에게 보이지 않습니다.</p><div class="days">' + DAYS.filter(function (x) { return x.d > 13 || team() === "a"; }).map(function (x) { return btn("b", "view", x.d, x.d + "일"); }).join("") + "</div></section>"; return;
     }
     if (d === 13 && team() === "b") { $("today").innerHTML = o + '<section class="wait"><h1>오늘은 선발대가 떠나는 날입니다</h1><p>후발대는 내일 09:45 비행기입니다. 짐과 여권을 챙겨 주세요.</p></section>'; return; }
     var L = list(d), D = done(), cur = L.filter(function (x) { return !D[x.i]; })[0], past = L.filter(function (x) { return D[x.i]; }), rest = cur ? L.slice(L.indexOf(cur) + 1).filter(function (x) { return !D[x.i]; }) : [], day = DAYS.filter(function (x) { return x.d === d; })[0];
     if (practice()) o += '<p class="notice">연습 화면입니다. ' + btn("a", "view", "0", "연습 끝내기") + "</p>";
-    o += '<p class="dayt">1월 ' + d + "일 " + day.w + "요일, " + esc(day.t) + "</p>";
-    var begun = past.length > 0; o += diagram(L, D, cur && cur.i, begun ? "strip" : "");
+    var S = stops(L); o += '<div class="c' + d + '">' + band(day, "p") + strip(S, D, cur && cur.i);
     var keep = $("today").querySelector(".mapbox"), kid = keep && keep.getAttribute("data-id");
-    o += cur ? nowCard(cur) : '<section class="wait"><h1>오늘 일정이 끝났습니다</h1><p>' + (d < 17 ? "푹 쉬고 내일 봅시다." : "수고하셨습니다.") + "</p></section>";
-    if (rest.length) o += '<section class="rest"><h2 class="sec">이다음 일정</h2><ol class="tl">' + rest.map(function (x) { return line(x); }).join("") + "</ol></section>";
+    o += cur ? nowCard(cur, S) : '<section class="wait"><h1>오늘 일정이 끝났습니다</h1><p>' + (d < 17 ? "푹 쉬고 내일 봅시다." : "수고하셨습니다.") + "</p></section>";
+    if (rest.length) { var ci = -1; S.forEach(function (x, i) { if (cur && x.ids.indexOf(cur.i) >= 0) ci = i; }); var nx = S.slice(ci + 1); o += '<section class="rest"><h2 class="sec">다음 역</h2>' + (nx.length ? track(nx) : "") + '<details class="more"><summary>요금과 설명까지 보기</summary><ol class="tl">' + rest.map(function (x) { return line(x); }).join("") + "</ol></details></section>"; }
     if (past.length) { var z = past[past.length - 1]; o += '<section class="past"><h2 class="sec">지나간 일정</h2><ol class="tl">' + past.map(function (x) { return line(x, "off"); }).join("") + "</ol>" + btn("b", "undo", z.i, "마지막 것 되돌리기") + "</section>"; }
-    $("today").innerHTML = o;
+    var mo = $("today").querySelector(".rest details[open]");
+    $("today").innerHTML = o + "</div>"; if (mo) { mo = $("today").querySelector(".rest details"); if (mo) mo.open = true; }
     var nb = $("today").querySelector(".mapbox"); if (keep && nb && nb.getAttribute("data-id") === kid) nb.replaceWith(keep);
-    var st = $("today").querySelector(".strip"), sc = st && st.querySelector(".on"); if (sc) st.scrollLeft = sc.offsetLeft - st.offsetLeft - 64;
+    var st = $("today").querySelector(".sp"), sc = st && st.querySelector(".on"); if (sc) st.scrollLeft = sc.offsetLeft - 80;
   }
   function drawFood() {
     if (!pick) { var d = realDay(); pick = Object.keys(MEAL).filter(function (m) { return (MEAL[m][3] === 6 || team() === "a") && (!d || MEAL[m][1] >= d); })[0] || "d16"; }
     var ms = Object.keys(MEAL).filter(function (m) { return MEAL[m][3] === 6 || team() === "a"; });
-    $("food").innerHTML = '<section class="lead"><h1>식당 고르기</h1><p>마음에 드는 곳을 여러 개 눌러도 됩니다. 누가 골랐는지 서로 보입니다.</p></section><div class="meals" role="group" aria-label="끼니">' + ms.map(function (m) { return btn("b" + (m === pick ? " on" : ""), "meal", m, MEAL[m][0] + (live.fix[m] ? "<small>정함</small>" : ""), ' aria-pressed="' + (m === pick) + '"'); }).join("") + "</div><p>" + esc(mealItem(pick).s) + "</p>" + foods(pick) + '<p class="fine">평점은 2026년 12월 구글 지도 기준입니다. 쉬는 날과 영업시간은 가기 전에 사진과 메뉴 버튼으로 다시 확인해 주세요.</p>';
+    $("food").innerHTML = '<section class="lead"><h1>식당 고르기</h1><p>마음에 드는 곳을 여러 개 눌러도 됩니다. 누가 골랐는지 서로 보입니다. 사진은 음식 종류를 알려 주는 예시입니다.</p></section><div class="meals" role="group" aria-label="끼니">' + ms.map(function (m) { return btn("b" + (m === pick ? " on" : ""), "meal", m, MEAL[m][0] + (live.fix[m] ? "<small>정함</small>" : ""), ' aria-pressed="' + (m === pick) + '"'); }).join("") + "</div><p>" + esc(mealItem(pick).s) + "</p>" + foods(pick) + '<p class="fine">평점은 2026년 12월 구글 지도 기준입니다. 쉬는 날과 영업시간은 가기 전에 사진과 메뉴 버튼으로 다시 확인해 주세요.</p>';
   }
   function resItem(x) {
     var d = live.done[x[0]], ok = key && me;
@@ -246,7 +254,7 @@
   var SH = {
     a1: ["청주 출발", 0, "fly"], a2: ["나리타 도착", 0, "land"], a4: ["호텔 체크인", 0, "bed"], a5: ["저녁", "f12"], a6: ["오뎅과 맥주", "f15"],
     b1: ["짐 맡기기", 0, "bag"], b3: ["신주쿠 교엔", "s15"], b5: ["점심", "f13"], b7: ["자유 시간", 0, "cup"],
-    c1: ["청주 출발", 0, "fly"], c2: ["나리타 도착", 0, "land"], e1: ["모두 만나 체크인", 0, "bed"], e3: ["오모이데요코초 저녁", "s16"], e5: ["돈키호테 쇼핑", "p2"],
+    c1: ["청주 출발", 0, "fly"], c2: ["나리타 도착", 0, "land"], e1: ["모두 체크인", 0, "bed"], e3: ["오모이데요코초", "s16"], e5: ["돈키호테 쇼핑", "p2"],
     f2: ["쓰키지 시장", "f2"], f3: ["스시 점심", "f1"], f5: ["숙소 휴식", 0, "bed"], f7: ["시부야 스카이", "s1"], f10: ["에비스 저녁", "f11"],
     g2: ["아메요코 시장", "s8"], g3: ["라멘 점심", "f6"], g5: ["스카이트리", "s7"], g7: ["숙소 휴식", 0, "bed"], g9: ["와규 야키니쿠", "f3"],
     h1: ["짐 싸기", 0, "bag"], h3: ["나리타공항", 0, "land"], h4: ["도쿄 출발", 0, "fly"]
@@ -258,7 +266,7 @@
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>"; }
   function legOf(m) { var k = /걷기/.test(m[0]) ? "walk" : /라이너|전철/.test(m[0]) ? "rail" : "car"; return { k: k, n: { walk: "걸어서", rail: "열차", car: "차" }[k], m: m[4] }; }
-  function legs(a) { var l = a.map(function (x) { return legOf(x.m); }), m = l.reduce(function (s, x) { return s + x.m; }, 0); return { k: l[0].k, t: l.map(function (x) { return x.n; }).join("+") + " " + (m < 100 ? m + "분" : (m / 60 | 0) + "시간 " + m % 60 + "분") }; }
+  function legs(a) { var l = a.map(function (x) { return legOf(x.m); }), m = l.reduce(function (s, x) { return s + x.m; }, 0); return { k: l[0].k, t: (l.length > 1 ? "열차와 택시" : l[0].k === "car" ? (/큰 차/.test(a[0].m[0]) ? "큰 차" : "택시") : l[0].n) + " " + (m < 100 ? m + "분" : (m / 60 | 0) + "시간 " + m % 60 + "분") }; }
   var FLY = { a1: "2시간 10분", c1: "2시간 10분", h4: "2시간 30분" };
   function stops(L) {
     var o = [], leg = [], ids = [];
@@ -274,26 +282,22 @@
     if (z && z.i === "h4") o.push({ h: "15:25", n: "청주 도착", c: "land", ids: [] });
     return o;
   }
-  /* mode: 큰 그림 "" / 당일 진행 중에는 옆으로 넘기는 줄 "strip" */
-  function diagram(L, D, cur, mode) {
-    var S = stops(L), two = S.length === 4 || S.length === 2;
-    return '<ol class="dia' + (mode ? " " + mode : two ? " two" : "") + '">' + S.map(function (s) {
-      var on = cur && s.ids.indexOf(cur) >= 0, off = D && !on && s.ids.length && s.ids.every(function (i) { return D[i]; });
-      return '<li class="' + (on ? "on" : off ? "off" : "") + '"' + (on ? ' aria-current="step"' : "") + '><div class="ph' + (s.p ? "" : " ico") + '">' + (s.p ? '<img src="' + IMG + s.p + '" alt="" loading="lazy" width="240" height="240"' + (s.p === "s15" ? ' style="object-position:22% 50%"' : s.p === "s7" ? ' style="object-position:50% 20%"' : "") + ">" : ic(s.c)) + (s.leg ? '<span class="lg">' + ic(s.leg.k) + s.leg.t + "</span>" : "") + '</div><b class="tm">' + s.h + '</b><span class="nm">' + s.n + "</span></li>";
-    }).join("") + "</ol>";
+  function pic(s, lazy) { return '<span class="ph' + (s.p ? "" : " ico") + '">' + (s.p ? '<img src="' + IMG + s.p + '" alt=""' + (lazy ? ' loading="lazy"' : "") + ' width="300" height="225"' + (s.p === "s15" ? ' style="object-position:22% 50%"' : s.p === "s7" ? ' style="object-position:50% 20%"' : "") + ">" : ic(s.c)) + "</span>"; }
+  function state(s, D, cur) { var on = cur && s.ids.indexOf(cur) >= 0; return on ? "on" : D && s.ids.length && s.ids.every(function (i) { return D[i]; }) ? "off" : ""; }
+  /* 하루 노선: 역마다 시간, 이름, 사진. 사이에는 타는 것과 걸리는 시간 */
+  function track(S, D, cur) {
+    return '<ol class="ln">' + S.map(function (s) { var k = state(s, D, cur); return '<li class="' + k + '"' + (k === "on" ? ' aria-current="step"' : "") + '><time>' + s.h + '</time><i class="pt"></i><div><b class="nm">' + s.n + "</b>" + (s.leg ? '<span class="lg">' + ic(s.leg.k) + s.leg.t + "</span>" : "") + "</div>" + pic(s, 1) + "</li>"; }).join("") + "</ol>";
   }
+  function strip(S, D, cur) { return '<ol class="sp">' + S.map(function (s) { var k = state(s, D, cur); return '<li class="' + k + '">' + pic(s) + '<i class="pt"></i><time>' + s.h + "</time><b>" + s.n + "</b></li>"; }).join("") + "</ol>"; }
+  function band(d, tag) { return "<" + tag + ' class="bd"><span class="rg">' + d.d + "</span><span>" + esc(d.t) + "<small>" + d.w + "요일</small></span></" + tag + ">"; }
+  var COVER = { 13: ["f12", "15:50 비행기, 밤에 가볍게 한잔"], 14: ["s16", "16:00 모두 만남, 18:00 저녁"], 15: ["s1", "10:00 시장, 16:00 전망대"], 16: ["s8", "10:30 시장, 14:00 전망대"] };
   function wide() {
-    var A = team() === "a", C = function (h, n, p, c) { return { h: h, n: n, p: p, c: c }; };
-    var R = [[13, "수", A ? [0, C("15:50", "비행기", 0, "fly"), C("21:00", "호텔 근처 저녁", "f12")] : "선발대 3명만 먼저 갑니다"],
-      [14, "목", [A ? C("10:30", "신주쿠 교엔", "s15") : C("09:45", "비행기", 0, "fly"), C("16:00", "숙소에서 만남", 0, "bed"), C("18:00", "오모이데요코초", "s16")]],
-      [15, "금", [C("10:00", "쓰키지 시장", "f2"), C("16:00", "시부야 스카이", "s1"), C("18:30", "에비스 저녁", "f11")]],
-      [16, "토", [C("10:30", "아메요코 시장", "s8"), C("14:00", "스카이트리", "s7"), C("18:30", "와규 야키니쿠", "f3")]],
-      [17, "일", [C("08:00", "큰 차로 공항", 0, "car"), C("12:55", "비행기", 0, "fly"), 0]]];
-    return '<div class="wk" role="table" aria-label="5일 일정"><div class="hd" role="row"><span role="columnheader"></span><span role="columnheader">오전</span><span role="columnheader">오후</span><span role="columnheader">저녁</span></div>' + R.map(function (r) {
-      return '<a href="#plan" class="rw" role="row" data-a="jump" data-v="' + r[0] + '"><span class="dd" role="rowheader"><b>' + r[0] + "</b>" + r[1] + "</span>" + (typeof r[2] === "string" ? '<span class="no" role="cell">' + r[2] + "</span>" : r[2].map(function (c) { return c ? '<span class="ce" role="cell"><span class="ph' + (c.p ? "" : " ico") + '">' + (c.p ? '<img src="' + IMG + c.p + '" alt="" width="240" height="180"' + (c.p === "s15" ? ' style="object-position:22% 50%"' : c.p === "s7" ? ' style="object-position:50% 20%"' : "") + ">" : ic(c.c)) + "</span><small>" + c.h + "</small><b>" + c.n + "</b></span>" : '<span class="ce" role="cell"></span>'; }).join("")) + "</a>";
-    }).join("") + "</div>";
+    return '<section class="cv"><img src="' + IMG + 's2" alt="" width="960" height="720"><div><h1>도쿄,<br>4박 5일</h1><p>1월 13일부터 17일까지, 여섯 명</p></div></section><nav class="dl" aria-label="날짜별 일정">' + DAYS.map(function (d) {
+      var c = COVER[d.d], n = d.d === 14 && team() === "b" ? "09:45 비행기, 18:00 저녁" : c && c[1];
+      return '<a class="c' + d.d + (c ? "" : " plain") + '" href="#plan" data-a="jump" data-v="' + d.d + '">' + (c ? '<img src="' + IMG + c[0] + '" alt="" width="600" height="300">' : "") + "<b>" + d.d + "</b><span><strong>" + esc(d.t) + "</strong>" + (c ? n : "08:00 숙소 출발, 12:55 비행기") + "</span></a>";
+    }).join("") + "</nav>";
   }
-  var CRED = [["Stephen Kelly from San Francisco, CA, USA", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Skyscrapers_from_Shibuya_Sky_Observation_Deck_(53416648661).jpg"], ["David Kernan", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"], ["Kakidai", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg"], ["Ka23 13", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Ueno_20241210_133139.jpg"], ["Kakidai", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG"], ["MaedaAkihiko", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shinjuku-West_Omoide-Yokocho.jpg"], ["Aimaimyi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Don_Quijote_Headquarters_-01.jpg"], ["chidorian from Japan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"], ["海鮮ドン", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kaisendon.jpg"], ["Jonathan Lin", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Yakiniku_002.jpg"], ["Quercus acuta", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"], ["竹麦魚(Searobin)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cooking_yakitori.jpg"], ["Japanexperterna.se", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Izakaya_Exterior_Gotanda.jpg"], ["加茂川の民2", "CC0", "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg"], ["Hykw-a4", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Yataioden.jpg"]];
+  var CRED = [["Stephen Kelly from San Francisco, CA, USA", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Skyscrapers_from_Shibuya_Sky_Observation_Deck_(53416648661).jpg"], ["David Kernan", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"], ["Kakidai", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg"], ["Ka23 13", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Ueno_20241210_133139.jpg"], ["Kakidai", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG"], ["MaedaAkihiko", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shinjuku-West_Omoide-Yokocho.jpg"], ["Aimaimyi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Don_Quijote_Headquarters_-01.jpg"], ["chidorian from Japan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"], ["海鮮ドン", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kaisendon.jpg"], ["Jonathan Lin", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Yakiniku_002.jpg"], ["pelican from Tokyo, Japan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Beef_cutlet_(8567066968).jpg"], ["Quercus acuta", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"], ["ajari", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Sukiyaki_01.jpg"], ["663highland", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg"], ["竹麦魚(Searobin)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cooking_yakitori.jpg"], ["Japanexperterna.se", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Izakaya_Exterior_Gotanda.jpg"], ["加茂川の民2", "CC0", "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg"], ["Hykw-a4", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Yataioden.jpg"]];
   function credits() { return '<details class="cred"><summary>사진 출처</summary><p>' + CRED.map(function (c) { return '<a href="' + c[2] + '" target="_blank" rel="noopener">' + esc(c[0]) + "</a> (" + esc(c[1]) + ")"; }).join(", ") + "</p></details>"; }
   function homeNote(id) { var t = live.set[id === "h13" ? "n13" : "n14"]; return (id === "h13" || id === "h14") && t ? '<ul class="note">' + t.split("\n").filter(Boolean).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
   function stays() {
@@ -303,10 +307,11 @@
   function drawPlan() {
     var sum = 0; DAYS.forEach(function (d) { d.l.forEach(function (x) { if (!x.w && x.m && /택시/.test(x.m[0])) sum += x.m[6]; }); });
     var was = $("plan").querySelector("details.st"), keepOpen = was && was.open;
-    $("plan").innerHTML = '<section class="lead"><h1>4박 5일 한눈에</h1><p>날짜를 누르면 그날 일정으로 내려갑니다.</p></section>' + wide() + '<details class="st how"' + (keepOpen ? " open" : "") + "><summary>예약한 숙소 주소와 안내</summary><div>" + (stays() || "<p>아직 없습니다.</p>") + "</div></details>" + DAYS.map(function (d) {
+    var seen = {}; Array.prototype.forEach.call($("plan").querySelectorAll("details.more[open]"), function (x) { seen[x.getAttribute("data-k")] = 1; });
+    $("plan").innerHTML = wide() + '<details class="st how"' + (keepOpen ? " open" : "") + "><summary>예약한 숙소 주소와 안내</summary><div>" + (stays() || "<p>아직 없습니다.</p>") + "</div></details>" + DAYS.map(function (d) {
       var c = 0; d.l.forEach(function (x) { if (!x.w && x.m) c += x.m[6]; });
-      var g = function (w, h) { var l = d.l.filter(function (x) { return (x.w || "") === w; }); return l.length ? (h ? "<h3>" + h + "</h3>" : "") + diagram(l) + '<h4 class="tlh">시간표</h4><ol class="tl">' + l.map(function (x) { return line(x); }).join("") + "</ol>" : ""; };
-      return '<section class="day" id="d' + d.d + '"><h2 class="dh"><b>' + d.d + "</b><span>" + d.w + "요일</span>" + esc(d.t) + "</h2>" + g("a", d.d === 14 ? "선발대 3명" : "") + g("b", "후발대 3명") + g("", d.d === 14 ? "오후 4시부터 여섯 명 함께" : "") + (c ? '<p class="sumc">여섯 명이 함께 타는 차비 약 ' + yen(c) + "</p>" : "") + "</section>";
+      var g = function (w, h) { var l = d.l.filter(function (x) { return (x.w || "") === w; }), k = d.d + w; return l.length ? (h ? "<h3>" + h + "</h3>" : "") + track(stops(l)) + '<details class="more" data-k="' + k + '"' + (seen[k] ? " open" : "") + '><summary>요금과 설명까지 보기</summary><ol class="tl">' + l.map(function (x) { return line(x); }).join("") + "</ol></details>" : ""; };
+      return '<section class="day c' + d.d + '" id="d' + d.d + '">' + band(d, "h2") + g("a", d.d === 14 ? "선발대 3명" : "") + g("b", "후발대 3명") + g("", d.d === 14 ? "오후 4시부터 여섯 명 함께" : "") + (c ? '<p class="sumc">여섯 명이 함께 타는 차비 약 ' + yen(c) + "</p>" : "") + "</section>";
     }).join("") + '<p class="fine">시내는 대부분 택시 두 대로 다닙니다. 시내 택시는 모두 약 ' + yen(Math.round(sum / 1000) * 1000) + "입니다. 요금은 2026년 요금표와 지도 거리로 어림한 것이라 길이 막히면 더 나옵니다.</p>" + credits();
   }
 __MONEY__
