@@ -5,7 +5,7 @@
     omo: ["오모이데요코초", "新宿西口 思い出横丁", [35.6931, 139.6996]], donki: ["돈키호테 가부키초점", "ドン・キホーテ 新宿歌舞伎町店", [35.6939, 139.7015]],
     tsu: ["쓰키지 장외시장", "築地場外市場", [35.6654, 139.7707]], sky1: ["시부야 스카이", "渋谷スクランブルスクエア", [35.6585, 139.7023]],
     ebi: ["에비스 요코초", "恵比寿横丁", [35.6478, 139.7118]], ueno: ["우에노 아메요코 시장", "アメ横商店街（上野）", [35.71, 139.7745]],
-    tree: ["도쿄 스카이트리", "東京スカイツリー", [35.7101, 139.8107]], kabu: ["신주쿠 가부키초", "新宿東宝ビル（歌舞伎町）", [35.6951, 139.7019]],
+    tree: ["도쿄 스카이트리", "東京スカイツリー", [35.7101, 139.8107]], ginza: ["긴자", "銀座四丁目交差点", [35.6717, 139.7650]], aki: ["아키하바라", "秋葉原駅 電気街口", [35.6984, 139.7731]], alp: ["알펜 도쿄", "Alpen TOKYO 新宿本店（新宿3-23-7）", [35.6932, 139.7010]], kabu: ["신주쿠 가부키초", "新宿東宝ビル（歌舞伎町）", [35.6951, 139.7019]],
     gyoen: ["신주쿠 교엔", "新宿御苑 新宿門", [35.6886, 139.7079]], shin: ["신오쿠보역", "新大久保駅", [35.7013, 139.7001]], nrt: ["나리타공항", "成田空港", NRT], nip: ["닛포리역", "日暮里駅", NIP],
     h14: ["오쿠보 숙소", "", H], h13: ["13일 호텔", "", G]
   };
@@ -40,29 +40,29 @@
       { i: "f1", k: "move", h: "09:25", m: ["택시 2대", "h14", "tsu", "9.7km", 35, "한 대 약 4,800엔, 두 대 9,600엔", 9600, "d"], s: "" },
       { i: "f2", k: "stop", h: "10:00", t: "쓰키지 장외시장", s: "계란말이와 해산물 꼬치를 맛보며 걷습니다.", y: "약 1시간 30분", at: "tsu", p: "f2" },
       { i: "f3", k: "meal", h: "12:00", t: "점심은 스시", meal: "l15", n: 6, s: "여섯 명이라 미리 예약해야 합니다.", y: "약 1시간 30분", at: "tsu", p: "f1" },
-      { i: "f4", k: "move", h: "13:30", m: ["택시 2대", "tsu", "h14", "9.2km", 33, "한 대 약 4,600엔, 두 대 9,200엔", 9200, "d"], s: "" },
-      { i: "f5", k: "rest", h: "14:05", t: "숙소에서 휴식", s: "저녁까지 걸을 일이 많으니 푹 쉽니다.", at: "h14" },
-      { i: "f6", k: "move", h: "15:20", m: ["택시 2대", "h14", "sky1", "6.4km", 30, "한 대 약 3,300엔, 두 대 6,600엔", 6600, "d"], s: "이 시간 시부야는 길이 막힙니다. 늦지 않게 나섭니다." },
+      { i: "f4", k: "move", h: "13:30", m: ["걷기", "tsu", "ginza", "750m", 11, "무료", 0, "w"], s: "추우면 택시로 5분쯤입니다." },
+      { i: "f5", k: "stop", h: "13:45", t: "긴자 산책과 카페", s: "백화점과 큰 가게가 늘어선 거리입니다. 조금 걷다가 카페에 앉아 쉽니다. 숙소까지 돌아가지 않고 여기서 쉬어 갑니다.", y: "약 1시간 40분", at: "ginza" },
+      { i: "f6", k: "move", h: "15:25", m: ["택시 2대", "ginza", "sky1", "6.3km", 23, "한 대 약 3,200엔, 두 대 6,400엔", 6400, "d"], s: "시부야 쪽은 길이 막힙니다. 늦지 않게 나섭니다." },
       { i: "f7", k: "stop", h: "16:00", t: "시부야 스카이", s: "옥상 전망대에서 노을과 야경을 봅니다. 해는 16시 50분쯤 집니다. 미리 산 표의 QR을 켜 두세요. 큰 가방과 셀카봉은 옥상에 못 들고 갑니다.", y: "약 1시간 30분", at: "sky1", p: "s1" },
       { i: "f8", k: "stop", h: "17:30", t: "스크램블 교차로", s: "전망대 바로 아래입니다. 건너 보고 사진을 찍습니다.", y: "약 30분", at: "sky1", p: "s2" },
       { i: "f9", k: "move", h: "18:00", m: ["택시 2대", "sky1", "ebi", "2.4km", 15, "한 대 약 1,400엔, 두 대 2,800엔", 2800, "d"], s: "" },
       { i: "f10", k: "meal", h: "18:30", t: "에비스에서 저녁", meal: "d15", n: 6, s: "에비스 요코초는 예약 없이 앉는 골목입니다. 금요일 저녁이라 여섯 자리가 없을 수 있으니 근처 가게를 하나 예약해 두세요.", y: "약 2시간", at: "ebi", p: "f12" },
       { i: "f11", k: "move", h: "20:30", m: ["택시 2대", "ebi", "h14", "7.1km", 28, "한 대 약 3,600엔, 두 대 7,200엔", 7200, "d"], s: "" }] },
-    { d: 16, w: "토", t: "우에노와 스카이트리", l: [
+    { d: 16, w: "토", t: "우에노 시장과 알펜 쇼핑", l: [
       { i: "g1", k: "move", h: "09:50", m: ["택시 2대", "h14", "ueno", "약 10km", 38, "한 대 약 5,000엔, 두 대 10,000엔", 10000, "d"], s: "" },
       { i: "g2", k: "stop", h: "10:30", t: "우에노 공원과 아메요코 시장", s: "공원을 잠깐 걷고 시장 골목을 구경합니다.", y: "약 2시간", at: "ueno", p: "s8" },
       { i: "g3", k: "meal", h: "12:30", t: "점심은 라멘", meal: "l16", n: 6, s: "라멘집은 자리가 좁아 나눠 앉을 수 있습니다.", y: "약 1시간", at: "ueno", p: "f6" },
-      { i: "g4", k: "move", h: "13:35", m: ["택시 2대", "ueno", "tree", "4.2km", 17, "한 대 약 2,200엔, 두 대 4,400엔", 4400, "d"], s: "" },
-      { i: "g5", k: "stop", h: "14:00", t: "도쿄 스카이트리", s: "높이 634m 탑의 전망대입니다. 아래층에 쇼핑몰이 있습니다.", y: "약 2시간", at: "tree", p: "s7" },
-      { i: "g6", k: "move", h: "16:00", m: ["택시 2대", "tree", "h14", "13.5km", 45, "한 대 약 6,600엔, 두 대 13,200엔", 13200, "d"], s: "고속도로를 타면 31분이지만 통행료가 붙습니다." },
-      { i: "g7", k: "rest", h: "16:45", t: "숙소에서 휴식", s: "저녁 전까지 쉽니다.", at: "h14" },
-      { i: "g8", k: "move", h: "18:10", m: ["걷기", "h14", "kabu", "900m", 12, "무료", 0, "w"], s: "추우면 택시를 탑니다. 11분, 한 대 약 1,100엔입니다." },
+      { i: "g4", k: "move", h: "13:35", m: ["택시 2대", "ueno", "aki", "1.8km", 10, "한 대 약 1,000엔, 두 대 2,000엔", 2000, "d"], s: "" },
+      { i: "g5", k: "stop", h: "13:50", t: "아키하바라", s: "전자제품, 카메라, 게임, 피규어 가게가 모인 거리입니다. 대부분 실내라 춥지 않습니다.", y: "약 1시간 20분", at: "aki" },
+      { i: "g6", k: "move", h: "15:15", m: ["택시 2대", "aki", "alp", "7.5km", 27, "한 대 약 3,800엔, 두 대 7,600엔", 7600, "d"], s: "" },
+      { i: "g7", k: "stop", h: "15:45", t: "알펜 도쿄에서 캠핑, 골프 쇼핑", s: "3~5층이 캠핑과 등산, 6~7층이 골프입니다. 토요일은 밤 10시까지 엽니다. 면세를 받으려면 여권이 필요합니다. 먼저 고른 사람은 근처 카페에서 쉽니다.", y: "약 2시간 30분", at: "alp" },
+      { i: "g8", k: "move", h: "18:20", m: ["걷기", "alp", "kabu", "220m", 3, "무료", 0, "w"], s: "길만 건너면 됩니다." },
       { i: "g9", k: "meal", h: "18:30", t: "저녁은 와규 야키니쿠", meal: "d16", n: 6, s: "토요일 저녁이라 예약이 꼭 필요합니다. 길에서 부르는 호객꾼은 따라가지 마세요.", y: "약 2시간", at: "kabu", p: "f3" },
       { i: "g10", k: "move", h: "20:30", m: ["걷기", "kabu", "h14", "900m", 12, "무료", 0, "w"], s: "도쿄타워 야경을 볼 사람은 여기서 바로 택시를 탑니다. 약 7.5km, 29분, 한 대 약 3,900엔입니다. 돌아올 때도 비슷합니다." }] },
     { d: 17, w: "일", t: "집으로", l: [
       { i: "h1", k: "rest", h: "07:30", t: "짐 싸서 나설 준비", s: "큰 짐은 전날 밤에 싸 두세요. 체크아웃은 10시까지이고 직원이 없으니 두고 가는 것이 없는지 함께 봅니다.", at: "h14" },
       { i: "h2", k: "move", h: "08:00", m: ["예약한 큰 차 1대", "h14", "nrt", "78km", 75, "여섯 명과 짐까지 24,000~31,000엔", 28000, "d"], s: "숙소 문 앞에서 공항까지 바로 갑니다. 눈으로 고속도로가 막히면 택시로 닛포리역까지 가서 스카이라이너를 탑니다." },
-      { i: "h3", k: "stop", h: "09:30", t: "나리타공항, 탑승 수속과 아침", s: "면세점과 아침 식사 시간이 넉넉합니다.", at: "nrt" },
+      { i: "h3", k: "stop", h: "09:30", t: "나리타공항, 탑승 수속과 아침", s: "면세로 산 물건이 있으면 환급 절차부터 하고, 아침을 먹습니다.", at: "nrt" },
       { i: "h4", k: "fly", h: "12:55", t: "나리타공항 출발", s: "에어로케이 RF321, 여섯 명이 함께 탑니다. 15:25 청주공항 도착." }] }
   ];
   /* 미리 할 일: id, 언제까지, 제목, 설명, 누가, [링크 이름, 주소] */
@@ -76,8 +76,7 @@
     ["r7", "1월 8일", "17일 공항 가는 큰 차", "08:00 숙소 출발, 여섯 명, 큰 가방 여섯 개로 예약합니다. 하이에이스 급인지, 무료 취소가 언제까지인지 확인하세요.", "오룡이", 0],
     ["r8", "1월 10일", "숙소에 여권 정보 등록", "숙소가 보낸 등록 주소가 맞는지 부킹닷컴 채팅에서 답을 받은 뒤 여섯 명을 모두 등록합니다. 카드 번호를 묻는 화면이 나오면 멈추세요.", "오룡이", 0],
     ["r9", "1월 11일", "Visit Japan Web, 모두 했는지 확인", "각자 자기 휴대폰으로 등록합니다. 13일 출발팀은 13일 호텔 주소, 14일 출발팀은 14일 숙소 주소를 넣습니다. QR은 화면을 찍어 두세요.", "여섯 명", ["Visit Japan Web", "https://vjw.digital.go.jp/"]],
-    ["r10", "1월 11일", "스카이라이너 표", "외국인용으로 미리 사면 한 명 약 2,310엔, 역에서 사면 2,580엔입니다. 13일 팀과 14일 팀이 따로 삽니다. 미리 못 사도 역에서 살 수 있습니다.", "팀마다 한 명", 0],
-    ["r11", "1월 13일", "스카이트리 표", "16일 14:00입니다. 날짜를 못 바꾸는 표라 날씨 예보를 보고 삽니다. 당일 창구는 한 명 500엔쯤 더 비쌉니다.", "오룡이", ["공식 사이트", "https://www.tokyo-skytree.jp/"]]
+    ["r10", "1월 11일", "스카이라이너 표", "외국인용으로 미리 사면 한 명 약 2,310엔, 역에서 사면 2,580엔입니다. 13일 팀과 14일 팀이 따로 삽니다. 미리 못 사도 역에서 살 수 있습니다.", "팀마다 한 명", 0]
   ];
   /* 각자 할 일: id, 언제까지, 제목, 한 줄, 하는 방법, [링크 이름, 주소], 팀 */
   var VJW = '<p>일본 입국 심사와 세관 신고를 미리 해 두고 공항에서 QR만 보여 주는 무료 서비스입니다. 앱이 아니라 인터넷 사이트이고 15분쯤 걸립니다. 카드 번호를 묻는 곳은 가짜입니다.</p><p class="lab2">준비물</p><p>여권, 이메일, 아래 입력값</p>' +
@@ -186,7 +185,8 @@
       o += mapBox(it) + '<div class="acts">' + (it.m[7] === "d" ? btn("b", "driver", it.i, "기사님께 보여 주기") : "") + '' + ext(dirTo(t, it.m[7]), "현재 위치에서 길 찾기", "b main") + '' + btn("b", "loc", "", pos ? "내 위치 쓰는 중" : "내 위치에서 다시 보기") + "</div>";
     } else {
       o += (it.p ? '<img src="https://kumgu-tokyo.pages.dev/img/' + it.p + '" alt="" width="500" height="280">' : "") + "<p>" + esc(it.s) + "</p>" + homeNote(it.at) + (it.y ? '<p class="big">머무는 시간 ' + it.y + "</p>" : "");
-      var nr = it.at && !it.meal && it.k === "stop" && NEAR[it.at] ? '<div class="bt"><a class="b" href="#near-' + it.at + '">근처 식당 찾기</a></div>' : ""; o += nr;
+      var nr = it.at && !it.meal && it.k === "stop" && NEAR[nk(it.at)] ? '<div class="bt"><a class="b" href="#near-' + nk(it.at) + '">근처 식당 찾기</a></div>' : ""; o += nr;
+      var oc = opts(it.i); if (oc.length) o += '<div class="oc"><b>시간이 남으면</b>' + oc.map(function (q) { return "<p><b>(" + q.n + ")</b> " + q.s + (q.to ? " " + ext(route(q.to, q.m), "길 찾기", "a") : "") + "</p>"; }).join("") + "</div>";
       if (it.meal && live.fix[it.meal]) o += mealBox(it);
       o += btn("go", "done", it.i, it.meal ? "다 먹었습니다" : it.k === "fly" ? "탔습니다" : it.k === "rest" ? "이제 출발합니다" : "다 봤습니다");
       if (it.meal && !live.fix[it.meal]) o += '<h2 class="sec">식당 고르기</h2><div class="bt"><a class="b main" href="#near-' + (it.at || "shin") + '">근처 식당에서 찾기</a></div>' + foods(it.meal);
@@ -256,12 +256,13 @@
     a1: ["청주 출발", 0, "fly"], a2: ["나리타 도착", 0, "land"], a4: ["호텔 체크인", 0, "bed"], a5: ["저녁", "f12"], a6: ["오뎅과 맥주", "f15"],
     b1: ["짐 맡기기", 0, "bag"], b3: ["신주쿠 교엔", "s15"], b5: ["점심", "f13"], b7: ["자유 시간", 0, "cup"],
     c1: ["청주 출발", 0, "fly"], c2: ["나리타 도착", 0, "land"], e1: ["모두 체크인", 0, "bed"], e3: ["오모이데요코초", "s16"], e5: ["돈키호테 쇼핑", "p2"],
-    f2: ["쓰키지 시장", "f2"], f3: ["스시 점심", "f1"], f5: ["숙소 휴식", 0, "bed"], f7: ["시부야 스카이", "s1"], f10: ["에비스 저녁", "f11"],
-    g2: ["아메요코 시장", "s8"], g3: ["라멘 점심", "f6"], g5: ["스카이트리", "s7"], g7: ["숙소 휴식", 0, "bed"], g9: ["와규 야키니쿠", "f3"],
+    f2: ["쓰키지 시장", "f2"], f3: ["스시 점심", "f1"], f5: ["긴자와 카페", "s11"], f7: ["시부야 스카이", "s1"], f10: ["에비스 저녁", "f11"],
+    g2: ["아메요코 시장", "s8"], g3: ["라멘 점심", "f6"], g5: ["아키하바라", "s17"], g7: ["알펜 쇼핑", 0, "tent"], g9: ["와규 야키니쿠", "f3"],
     h1: ["짐 싸기", 0, "bag"], h3: ["나리타공항", 0, "land"], h4: ["도쿄 출발", 0, "fly"]
   };
   var IC = {
     fly: '<path fill="currentColor" stroke="none" transform="rotate(45 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>', land: '<path fill="currentColor" stroke="none" transform="translate(0 -2) rotate(125 12 12) scale(.92)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/><path d="M4 22h16"/>',
+    tent: '<path d="M2.5 20L12 4l9.5 16z"/><path d="M12 20l-3.5-.01L12 13l3.5 7M12 4l1.5-2M12 4l-1.5-2"/>',
     bed: '<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="1.5"/>', bag: '<rect x="6" y="8" width="12" height="12"/><path d="M9 8V4h6v4M10 12v4M14 12v4"/>', cup: '<path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/>',
     car: '<path d="M3 16v-4l3-5h12l3 5v4zM3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>', walk: '<circle cx="13" cy="4" r="1.8"/><path d="M13 8l-3 5 3 3v5M10 13l-3 7M13 8l4 4M12 9L8 11"/>', rail: '<rect x="6" y="3" width="12" height="14"/><path d="M6 11h12M9 21l2-4M15 21l-2-4"/><path d="M9.5 14h.01M14.5 14h.01"/>'
   };
@@ -299,19 +300,38 @@
       return '<li class="' + (on ? "on" : off ? "off" : "") + '"' + (on ? ' aria-current="step"' : "") + '><div class="ph' + (s.p ? "" : " ico") + '">' + (s.p ? '<img src="' + IMG + s.p + '" alt="" loading="lazy" width="240" height="240"' + (s.p === "s15" ? ' style="object-position:22% 50%"' : s.p === "s7" ? ' style="object-position:50% 20%"' : "") + ">" : ic(s.c)) + (s.leg ? '<span class="lg">' + ic(s.leg.k) + s.leg.t + "</span>" : "") + '</div><b class="tm">' + s.h + '</b><span class="nm">' + s.n + "</span></li>";
     }).join("") + "</ol>";
   }
+  function ol(d) { var L = OPT.filter(function (o) { return o.d === d && (!o.w || o.w === team()); }).filter(function (o, i, a) { return a.every(function (q, j) { return j >= i || q.n.indexOf("알펜") < 0 || o.n.indexOf("알펜") < 0; }); }); return L.length && !(d === 13 && team() === "b") ? '<span class="op"><em>시간이 남으면</em> ' + L.map(function (o) { return "<i>(" + o.n.replace(" 먼저 보기", "") + ")</i>"; }).join(" ") + "</span>" : ""; }
   function wide() {
     var A = team() === "a", C = function (h, n, p, c) { return { h: h, n: n, p: p, c: c }; };
     var R = [[13, "수", A ? [0, C("15:50", "비행기", 0, "fly"), C("21:00", "호텔 근처 저녁", "f12")] : "선발대 3명만 먼저 갑니다"],
       [14, "목", [A ? C("10:30", "신주쿠 교엔", "s15") : C("09:45", "비행기", 0, "fly"), C("16:00", "숙소에서 만남", 0, "bed"), C("18:00", "오모이데요코초", "s16")]],
       [15, "금", [C("10:00", "쓰키지 시장", "f2"), C("16:00", "시부야 스카이", "s1"), C("18:30", "에비스 저녁", "f11")]],
-      [16, "토", [C("10:30", "아메요코 시장", "s8"), C("14:00", "스카이트리", "s7"), C("18:30", "와규 야키니쿠", "f3")]],
+      [16, "토", [C("10:30", "아메요코 시장", "s8"), C("15:45", "알펜 쇼핑", 0, "tent"), C("18:30", "와규 야키니쿠", "f3")]],
       [17, "일", [C("08:00", "큰 차로 공항", 0, "car"), C("12:55", "비행기", 0, "fly"), 0]]];
     return '<div class="wk" role="table" aria-label="5일 일정"><div class="hd" role="row"><span role="columnheader"></span><span role="columnheader">오전</span><span role="columnheader">오후</span><span role="columnheader">저녁</span></div>' + R.map(function (r) {
-      return '<a href="#plan" class="rw c' + r[0] + '" role="row" data-a="jump" data-v="' + r[0] + '"><span class="dd" role="rowheader"><b>' + r[0] + "</b>" + r[1] + "</span>" + (typeof r[2] === "string" ? '<span class="no" role="cell">' + r[2] + "</span>" : r[2].map(function (c) { return c ? '<span class="ce" role="cell"><span class="ph' + (c.p ? "" : " ico") + '">' + (c.p ? '<img src="' + IMG + c.p + '" alt="" width="240" height="180"' + (c.p === "s15" ? ' style="object-position:22% 50%"' : c.p === "s7" ? ' style="object-position:50% 20%"' : "") + ">" : ic(c.c)) + "</span><small>" + c.h + "</small><b>" + c.n + "</b></span>" : '<span class="ce" role="cell"></span>'; }).join("")) + "</a>";
+      return '<a href="#plan" class="rw c' + r[0] + '" role="row" data-a="jump" data-v="' + r[0] + '"><span class="dd" role="rowheader"><b>' + r[0] + "</b>" + r[1] + "</span>" + (typeof r[2] === "string" ? '<span class="no" role="cell">' + r[2] + "</span>" : r[2].map(function (c) { return c ? '<span class="ce" role="cell"><span class="ph' + (c.p ? "" : " ico") + '">' + (c.p ? '<img src="' + IMG + c.p + '" alt="" width="240" height="180"' + (c.p === "s15" ? ' style="object-position:22% 50%"' : c.p === "s7" ? ' style="object-position:50% 20%"' : "") + ">" : ic(c.c)) + "</span><small>" + c.h + "</small><b>" + c.n + "</b></span>" : '<span class="ce" role="cell"></span>'; }).join("")) + ol(r[0]) + "</a>";
     }).join("") + "</div>";
   }
-  var CRED = [["Stephen Kelly from San Francisco, CA, USA", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Skyscrapers_from_Shibuya_Sky_Observation_Deck_(53416648661).jpg"], ["David Kernan", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"], ["Kakidai", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg"], ["Ka23 13", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Ueno_20241210_133139.jpg"], ["Kakidai", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG"], ["MaedaAkihiko", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shinjuku-West_Omoide-Yokocho.jpg"], ["Aimaimyi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Don_Quijote_Headquarters_-01.jpg"], ["chidorian from Japan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"], ["海鮮ドン", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kaisendon.jpg"], ["Jonathan Lin", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Yakiniku_002.jpg"], ["pelican from Tokyo, Japan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Beef_cutlet_(8567066968).jpg"], ["Quercus acuta", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"], ["ajari", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Sukiyaki_01.jpg"], ["663highland", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg"], ["竹麦魚(Searobin)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cooking_yakitori.jpg"], ["Japanexperterna.se", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Izakaya_Exterior_Gotanda.jpg"], ["加茂川の民2", "CC0", "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg"], ["Hykw-a4", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Yataioden.jpg"]];
+  var CRED = [["Stephen Kelly from San Francisco, CA, USA", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Skyscrapers_from_Shibuya_Sky_Observation_Deck_(53416648661).jpg"], ["David Kernan", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"], ["Kakidai", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ginza-WAKO_at_night.jpg"], ["Phineyes", "CC0", "https://commons.wikimedia.org/wiki/File:Sotokanda,_Akihabara_Electric_Town_at_night_20231114.png"], ["Ka23 13", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Ueno_20241210_133139.jpg"], ["Kakidai", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG"], ["MaedaAkihiko", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shinjuku-West_Omoide-Yokocho.jpg"], ["Aimaimyi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Don_Quijote_Headquarters_-01.jpg"], ["chidorian from Japan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"], ["海鮮ドン", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kaisendon.jpg"], ["Jonathan Lin", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Yakiniku_002.jpg"], ["pelican from Tokyo, Japan", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Beef_cutlet_(8567066968).jpg"], ["Quercus acuta", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"], ["ajari", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Sukiyaki_01.jpg"], ["663highland", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg"], ["竹麦魚(Searobin)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cooking_yakitori.jpg"], ["Japanexperterna.se", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Izakaya_Exterior_Gotanda.jpg"], ["加茂川の民2", "CC0", "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg"], ["Hykw-a4", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Yataioden.jpg"]];
   function credits() { return '<details class="cred"><summary>사진 출처</summary><p>' + CRED.map(function (c) { return '<a href="' + c[2] + '" target="_blank" rel="noopener">' + esc(c[0]) + "</a> (" + esc(c[1]) + ")"; }).join(", ") + "</p></details>"; }
+  /* 시간이 남으면 더할 수 있는 곳. af: 이 항목 다음에 괄호로 나옵니다 */
+  var OPT = [
+    { d: 13, w: "a", af: "a6", n: "가부키초 야경 산책", s: "호텔에서 걸어서 11분입니다. 다음 날 일정이 있으니 가볍게 돌아봅니다.", to: "新宿東宝ビル", m: "w" },
+    { d: 14, w: "a", af: "b3", n: "알펜 도쿄 먼저 보기", s: "교엔에서 걸어서 12분입니다. 목요일은 11시에 엽니다. 16일에 여섯 명이 함께 가니 미리 보고 싶은 사람만 들릅니다.", to: "Alpen TOKYO 新宿本店", m: "w" },
+    { d: 14, af: "e5", n: "알펜 도쿄", s: "돈키호테에서 걸어서 2분입니다. 평일도 밤 10시까지 엽니다. 여기서 다 사면 16일이 한가해집니다.", to: "Alpen TOKYO 新宿本店", m: "w" },
+    { d: 15, af: "f3", n: "도쿄타워", s: "긴자 대신 갈 수 있습니다. 쓰키지에서 택시 12분, 시부야까지 16분입니다. 올라가지 않고 아래에서 사진만 찍어도 됩니다.", to: "東京タワー", m: "d" },
+    { d: 15, af: "f8", n: "시부야 파르코", s: "교차로에서 걸어서 9분입니다. 닌텐도와 포켓몬 매장이 있어 아이들 선물을 사기 좋습니다.", to: "渋谷PARCO", m: "w" },
+    { d: 15, af: "f9", n: "에비스 맥주 박물관", s: "에비스 요코초에서 걸어서 13분입니다. 들어가는 것은 무료이고 평일은 저녁 8시까지입니다. 들르려면 저녁을 한 시간 늦춥니다.", to: "YEBISU BREWERY TOKYO", m: "w" },
+    { d: 16, af: "g2", n: "갓파바시 주방도구 거리", s: "아메요코에서 택시 6분입니다. 칼과 그릇, 캠핑에 쓸 조리도구를 봅니다.", to: "かっぱ橋道具街", m: "d" },
+    { d: 16, af: "g3", n: "스카이트리", s: "아키하바라 대신 갈 수 있습니다. 우에노에서 택시 18분입니다. 전망대가 15일과 겹쳐 선택으로 뺐습니다.", to: "東京スカイツリー", m: "d" },
+    { d: 16, af: "g5", n: "라쿠아 온천", s: "춥거나 피곤하면 여기서 몸을 녹입니다. 아키하바라에서 택시 9분, 알펜까지 22분입니다. 알펜 시간은 그만큼 줄어듭니다.", to: "東京ドーム天然温泉 Spa LaQua", m: "d" },
+    { d: 16, af: "g5", n: "스모 1월 대회", s: "1월 10일부터 료고쿠 국기관에서 열리는 것으로 나옵니다. 아키하바라에서 택시 10분입니다. 표가 있어야 하고 토요일은 빨리 매진됩니다.", to: "両国国技館", m: "d" },
+    { d: 16, af: "g9", n: "신주쿠 골든가이", s: "작은 술집이 모인 옛 골목입니다. 도호 빌딩에서 걸어서 7분입니다.", to: "新宿ゴールデン街", m: "w" },
+    { d: 17, af: "h3", n: "공항 면세점과 기념품 가게", s: "비행기가 12시 55분이라 두 시간쯤 여유가 있습니다.", to: "", m: "w" }
+  ];
+  function nk(p) { return p === "alp" ? "kabu" : p; }
+  function opts(id) { return OPT.filter(function (o) { return o.af === id && (!o.w || o.w === team() || tab === "plan"); }); }
+  function optRow(o) { return '<li class="ox"><time></time><i class="pt"></i><div><h4>(' + o.n + ")</h4><p>" + o.s + "</p>" + (o.to ? '<div class="bt">' + ext(route(o.to, o.m), "현재 위치에서 길 찾기") + "</div>" : "") + "</div></li>"; }
   /* 이동마다 다른 안내: 첫 줄은 바로 보이고, 나머지는 단계로 */
   var TAXI_IN = "숙소나 가게 앞이면 GO 앱으로 부르고, 역이나 관광지면 택시 승강장에서 탑니다.";
   var HOW = {
@@ -320,8 +340,8 @@
     c4: ["닛포리역 밖 택시 승강장에서 탑니다.", ["역 안의 택시(タクシー) 표지를 따라 나갑니다."]],
     b2: ["신주쿠 문(新宿門) 앞에서 내립니다.", ["호텔 앞에서 GO 앱으로 부릅니다."]], b4: ["점심 먹을 식당 근처에서 내립니다.", []],
     e2: ["남쪽 신주쿠역 방향으로 걸어갑니다.", []], e4: ["가부키초 쪽으로 길을 건너면 됩니다.", []], e6: ["22시부터 요금이 20% 오릅니다. 걸으면 15분입니다.", []], b8: ["호텔에서 짐을 찾아 평지로 걸어갑니다.", []],
-    f1: ["시장 입구에서 내립니다. 점심에는 길이 붐빕니다.", []], f4: ["쉬러 숙소로 돌아갑니다.", []], f6: ["시부야 스크램블 스퀘어 건물 앞에서 내려 14층 입구로 갑니다.", []], f9: ["에비스 요코초 입구에서 내립니다.", []], f11: ["숙소 앞까지 탑니다.", []],
-    g1: ["아메요코 시장 입구에서 내립니다.", []], g4: ["스카이트리 4층 전망대 입구로 갑니다.", []], g6: ["고속도로로 가면 빠르지만 통행료가 붙습니다.", []], g8: ["신주쿠 도호 빌딩(고질라 머리)을 보고 걸어갑니다.", []], g10: ["밤길이라 큰길로 걷습니다.", []],
+    f1: ["시장 입구에서 내립니다. 점심에는 길이 붐빕니다.", []], f4: ["미유키도리를 따라 긴자 쪽으로 곧장 걷습니다.", []], f6: ["시부야 스크램블 스퀘어 건물 앞에서 내려 14층 입구로 갑니다.", []], f9: ["에비스 요코초 입구에서 내립니다.", []], f11: ["숙소 앞까지 탑니다.", []],
+    g1: ["아메요코 시장 입구에서 내립니다.", []], g4: ["아키하바라역 전자상가 쪽(電気街口)에서 내립니다.", []], g6: ["신주쿠산초메점 말고 신주쿠역 동쪽의 본점입니다.", []], g8: ["야스쿠니 큰길을 건너 도호 빌딩(고질라 머리) 쪽으로 갑니다.", []], g10: ["밤길이라 큰길로 걷습니다.", []],
     h2: ["08:00에 기사님이 숙소 앞으로 옵니다.", ["예약 확인 메일을 켜 두고 이름을 맞춰 봅니다.", "큰 가방 여섯 개를 먼저 싣습니다.", "내릴 터미널을 항공권에서 확인해 기사님께 알려 줍니다.", "눈으로 길이 막히면 택시로 닛포리역까지 가서 스카이라이너를 탑니다."]]
   };
   function howTo(x) {
@@ -349,15 +369,15 @@
     var open = {}; Array.prototype.forEach.call(document.querySelectorAll("details.stp2[open]"), function (d) { open[d.getAttribute("data-k")] = 1; });
     var h = '<ol class="rd">' + L.map(function (x) {
       var k = cur === x.i ? " on" : D && D[x.i] ? " off" : "";
-      if (x.k === "move") return '<li class="lx' + k + '"><time>' + x.h + '</time><i class="pt"></i>' + legBox(x) + "</li>";
-      var p = x.at && PL[x.at], near = p && !x.meal && x.at !== "nrt" && x.k === "stop" ? (NEAR[x.at] ? x.at : "") : "";
-      return '<li class="sx' + k + '"><time>' + x.h + '</time><i class="pt"></i><div><h4>' + esc(x.t) + "</h4>" + (x.y ? '<p class="yy">' + x.y + " 머뭅니다</p>" : "") + (x.s ? "<p>" + esc(x.s) + "</p>" : "") + (x.meal ? mealBox(x) : near ? '<div class="bt"><a class="b" href="#near-' + near + '">근처 식당 찾기</a></div>' : "") + "</div></li>";
+      if (x.k === "move") return '<li class="lx' + k + '"><time>' + x.h + '</time><i class="pt"></i>' + legBox(x) + "</li>" + opts(x.i).map(optRow).join("");
+      var p = x.at && PL[x.at], near = p && !x.meal && x.at !== "nrt" && x.k === "stop" ? (NEAR[nk(x.at)] ? nk(x.at) : "") : "";
+      return '<li class="sx' + k + '"><time>' + x.h + '</time><i class="pt"></i><div><h4>' + esc(x.t) + "</h4>" + (x.y ? '<p class="yy">' + x.y + " 머뭅니다</p>" : "") + (x.s ? "<p>" + esc(x.s) + "</p>" : "") + (x.meal ? mealBox(x) : near ? '<div class="bt"><a class="b" href="#near-' + near + '">근처 식당 찾기</a></div>' : "") + "</div></li>" + opts(x.i).map(optRow).join("");
     }).join("") + "</ol>";
     return h.replace(/<details class="stp2" data-k="(\w+)"/g, function (a, i) { return open[i] ? a + " open" : a; });
   }
 
   /* 근처 식당: 장소별로 모아 둔 자료를 평점, 추천, 거리로 정렬 */
-  var NEAR = {}, NEARBY = __NEAR__, NP = ["shin", "gyoen", "omo", "kabu", "tsu", "sky1", "ebi", "ueno", "tree"], NN = { shin: "오쿠보 숙소", gyoen: "신주쿠 교엔", omo: "신주쿠 서쪽", kabu: "가부키초", tsu: "쓰키지", sky1: "시부야", ebi: "에비스", ueno: "우에노", tree: "스카이트리" };
+  var NEAR = {}, NEARBY = __NEAR__, NP = ["shin", "gyoen", "omo", "kabu", "tsu", "ginza", "sky1", "ebi", "ueno", "aki", "tree"], NN = { shin: "오쿠보 숙소", gyoen: "신주쿠 교엔", omo: "신주쿠 서쪽", kabu: "가부키초", tsu: "쓰키지", ginza: "긴자", aki: "아키하바라", sky1: "시부야", ebi: "에비스", ueno: "우에노", tree: "스카이트리" };
   var GN = { all: "전체", fish: "스시, 해산물", meat: "고기, 꼬치", noodle: "면", pub: "이자카야", etc: "그 밖" }, SO = { r: "평점순", k: "추천순", d: "거리순" }, nearAt = "", nSort = "r", nGen = "all", nAll = false;
   NP.forEach(function (p) { NEAR[p] = NEARBY[p].map(function (x, i) { return { i: x[0], n: x[1], j: x[1], c: x[2], g: x[3], r: x[4].toFixed(1), a: [x[5], x[6]], q: x[7], e: x[8], k: i, m: "", p: "", w: "" }; }); });
   function nearOf(id) { for (var i = 0; i < NP.length; i++) for (var j = 0; j < NEAR[NP[i]].length; j++) if (NEAR[NP[i]][j].i === id) return NEAR[NP[i]][j]; }
